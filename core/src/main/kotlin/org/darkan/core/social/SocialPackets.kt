@@ -20,23 +20,20 @@ import org.darkan.core.net.prot.packet.MessageQuickChatPrivateEcho
 import org.darkan.core.net.prot.packet.UpdateIgnoreList
 
 object SocialPackets {
-    private const val DISPLAY_WORLD_ID = 123
-    const val OFFICIAL_PREFIX = "official_"
 
-
-    fun render(viewer: String, event: SocialEvent, includeOfficial: Boolean = false): List<ServerProt> = when (event) {
+    fun render(viewer: String, event: SocialEvent): List<ServerProt> = when (event) {
         is SocialEvent.Snapshot -> listOf(
             FriendlistLoaded(),
             friendStatus(event.friends),
             ignoreList(event.ignores),
             ChatFilterSettingsPrivateChat(event.privateStatus),
-            friendsChatChannel(viewer, event.friendsChat, includeOfficial),
+            friendsChatChannel(viewer, event.friendsChat),
         )
         is SocialEvent.FriendUpdated -> listOf(friendStatus(listOf(event.friend)))
         is SocialEvent.FriendRemoved -> emptyList()
         is SocialEvent.IgnoresChanged -> listOf(ignoreList(event.ignores))
         is SocialEvent.PrivateStatusChanged -> listOf(ChatFilterSettingsPrivateChat(event.status))
-        is SocialEvent.FriendsChatChanged -> listOf(friendsChatChannel(viewer, event.channel, includeOfficial))
+        is SocialEvent.FriendsChatChanged -> listOf(friendsChatChannel(viewer, event.channel))
         is SocialEvent.FriendsChatLine -> listOf(friendsChatLine(event))
         is SocialEvent.PrivateMessageReceived -> listOf(privateMessage(event))
         is SocialEvent.PrivateMessageSent -> listOf(privateMessageEcho(event))
@@ -61,20 +58,20 @@ object SocialPackets {
     fun ignoreList(ignores: List<IgnoredPlayer>): UpdateIgnoreList =
         UpdateIgnoreList(ignores.map { IgnoreEntry(username = it.username, displayName = it.displayName) }.toTypedArray())
 
-    fun friendsChatChannel(viewer: String, state: FriendsChatState?, includeOfficial: Boolean = false): FriendsChatChannel {
+    fun friendsChatChannel(viewer: String, state: FriendsChatState?): FriendsChatChannel {
         if (state == null) return FriendsChatChannel(clear = true)
         return FriendsChatChannel(
             ownerDisplayName = state.ownerDisplayName,
             ownerUsername = state.ownerUsername,
             chatName = state.chatName.formatPlayerNameForProtocol(),
             minRankCanKick = if (viewer == state.ownerUsername) 0 else state.kickRank.id,
-            players = state.members.filter { includeOfficial || !it.username.startsWith(OFFICIAL_PREFIX) }.map {
+            players = state.members.map {
                 FriendsChatPlayer(
                     displayName = it.displayName,
                     username = it.username,
-                    worldId = if (it.worldId == 0 || it.username.startsWith(OFFICIAL_PREFIX)) DISPLAY_WORLD_ID else it.worldId,
+                    worldId = it.worldId,
                     rank = it.rank.id,
-                    worldName = if (it.worldId == 0) "Web" else it.worldName,
+                    worldName = it.worldName,
                 )
             }.toTypedArray(),
         )

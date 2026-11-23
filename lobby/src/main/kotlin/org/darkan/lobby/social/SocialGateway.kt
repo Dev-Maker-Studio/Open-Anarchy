@@ -73,8 +73,6 @@ interface SocialSink {
 object SocialGateway {
     const val LOBBY_WORLD_ID = 1115
     private const val LISTENER_WORLD_NAME = "Web"
-    const val HELP_OWNER = "help"
-    const val HELP_NAME = "Help"
     private const val FRIENDS_CHAT_CAPACITY = 100
     private const val KICK_BAN_MS = 3_600_000L
 
@@ -146,7 +144,7 @@ object SocialGateway {
         if (first) registerFriendWatcher(username, account.social.friends)
         attachment.sink.deliver(listOf(username), snapshotOf(account))
         if (attachment.worldId != null) ClanService.onLogin(account)
-        if (attachment.worldId != LOBBY_WORLD_ID && fcOwnerByMember[username] == null) rejoinFriendsChat(account)
+        if (first) rejoinFriendsChat(account)
         if (locationOf(username) != before) locationChanged(username, account)
     }
 
@@ -165,7 +163,7 @@ object SocialGateway {
         attachmentsByUsername.remove(username)
         notifyWatchers(username, account)
         if (account != null) deregisterFriendWatcher(username, account.social.friends)
-        leaveFriendsChat(username)
+        leaveFriendsChat(username, forget = false)
         ClanService.onLogout(username)
     }
 
@@ -338,30 +336,6 @@ object SocialGateway {
     private fun rankAllowed(rank: FriendsChatRank, required: FriendsChatRank): Boolean =
         required.id <= FriendsChatRank.UNRANKED.id || rank.id >= required.id
 
-    private fun officialMembersOf(local: Collection<String>): List<FriendsChatMember> =
-        OfficialBridge.members()
-            .filter { it.displayName.lowercase() !in local }
-            .take(FRIENDS_CHAT_CAPACITY - local.size)
-            .map {
-                FriendsChatMember(
-                    username = SocialPackets.OFFICIAL_PREFIX + it.username,
-                    displayName = it.displayName,
-                    worldId = it.worldId,
-                    worldName = "Darkan " + it.worldName,
-                    rank = FriendsChatRank.UNRANKED,
-                )
-            }
-
-    suspend fun officialMembersChanged() {
-        val room = fcRoomsByOwner[HELP_OWNER] ?: return
-        broadcastRoom(helpOwner(), room)
-    }
-
-    suspend fun officialLine(displayName: String, text: String) {
-        val room = fcRoomsByOwner[HELP_OWNER] ?: return
-        emit(room.members.toList(), SocialEvent.FriendsChatLine(HELP_NAME, Speaker(HELP_OWNER, HELP_NAME, 0), PublicChatMessage("[make]$displayName: $text")))
-    }
-
     private suspend fun stateOf(owner: Account, room: FcRoom): FriendsChatState {
         val members = Accounts.findByUsernames(room.members).map { member ->
             val location = locationOf(member.username)
@@ -378,7 +352,7 @@ object SocialGateway {
             ownerDisplayName = owner.displayName,
             chatName = owner.social.friendsChat.name ?: owner.username,
             kickRank = owner.social.friendsChat.rankToKick,
-            members = members + officialMembersOf(members.map { it.displayName.lowercase() }),
+            members = members,
         )
     }
 
@@ -399,21 +373,10 @@ object SocialGateway {
         broadcastRoom(owner, room)
     }
 
-    private suspend fun helpOwner(): Account {
-        val account = Accounts.find(HELP_OWNER) ?: Accounts.createBot(HELP_OWNER)!!
-        val settings = account.social.friendsChat
-        if (settings.name != HELP_NAME || settings.rankToKick != FriendsChatRank.JMOD) {
-            account.displayName = HELP_NAME
-            settings.name = HELP_NAME
-            settings.rankToEnter = FriendsChatRank.UNRANKED
-            settings.rankToSpeak = FriendsChatRank.UNRANKED
-            settings.rankToKick = FriendsChatRank.JMOD
-            Accounts.save(account)
-        }
-        return account
+    private suspend fun rejoinFriendsChat(account: Account) {
+        val saved = account.social.currentFriendsChat?.takeIf { it.isNotBlank() } ?: return
+        joinFriendsChat(account.username, saved)
     }
-
-    private suspend fun rejoinFriendsChat(account: Account) = joinFriendsChat(account.username, HELP_NAME)
 
     private suspend fun forgetCurrentFriendsChat(username: String) {
         val account = Accounts.find(username) ?: return
@@ -434,11 +397,10 @@ object SocialGateway {
             emit(username, SocialEvent.FriendsChatChanged(null))
             return
         }
-        if (!ownerName.equals(HELP_NAME, ignoreCase = true) && ownerName.formatPlayerNameForProtocol() != HELP_OWNER) {
-            notice(username, NoticeKind.FRIENDS_CHAT, "Help is the only friends chat.")
-            return joinFriendsChat(username, HELP_NAME)
-        }
-        val owner = helpOwner()
+        val owner = Accounts.findByDisplayName(ownerName) ?: Accounts.find(ownerName)
+            ?: return refuseJoin(username, "Unable to find that friends chat.")
+        if (owner.social.friendsChat.name == null)
+            return refuseJoin(username, "The friends chat you are trying to join is not set up yet.")
         if (owner.social.ignores.contains(username))
             return refuseJoin(username, "You are not allowed to join this user's friends chat channel.")
         if (!rankAllowed(fcRankOf(owner, from), owner.social.friendsChat.rankToEnter))
@@ -464,9 +426,11 @@ object SocialGateway {
         broadcastRoom(owner, room)
     }
 
-    private suspend fun leaveFriendsChat(username: String) {
+    private suspend fun leaveFriendsChat(username: String, forget: Boolean) {
+        if (forget) forgetCurrentFriendsChat(username)
         val ownerUsername = fcOwnerByMember.remove(username)
         if (ownerUsername != null) leaveRoom(username, ownerUsername)
+        if (forget) emit(username, SocialEvent.FriendsChatChanged(null))
     }
 
     private suspend fun leaveRoom(username: String, ownerUsername: String) {
@@ -505,6 +469,40 @@ object SocialGateway {
         leaveRoom(target.username, ownerUsername)
     }
 
+    private suspend fun setFriendsChatRank(username: String, name: String, rank: FriendsChatRank) {
+        val owner = Accounts.find(username) ?: return
+        val target = Accounts.findByDisplayName(name) ?: Accounts.find(name) ?: return
+        owner.social.friendsChat.setRank(target.username, rank.takeIf { it != FriendsChatRank.UNRANKED })
+        Accounts.save(owner)
+        fcRoomsByOwner[username]?.let { broadcastRoom(owner, it) }
+        if (target.username in owner.social.friends) emit(username, SocialEvent.FriendUpdated(friendEntryFor(owner, target)))
+    }
+
+    private suspend fun updateFriendsChatSettings(username: String, action: SocialAction.UpdateFriendsChatSettings) {
+        val account = Accounts.find(username) ?: return
+        with(account.social.friendsChat) {
+            name = action.name
+            rankToEnter = action.rankToEnter
+            rankToSpeak = action.rankToSpeak
+            rankToKick = action.rankToKick
+            rankToLS = action.rankToLootShare
+        }
+        Accounts.save(account)
+        val room = fcRoomsByOwner[username] ?: return
+        if (action.name == null) dissolveRoom(room) else broadcastRoom(account, room)
+    }
+
+    private suspend fun dissolveRoom(room: FcRoom) {
+        fcRoomsByOwner.remove(room.ownerUsername, room)
+        for (member in room.members.toList()) {
+            fcOwnerByMember.remove(member, room.ownerUsername)
+            forgetCurrentFriendsChat(member)
+            emit(member, SocialEvent.FriendsChatChanged(null))
+            notice(member, NoticeKind.FRIENDS_CHAT, "The channel has been disabled.")
+        }
+        room.members.clear()
+    }
+
     private suspend fun sayInOwnFriendsChat(username: String, message: ChatMessage) {
         val ownerUsername = fcOwnerByMember[username]
             ?: return notice(username, NoticeKind.FRIENDS_CHAT, "You are not currently connected to a friend's chat.")
@@ -514,7 +512,7 @@ object SocialGateway {
     suspend fun sayInFriendsChat(fromUsername: String, ownerUsername: String, message: String) =
         speakInFriendsChat(
             fromUsername.formatPlayerNameForProtocol(),
-            HELP_OWNER,
+            ownerUsername.formatPlayerNameForProtocol(),
             PublicChatMessage(message),
             requireMembership = false,
         )
@@ -529,7 +527,6 @@ object SocialGateway {
             return notice(fromUsername, NoticeKind.FRIENDS_CHAT, "You are not allowed to speak in that friends chat.")
         val chatName = owner.social.friendsChat.name ?: owner.username
         emit(room.members.toList(), SocialEvent.FriendsChatLine(chatName, speakerOf(from), message))
-        if (message !is QuickChatMessage) OfficialBridge.say("<" + from.displayName + "> " + message.message)
         if (message !is QuickChatMessage)
             SocialSubscribers.publish(FriendsChatMessageEvent(owner.displayName, from.displayName, from.rights, message.message))
     }
@@ -559,10 +556,10 @@ object SocialGateway {
             is SocialAction.RemoveIgnore -> removeIgnore(username, action.name)
             is SocialAction.SetPrivateStatus -> setPrivateStatus(username, action.status)
             is SocialAction.JoinFriendsChat -> joinFriendsChat(username, action.owner)
-            is SocialAction.LeaveFriendsChat -> Unit
+            is SocialAction.LeaveFriendsChat -> leaveFriendsChat(username, forget = true)
             is SocialAction.KickFromFriendsChat -> kickFromFriendsChat(username, action.name)
-            is SocialAction.SetFriendsChatRank -> Unit
-            is SocialAction.UpdateFriendsChatSettings -> Unit
+            is SocialAction.SetFriendsChatRank -> setFriendsChatRank(username, action.name, action.rank)
+            is SocialAction.UpdateFriendsChatSettings -> updateFriendsChatSettings(username, action)
             is SocialAction.SayInFriendsChat -> sayInOwnFriendsChat(username, action.message)
             is SocialAction.SendPrivateMessage -> sendPrivateMessage(username, action.to, action.message)
         }
