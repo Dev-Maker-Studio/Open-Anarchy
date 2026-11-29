@@ -119,10 +119,7 @@ object BridgeLayout {
         add(Loc.build_imp_lumbridge_bridge_edge2_mirror, ObjectShape.WALL_STRAIGHT, SOUTH, -CAP, FLANK_HIGH, 0)
         add(Loc.build_imp_lumbridge_bridge_edge2_mirror, ObjectShape.WALL_STRAIGHT, NORTH, CAP, FLANK_LOW, 0)
         add(Loc.build_imp_lumbridge_bridge_edge2, ObjectShape.WALL_STRAIGHT, SOUTH, CAP, FLANK_HIGH, 0)
-        for (across in LANES) {
-            add(Loc.build_imp_lumbridge_bridge_floor, ObjectShape.GROUND_DECORATION, EAST, -CAP, across, 0)
-            add(Loc.build_imp_lumbridge_bridge_floor, ObjectShape.GROUND_DECORATION, WEST, CAP, across, 0)
-        }
+        for (across in LANES) add(Loc.build_imp_lumbridge_bridge_floor, ObjectShape.GROUND_DECORATION, EAST, -CAP, across, 0)
         for (index in LOW_EDGE.indices) {
             val along = index - DECK_HALF
             add(LOW_EDGE[index], ObjectShape.WALL_STRAIGHT, NORTH, along, FLANK_LOW, DECK_LEVEL)
