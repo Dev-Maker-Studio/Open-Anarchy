@@ -6,6 +6,8 @@ import org.darkan.core.city.DugRoads
 import org.darkan.core.city.Service
 import org.darkan.core.gameval.gen.Loc
 import org.darkan.core.map.CarpetStops
+import org.darkan.core.map.GeneratedWorld
+import org.darkan.core.port.PortLayout
 import org.darkan.core.model.ObjectShape
 import world.gregs.voidps.cache.source.codec.WorldGenerator
 import org.darkan.core.map.WorldWindow
@@ -98,6 +100,7 @@ object WorldMapImage {
             && (!saved.isFile || cache.lastModified() >= saved.lastModified())
             && cities.none { it.touches(baseX, baseY, baseX + SQUARE_TILES - 1, baseY + SQUARE_TILES - 1) }
             && CarpetStops.all.none { it.iconX - baseX in 0 until SQUARE_TILES && it.iconY - baseY in 0 until SQUARE_TILES }
+            && GeneratedWorld.ports.none { it.touches(baseX, baseY, baseX + SQUARE_TILES - 1, baseY + SQUARE_TILES - 1) }
         if (reusable) return cache.readBytes() to false
         val data = squareBytes(saved, square, generator, cities, regionX, regionY)
         cache.parentFile.mkdirs()
@@ -184,6 +187,13 @@ object WorldMapImage {
             if (!city.touches(baseX, baseY, baseX + SQUARE_TILES - 1, baseY + SQUARE_TILES - 1)) continue
             for (piece in city.pieces()) {
                 if (piece.level != GROUND_LEVEL || piece.x - baseX !in 0 until SQUARE_TILES || piece.y - baseY !in 0 until SQUARE_TILES) continue
+                add(piece.loc, piece.shape, piece.rotation, piece.x - baseX, piece.y - baseY)
+            }
+        }
+        for (port in GeneratedWorld.ports) {
+            if (!port.touches(baseX, baseY, baseX + SQUARE_TILES - 1, baseY + SQUARE_TILES - 1)) continue
+            for (piece in PortLayout.pieces(port)) {
+                if (piece.x - baseX !in 0 until SQUARE_TILES || piece.y - baseY !in 0 until SQUARE_TILES) continue
                 add(piece.loc, piece.shape, piece.rotation, piece.x - baseX, piece.y - baseY)
             }
         }

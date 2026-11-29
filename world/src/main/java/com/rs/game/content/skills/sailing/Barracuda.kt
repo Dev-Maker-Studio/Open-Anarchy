@@ -131,7 +131,7 @@ object Barracuda {
 
     fun menu(player: Player, site: PortSite) {
         val courses = TrialCourse.at(site.kind)
-        player.sendOptionsDialogue("Barracuda Trials at port ${site.name}") {
+        player.sendOptionsDialogue("Barracuda Trials at ${site.name}") {
             courses.forEach { course ->
                 opExec("${course.label} (Sailing ${course.sailingLevel})") { rankMenu(player, site, course) }
             }
@@ -172,7 +172,7 @@ object Barracuda {
         if (voyage.trial != null) return player.sendMessage("You are already racing.")
         if (!site.inZone(voyage.tileX, voyage.tileY, TRIAL_ZONE_MARGIN)) return player.sendMessage("Start a trial from the waters of its port.")
         val layout = TrialLayouts.ring(site.shoreX, site.shoreY, site.dirX, site.dirY, course) { x, y -> Seas.clearWater(x, y) }
-            ?: return player.sendMessage("There is not enough open water at port ${site.name} for the ${course.label}.")
+            ?: return player.sendMessage("There is not enough open water at ${site.name} for the ${course.label}.")
         val run = TrialRun(course, rank, layout)
         layout.checkpoints.forEach { (x, y) -> run.buoys.add(spawn(Loc.sailing_trial_buoy, x, y)) }
         voyage.boat.crew.forEach { it.job = CrewJob.NONE }

@@ -6,6 +6,8 @@ import org.darkan.core.city.CityRegistry
 import org.darkan.core.dungeon.Dungeon
 import org.darkan.core.dungeon.DungeonGrid
 import org.darkan.core.dungeon.DungeonRegistry
+import org.darkan.core.port.PortPlan
+import org.darkan.core.port.PortPlanner
 import world.gregs.voidps.cache.source.codec.WorldGenerator
 
 object GeneratedWorld {
@@ -48,8 +50,14 @@ object GeneratedWorld {
     fun plainGenerator(): WorldGenerator = plain
 
     val generator: WorldGenerator by lazy {
-        WorldGenerator(WorldGenerator.DEFAULT_SEED, WorldWindow.origin(windowX), WorldWindow.origin(windowY), EnvVars.generateSize, cities)
+        WorldGenerator(WorldGenerator.DEFAULT_SEED, WorldWindow.origin(windowX), WorldWindow.origin(windowY), EnvVars.generateSize, cities, ports)
     }
+
+    val ports: List<PortPlan> by lazy {
+        if (!EnvVars.generateMaps) emptyList() else PortPlanner.plan(plainGenerator(), cities, WorldGenerator.DEFAULT_SEED)
+    }
+
+    fun portAt(x: Int, y: Int, margin: Int = 0): PortPlan? = ports.firstOrNull { it.covers(x, y, margin) }
 
     val dungeons: List<Dungeon> by lazy {
         if (!EnvVars.generateMaps) emptyList()

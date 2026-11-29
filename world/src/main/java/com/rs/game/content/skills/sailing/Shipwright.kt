@@ -38,7 +38,7 @@ object Shipwright {
         val site = PortSites.byName(npc.port) ?: return
         player.startConversation {
             npc(npc.id, HeadE.CHEERFUL, "Welcome to the yard, captain. Boats built, mended and recovered, at fair prices.")
-            options("Shipwright of port ${site.name}") {
+            options("Shipwright of ${site.name}") {
                 opExec("Buy a boat") { buyMenu(player, site) }
                 opExec("Upgrade hull, helm, sails or keel") { partsMenu(player, site) }
                 opExec("Fit facilities") { facilityMenu(player, site) }
@@ -82,7 +82,7 @@ object Shipwright {
                 )
                 BoatStore.save(boat)
                 Ports.refreshBoats(site)
-                player.sendMessage("You buy a ${type.name.lowercase()} named ${boat.name}. It is moored at port ${site.name}; use the gangplank to board.")
+                player.sendMessage("You buy a ${type.name.lowercase()} named ${boat.name}. It is moored at ${site.name}; use the gangplank to board.")
             }
         }
     }
@@ -270,7 +270,7 @@ object Shipwright {
             player.inventory.removeCoins(fee)
             boat.recover()
             moor(boat, site)
-            player.sendMessage("A port wizard hauls the ${boat.name} back to port ${site.name} for ${"%,d".format(fee)} coins.")
+            player.sendMessage("A port wizard hauls the ${boat.name} back to ${site.name} for ${"%,d".format(fee)} coins.")
         }
     }
 
@@ -281,7 +281,7 @@ object Shipwright {
             if (!player.inventory.hasCoins(fee)) return@chooseBoat player.sendMessage("The fee is ${"%,d".format(fee)} coins; cargo in the hold is lost.")
             player.inventory.removeCoins(fee)
             moveBoat(player, boat, site)
-            player.sendMessage("The ${boat.name} is moved to port ${site.name}. Its cargo is lost.")
+            player.sendMessage("The ${boat.name} is moved to ${site.name}. Its cargo is lost.")
         }
     }
 

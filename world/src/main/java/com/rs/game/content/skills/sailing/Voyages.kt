@@ -59,7 +59,7 @@ object Voyages {
     fun boardFriend(player: Player, site: PortSite, name: String) {
         if (active.containsKey(player.username) || guests.containsKey(player.username)) return player.sendMessage("You are already aboard a boat.")
         val captain = World.getPlayerByDisplay(name)?.takeIf { it !== player } ?: return player.sendMessage("$name is not online.")
-        val voyage = active[captain.username]?.takeIf { site.inZone(it.tileX, it.tileY, GUEST_ZONE_MARGIN) } ?: return player.sendMessage("${captain.displayName} has no boat at port ${site.name}.")
+        val voyage = active[captain.username]?.takeIf { site.inZone(it.tileX, it.tileY, GUEST_ZONE_MARGIN) } ?: return player.sendMessage("${captain.displayName} has no boat at ${site.name}.")
         if (voyage.guests.size + 1 >= voyage.boat.type.players) return player.sendMessage("The ${voyage.boat.name} is full.")
         player.stopAll()
         voyage.guests.add(player.username)
@@ -106,7 +106,7 @@ object Voyages {
 
     fun sectorLocalY(globalY: Int): Int = WorldWindow.toLocal(globalY, GeneratedWorld.windowY)
 
-    private fun sailable(x: Int, y: Int): Boolean {
+    fun sailable(x: Int, y: Int): Boolean {
         val globalX = WorldWindow.toGlobal(x, GeneratedWorld.windowX)
         val globalY = WorldWindow.toGlobal(y, GeneratedWorld.windowY)
         return globalX in 0 until WorldWindow.GRID_TILES && globalY in 0 until WorldWindow.GRID_TILES && PortSites.sailable(x, y)
@@ -116,6 +116,10 @@ object Voyages {
         if (active.containsKey(player.username)) return player.sendMessage("You are already aboard a boat.")
         val owned = BoatStore.ownedBy(player.username)
         if (owned.isEmpty()) return player.sendMessage("You own no boats. Speak to a Shipwright.")
+        owned.filter { it.state == BoatState.DOCKED && PortSites.byName(it.dockPort) == null }.forEach { boat ->
+            boat.dockPort = site.name
+            BoatStore.save(boat)
+        }
         val here = owned.filter { it.dockPort == site.name && it.state == BoatState.DOCKED }
         when {
             here.isEmpty() -> player.sendMessage("None of your boats is moored here. ${whereAre(owned)}")
@@ -125,7 +129,7 @@ object Voyages {
     }
 
     private fun whereAre(owned: List<Boat>): String =
-        owned.joinToString(" ") { "${it.name}: ${if (it.dockPort.isEmpty()) "unmoored" else "port ${it.dockPort}"} (${it.state.name.lowercase()})." }
+        owned.joinToString(" ") { "${it.name}: ${if (it.dockPort.isEmpty()) "unmoored" else "${it.dockPort}"} (${it.state.name.lowercase()})." }
 
     fun start(player: Player, boat: Boat, site: PortSite) {
         if (player.skills.getLevelForXp(Constants.SAILING) < boat.type.sailingLevel) {
@@ -137,7 +141,10 @@ object Voyages {
         Ports.active[site.name]?.boats?.remove(boat.id)?.finish()
         begin(player, boat, launch.first, launch.second, heading)
         SailorStore.of(player.username).lastDock = site.name
-        player.sendMessage("You board the ${boat.name}. Click the helm and choose Navigate to take the wheel, then steer out to sea.")
+        player.sendMessage(
+            if (boat.type == BoatType.RAFT) "You push off on the ${boat.name}. Click the water to sail, and click a pier or the shore beside you to step off."
+            else "You board the ${boat.name}. Click the helm and choose Navigate to take the wheel, then steer out to sea."
+        )
     }
 
     private fun launchPoint(site: PortSite, boat: Boat, x: Int, y: Int, heading: Int): Pair<Int, Int>? {
@@ -157,6 +164,7 @@ object Voyages {
         active[player.username] = voyage
         player.tele(Tile.of(x, y, GROUND_LEVEL))
         BoatStore.save(boat)
+        if (voyage.raft) return voyage
         voyage.deck.build(boat)
         voyage.deck.update(x, y, heading)
         SailingPanel.open(player, voyage)
@@ -175,13 +183,22 @@ object Voyages {
         if (!sailable(x, y)) {
             boat.state = BoatState.DOCKED
             BoatStore.save(boat)
-            return player.sendMessage("Your boat ${boat.name} drifted into harbour. Find it at port ${boat.dockPort}.")
+            return player.sendMessage("Your boat ${boat.name} drifted into harbour. Find it at ${boat.dockPort}.")
         }
         begin(player, boat, x, y, boat.heading)
         player.sendMessage("You are back aboard the ${boat.name}.")
     }
 
-    fun leave(player: Player) {
+    fun driftHome(voyage: Voyage, player: Player) {
+        val boat = voyage.boat
+        end(voyage)
+        boat.state = BoatState.DOCKED
+        BoatStore.save(boat)
+        PortSites.byName(boat.dockPort)?.let { Ports.refreshBoats(it) }
+        player.sendMessage("Left alone, the ${boat.name} drifts back to ${boat.dockPort.ifEmpty { "port" }}.")
+    }
+
+    fun leave(player: Player, landing: Tile? = null) {
         if (guests.containsKey(player.username)) return leaveGuest(player)
         val voyage = active[player.username] ?: return player.sendMessage("You are not aboard a boat.")
         val site = PortSites.nearest(voyage.tileX, voyage.tileY, LEAVE_RANGE) ?: return player.sendMessage("You can only leave your boat at a port.")
@@ -198,9 +215,9 @@ object Voyages {
         BoatStore.save(boat)
         SailorStore.of(player.username).lastDock = site.name
         SailorStore.save(SailorStore.of(player.username))
-        player.tele(Ports.landingTile(site))
+        player.tele(landing ?: Ports.landingTile(site))
         Ports.refreshBoats(site)
-        player.sendMessage("You moor the ${boat.name} at port ${site.name}.")
+        player.sendMessage("You moor the ${boat.name} at ${site.name}.")
     }
 
     private fun end(voyage: Voyage) {
@@ -209,7 +226,8 @@ object Voyages {
         voyage.trial = null
         releaseGuests(voyage)
         voyage.deck.clear()
-        World.getPlayerByUsername(voyage.username)?.let { SailingPanel.close(it) }
+        if (!voyage.raft) World.getPlayerByUsername(voyage.username)?.let { SailingPanel.close(it) }
+        voyage.route.clear()
         voyage.visual.finish()
         voyage.monsters.forEach { it.finish() }
         voyage.monsters.clear()
@@ -250,12 +268,17 @@ object Voyages {
         if (voyage.sickTicks > 0) voyage.sickTicks--
         if (voyage.ticks % HAZARD_TICKS == 0L) hazards(voyage, player)
         if (boat.state != BoatState.SAILING) return
-        val wasMoving = movement.speed > 0.0
-        movement.tick(::sailable)
-        if (wasMoving && movement.speed == 0.0) blocked(voyage, player)
-        BoatVisuals.move(voyage.visual, boat, voyage.tileX, voyage.tileY, movement.heading)
-        voyage.deck.update(voyage.tileX, voyage.tileY, movement.heading)
-        if (player.x != voyage.tileX || player.y != voyage.tileY) player.tele(Tile.of(voyage.tileX, voyage.tileY, GROUND_LEVEL))
+        if (voyage.raft) {
+            RaftSailing.tick(voyage, player)
+            if (voyage.ashore || active[voyage.username] !== voyage) return
+        } else {
+            val wasMoving = movement.speed > 0.0
+            movement.tick(::sailable)
+            if (wasMoving && movement.speed == 0.0) blocked(voyage, player)
+            BoatVisuals.move(voyage.visual, boat, voyage.tileX, voyage.tileY, movement.heading)
+            voyage.deck.update(voyage.tileX, voyage.tileY, movement.heading)
+            if (player.x != voyage.tileX || player.y != voyage.tileY) player.tele(Tile.of(voyage.tileX, voyage.tileY, GROUND_LEVEL))
+        }
         boat.heading = movement.heading
         boat.globalX = WorldWindow.toGlobal(voyage.tileX, GeneratedWorld.windowX)
         boat.globalY = WorldWindow.toGlobal(voyage.tileY, GeneratedWorld.windowY)
@@ -266,7 +289,7 @@ object Voyages {
         Barracuda.tick(voyage, player)
         Stations.tickCrewRepair(voyage, player)
         followGuests(voyage)
-        SailingPanel.sync(player, voyage)
+        if (!voyage.raft) SailingPanel.sync(player, voyage)
         if (voyage.ticks % MONSTER_TICKS == 0L) maybeSpawnMonster(voyage)
         if (voyage.ticks % WAGE_TICKS == 0L) wages(voyage, player)
         if (voyage.ticks - voyage.persistedTick >= PERSIST_TICKS) {
@@ -487,6 +510,7 @@ object Voyages {
     }
 
     fun handleHelmClick(player: Player, tile: Tile): Boolean {
+        active[player.username]?.takeIf { it.raft }?.let { return RaftSailing.click(player, it, tile) }
         val voyage = active[player.username]?.takeIf { it.atHelm } ?: return false
         val dx = tile.x - voyage.tileX
         val dy = tile.y - voyage.tileY

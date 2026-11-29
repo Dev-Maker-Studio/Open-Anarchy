@@ -80,7 +80,9 @@ object CityPlanner {
 
     fun citySeed(worldSeed: Long, index: Int): Long = worldSeed * SEED_STEP + CITY_SALT + index
 
-    fun cityName(seed: Long, index: Int): String = names.getOrNull(index) ?: Random(seed + NAME_SALT).let { random ->
+    fun cityName(seed: Long, index: Int): String = names.getOrNull(index) ?: seededName(seed)
+
+    fun seededName(seed: Long): String = Random(seed + NAME_SALT).let { random ->
         nameStarts[random.nextInt(nameStarts.size)] + nameMiddles[random.nextInt(nameMiddles.size)] + nameEnds[random.nextInt(nameEnds.size)]
     }
 

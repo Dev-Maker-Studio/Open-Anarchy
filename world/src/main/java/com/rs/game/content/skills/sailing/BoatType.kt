@@ -18,7 +18,7 @@ enum class BoatType(
     val visualNpc: Int,
     val visualSize: Int
 ) {
-    RAFT(1, 1, 3, 1, 2, 0, 1_000, 250, false, 4, 1, 0, Npc.sailing_raft, 2),
+    RAFT(1, 1, 3, 1, 2, 0, 1_000, 250, false, 4, 1, 0, Npc.sailing_raft, 1),
     SKIFF(15, 2, 5, 7, 5, 2, 15_000, 4_125, true, 12, 2, 1, Npc.sailing_skiff, 4),
     SLOOP(50, 3, 10, 11, 10, 5, 200_000, 50_000, true, 30, 4, 2, Npc.sailing_sloop, 5);
 

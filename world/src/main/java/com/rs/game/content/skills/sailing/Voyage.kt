@@ -1,6 +1,7 @@
 package com.rs.game.content.skills.sailing
 
 import com.rs.game.model.entity.npc.NPC
+import world.gregs.voidps.type.Tile
 import java.util.concurrent.ConcurrentHashMap
 
 private const val EXTRACTOR_TICKS = 109
@@ -31,6 +32,13 @@ class Voyage(
     val nets = boat.nets.map { NetState(it) }
     val guests: MutableSet<String> = ConcurrentHashMap.newKeySet()
     val monsters: MutableSet<SeaMonster> = ConcurrentHashMap.newKeySet()
+
+    val route = ArrayDeque<Tile>()
+    var landing: Tile? = null
+    var ashore = false
+    var boarding = false
+
+    val raft: Boolean get() = boat.type == BoatType.RAFT
 
     val tileX: Int get() = movement.x.toInt()
 

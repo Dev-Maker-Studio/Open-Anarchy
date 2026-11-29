@@ -42,6 +42,10 @@ Run from the server root: `python3 -I .claude/skills/questing/scripts/quests.py 
 - **Quest points** have no cap. Every quest that is added raises what a player can earn.
 - **Steps** are described in `SCHEMA.md`. Every quest ends by returning to its giver; that hand-in is not a step.
 
+## Ports
+
+Every ocean has one port (`GeneratedWorld.ports`, planned by `PortPlanner`), and a port is a quest area too: its area id is the port id (`port_<name>`, listed in `world.json` with the cities) and its only giver is `port_master`. `PortQuestPlanner` writes `data/quests/<port id>/generated.json` when the file is missing: four short gathering quests for what the islands of the oceans produce (grimy ranarr, grimy kwuarm, raw shark, raw rocktail, maple logs), handed in to the port master. Tier and so coins come from the port's distance to the centre, by the same formula as a city. Hand written port quests go in their own file beside it, with `"giver": "port_master"`.
+
 ## Difficulty and rewards
 
 - Tier is the threat level at the city's centre: 1 in the middle of the world, plus 1 for every 200 tiles out. Creatures and dungeons already scale with it, so the same step is harder farther out.

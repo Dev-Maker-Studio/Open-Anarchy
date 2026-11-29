@@ -90,7 +90,7 @@ private fun status(player: Player) {
     val boats = voyage?.let { listOf(it.boat) } ?: BoatStore.ownedBy(player.username)
     if (boats.isEmpty()) return player.sendMessage("You own no boats. Speak to a Shipwright at a port.")
     boats.forEach {
-        player.sendMessage("${it.name}: ${it.type.name.lowercase()}, ${it.hitpoints}/${it.maxHitpoints} HP, ${it.hull.name.lowercase()} hull, ${it.state.name.lowercase()}${if (it.dockPort.isNotEmpty()) " (last port ${it.dockPort})" else ""}.")
+        player.sendMessage("${it.name}: ${it.type.name.lowercase()}, ${it.hitpoints}/${it.maxHitpoints} HP, ${it.hull.name.lowercase()} hull, ${it.state.name.lowercase()}${if (it.dockPort.isNotEmpty()) " (last ${it.dockPort})" else ""}.")
     }
     voyage?.let {
         player.sendMessage("Motes ${it.trim.motes}, wind from ${Compass.nameOf(Wind.directionAt(PortSites.sector, World.getServerTicks()))}${it.trial?.let { run -> ", racing the ${run.course.label}" } ?: ""}.")
@@ -217,7 +217,7 @@ private fun ports(player: Player, teleport: Boolean) {
     if (teleport) {
         val site = found.first()
         player.tele(Ports.landingTile(site))
-        return player.sendMessage("Teleported to port ${site.name}.")
+        return player.sendMessage("Teleported to ${site.name}.")
     }
-    found.take(PORT_LIST_LIMIT).forEach { player.sendMessage("Port ${it.name}: ${it.kind.name.lowercase()}, shore ${it.shoreX},${it.shoreY}, level indicator ${it.threatLevel}.") }
+    found.take(PORT_LIST_LIMIT).forEach { player.sendMessage("${it.name}: ${it.kind.name.lowercase()}, shore ${it.shoreX},${it.shoreY}, level indicator ${it.threatLevel}.") }
 }
