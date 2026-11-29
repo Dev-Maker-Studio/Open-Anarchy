@@ -51,6 +51,24 @@ class CityShopTest {
     }
 
     @Test
+    fun `a general store stocks five rope that comes back like its other wares and a sword shop has none`() {
+        WorldHarness.boot()
+        assertTrue(CityShop(SWORD_SHOP).shop.defaultStock().none { it.id == Obj.rope })
+        assertEquals(5, amountOf(CityShop(GENERAL_STORE), Obj.rope))
+        val file = saved(GENERAL_STORE)
+        file.parentFile.mkdirs()
+        file.writeText("""{"coins":0,"items":[{"id":${Obj.rope},"amount":1}],"restocked":${System.currentTimeMillis() - RESTOCK_MILLIS * 2}}""")
+
+        val shop = CityShop(GENERAL_STORE)
+        shop.restock()
+        assertEquals(3, amountOf(shop, Obj.rope))
+        shop.restock()
+        saved(GENERAL_STORE).writeText(saved(GENERAL_STORE).readText().replace(Regex("\"restocked\":\\d+"), "\"restocked\":${System.currentTimeMillis() - RESTOCK_MILLIS * 10}"))
+
+        assertEquals(5, CityShop(GENERAL_STORE).also { it.restock() }.shop.defaultStock().first { it.id == Obj.rope }.amount)
+    }
+
+    @Test
     fun `a player buying pays the shop and the sale is saved for that shop alone`() {
         val harnessPlayer = WorldHarness.login("shopper")
         try {

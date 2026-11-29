@@ -24,6 +24,7 @@ private const val RESTOCK_MILLIS = RESTOCK_TICKS * 600L
 private const val DEED_STOCK = 3
 private const val DEED_REFRESH_TICKS = 2000
 private const val GENERAL_STORE_SUFFIX = "general_store"
+private const val ROPE_STOCK = 5
 
 private val DEFAULT_STOCK = mapOf(
     GENERAL_STORE_SUFFIX to "varrock_general_store",
@@ -49,7 +50,8 @@ private fun defaultStock(key: String): List<Item> {
         Logger.warn(CityShop::class.java, "defaultStock", "City shop $key has no default stock: vanilla shop $vanilla is not loaded")
         return emptyList()
     }
-    return shop.mainStock.map { it.item.id }.distinct().map { Item(it, shop.getDefaultQuantity(it)) }
+    val stock = shop.mainStock.map { it.item.id }.distinct().map { Item(it, shop.getDefaultQuantity(it)) }
+    return if (key.endsWith(GENERAL_STORE_SUFFIX)) stock.filter { it.id != Obj.rope } + Item(Obj.rope, ROPE_STOCK) else stock
 }
 
 private class SavedItem(val id: Int, val amount: Int)
