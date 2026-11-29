@@ -1,0 +1,10 @@
+{
+  "id": "arudale",
+  "name": "Arudale Sewers",
+  "theme": "sewer",
+  "seed": 7061812778547934982,
+  "slot": 196,
+  "entranceX": 3993,
+  "entranceY": 2389,
+  "origin": "city:arudale"
+}

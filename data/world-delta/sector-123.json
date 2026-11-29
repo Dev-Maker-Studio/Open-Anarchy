@@ -3,6 +3,17 @@
   "sector": 123,
   "added": [
     {
+      "x": 5661,
+      "y": 10884,
+      "plane": 0,
+      "id": 1276,
+      "shape": 10,
+      "rotation": 0,
+      "hp": -1,
+      "growAt": 0,
+      "growId": -1
+    },
+    {
       "x": 7555,
       "y": 7666,
       "plane": 0,
@@ -16,12 +27,57 @@
   ],
   "removed": [
     {
+      "x": 5659,
+      "y": 10885,
+      "plane": 0,
+      "id": 1316,
+      "shape": 10,
+      "rotation": 0,
+      "regrowAt": 0
+    },
+    {
+      "x": 7222,
+      "y": 10167,
+      "plane": 0,
+      "id": 1286,
+      "shape": 10,
+      "rotation": 2,
+      "regrowAt": 0
+    },
+    {
+      "x": 7548,
+      "y": 10150,
+      "plane": 0,
+      "id": 73931,
+      "shape": 10,
+      "rotation": 0,
+      "regrowAt": 0
+    },
+    {
+      "x": 7551,
+      "y": 10151,
+      "plane": 0,
+      "id": 2783,
+      "shape": 10,
+      "rotation": 0,
+      "regrowAt": 0
+    },
+    {
       "x": 7555,
       "y": 7667,
       "plane": 0,
       "id": 1276,
       "shape": 10,
       "rotation": 3,
+      "regrowAt": 0
+    },
+    {
+      "x": 5828,
+      "y": 10859,
+      "plane": 0,
+      "id": 1307,
+      "shape": 10,
+      "rotation": 0,
       "regrowAt": 0
     }
   ],

@@ -1,0 +1,10 @@
+{
+  "id": "pelendale",
+  "name": "Pelendale Sewers",
+  "theme": "sewer",
+  "seed": 1075671213544026079,
+  "slot": 112,
+  "entranceX": 5591,
+  "entranceY": 12887,
+  "origin": "city:pelendale"
+}

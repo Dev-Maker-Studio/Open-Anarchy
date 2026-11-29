@@ -1,0 +1,10 @@
+{
+  "id": "istawick",
+  "name": "Istawick Sewers",
+  "theme": "sewer",
+  "seed": 4708515209547426702,
+  "slot": 183,
+  "entranceX": 4523,
+  "entranceY": 13577,
+  "origin": "city:istawick"
+}

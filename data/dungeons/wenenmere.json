@@ -1,0 +1,10 @@
+{
+  "id": "wenenmere",
+  "name": "Wenenmere Sewers",
+  "theme": "sewer",
+  "seed": -2511001737740022389,
+  "slot": 59,
+  "entranceX": 3137,
+  "entranceY": 6360,
+  "origin": "city:wenenmere"
+}

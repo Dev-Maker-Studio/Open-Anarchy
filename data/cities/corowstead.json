@@ -1,0 +1,328 @@
+{
+  "id": "corowstead", "name": "Corowstead", "seed": 5764503, "centerX": 14450, "centerY": 7591, "halfSize": 34, "baseHeight": 61,
+  "streets": [
+    {"x": 14446, "y": 7587, "width": 9, "depth": 9},
+    {"x": 14430, "y": 7611, "width": 42, "depth": 2},
+    {"x": 14430, "y": 7569, "width": 42, "depth": 2},
+    {"x": 14428, "y": 7571, "width": 2, "depth": 42},
+    {"x": 14470, "y": 7571, "width": 2, "depth": 42},
+    {"x": 14416, "y": 7590, "width": 69, "depth": 3},
+    {"x": 14449, "y": 7557, "width": 3, "depth": 69}
+  ],
+  "buildings": [
+    {
+      "kind": "church", "x": 14452, "y": 7573, "width": 12, "depth": 14, "door": "WEST", "floors": 3, "wall": "stone", "floor": "flagstone", "roof": "none",
+      "furniture": []
+    },
+    {
+      "kind": "bank", "x": 14441, "y": 7571, "width": 8, "depth": 7, "door": "EAST", "floors": 2, "wall": "whitestone", "floor": "marble", "roof": "greyslate",
+      "furniture": [
+        {"loc": "ladder", "x": 1, "y": 5, "rotation": 2},
+        {"loc": "laddertop", "x": 1, "y": 5, "rotation": 2, "level": 1},
+        {"loc": "bankbooth", "x": 2, "y": 2, "rotation": 3},
+        {"loc": "bankbooth", "x": 2, "y": 3, "rotation": 3},
+        {"loc": "bankbooth", "x": 2, "y": 4, "rotation": 3},
+        {"loc": "barrel", "x": 6, "y": 1, "rotation": 2},
+        {"loc": "crate", "x": 6, "y": 5, "rotation": 2},
+        {"loc": "bed", "x": 2, "y": 1, "rotation": 2, "level": 1},
+        {"loc": "table", "x": 3, "y": 3, "rotation": 2, "level": 1},
+        {"loc": "chair", "x": 3, "y": 2, "rotation": 1, "level": 1},
+        {"loc": "bookcase", "x": 6, "y": 1, "rotation": 2, "level": 1},
+        {"loc": "crate", "x": 6, "y": 5, "rotation": 2, "level": 1}
+      ]
+    },
+    {
+      "kind": "smithy", "x": 14472, "y": 7597, "width": 9, "depth": 11, "door": "WEST", "floors": 1, "wall": "whitestone", "floor": "slate", "roof": "redslate",
+      "furniture": [
+        {"loc": "built_furnace", "x": 1, "y": 1, "rotation": 0},
+        {"loc": "loc_2783", "x": 4, "y": 2, "rotation": 0},
+        {"loc": "barrel", "x": 1, "y": 9, "rotation": 0}
+      ]
+    },
+    {
+      "kind": "market", "x": 14457, "y": 7600, "width": 9, "depth": 11, "door": "NORTH", "floors": 1, "wall": "whitestone", "floor": "cobble", "roof": "thatch",
+      "furniture": [
+        {"loc": "table", "x": 6, "y": 2, "rotation": 1},
+        {"loc": "table", "x": 4, "y": 2, "rotation": 1},
+        {"loc": "table", "x": 2, "y": 2, "rotation": 1},
+        {"loc": "crate", "x": 7, "y": 1, "rotation": 1},
+        {"loc": "barrel", "x": 1, "y": 1, "rotation": 1},
+        {"loc": "crate", "x": 1, "y": 9, "rotation": 1}
+      ]
+    },
+    {
+      "kind": "guardhouse", "x": 14472, "y": 7568, "width": 9, "depth": 11, "door": "WEST", "floors": 2, "wall": "whitestone", "floor": "flagstone", "roof": "greyslate",
+      "furniture": [
+        {"loc": "ladder", "x": 7, "y": 1, "rotation": 0},
+        {"loc": "laddertop", "x": 7, "y": 1, "rotation": 0, "level": 1},
+        {"loc": "bench", "x": 7, "y": 5, "rotation": 0},
+        {"loc": "barrel", "x": 1, "y": 9, "rotation": 0},
+        {"loc": "crate", "x": 1, "y": 1, "rotation": 0},
+        {"loc": "bed", "x": 6, "y": 9, "rotation": 0, "level": 1},
+        {"loc": "table", "x": 4, "y": 5, "rotation": 0, "level": 1},
+        {"loc": "chair", "x": 4, "y": 6, "rotation": 1, "level": 1},
+        {"loc": "bookcase", "x": 1, "y": 9, "rotation": 0, "level": 1},
+        {"loc": "crate", "x": 1, "y": 1, "rotation": 0, "level": 1}
+      ]
+    },
+    {
+      "kind": "realtor", "x": 14435, "y": 7559, "width": 8, "depth": 10, "door": "NORTH", "floors": 1, "wall": "whitestone", "floor": "darkwood", "roof": "greyslate",
+      "furniture": [
+        {"loc": "table", "x": 4, "y": 2, "rotation": 1},
+        {"loc": "bookcase", "x": 1, "y": 1, "rotation": 1},
+        {"loc": "chair", "x": 5, "y": 8, "rotation": 1},
+        {"loc": "bench", "x": 1, "y": 8, "rotation": 1}
+      ]
+    },
+    {
+      "kind": "house", "x": 14452, "y": 7559, "width": 8, "depth": 10, "door": "NORTH", "floors": 2, "wall": "lightwood", "floor": "darkwood", "roof": "thatch", "forSale": true,
+      "furniture": [
+        {"loc": "ladder", "x": 1, "y": 1, "rotation": 1},
+        {"loc": "laddertop", "x": 1, "y": 1, "rotation": 1, "level": 1}
+      ]
+    },
+    {
+      "kind": "house", "x": 14427, "y": 7559, "width": 7, "depth": 10, "door": "NORTH", "floors": 2, "wall": "greyplaster", "floor": "terracotta", "roof": "redslate", "forSale": true,
+      "furniture": [
+        {"loc": "ladder", "x": 1, "y": 1, "rotation": 1},
+        {"loc": "laddertop", "x": 1, "y": 1, "rotation": 1, "level": 1}
+      ]
+    },
+    {
+      "kind": "house", "x": 14434, "y": 7613, "width": 9, "depth": 11, "door": "SOUTH", "floors": 2, "wall": "lightwood", "floor": "planks", "roof": "reed",
+      "furniture": [
+        {"loc": "ladder", "x": 7, "y": 9, "rotation": 3},
+        {"loc": "laddertop", "x": 7, "y": 9, "rotation": 3, "level": 1},
+        {"loc": "table", "x": 4, "y": 5, "rotation": 3},
+        {"loc": "chair", "x": 3, "y": 5, "rotation": 1},
+        {"loc": "chair", "x": 5, "y": 5, "rotation": 3},
+        {"loc": "bookcase", "x": 1, "y": 9, "rotation": 3},
+        {"loc": "barrel", "x": 1, "y": 1, "rotation": 3},
+        {"loc": "crate", "x": 7, "y": 1, "rotation": 3},
+        {"loc": "bed", "x": 1, "y": 8, "rotation": 3, "level": 1},
+        {"loc": "table", "x": 4, "y": 5, "rotation": 3, "level": 1},
+        {"loc": "chair", "x": 3, "y": 5, "rotation": 1, "level": 1},
+        {"loc": "bookcase", "x": 1, "y": 1, "rotation": 3, "level": 1},
+        {"loc": "crate", "x": 7, "y": 1, "rotation": 3, "level": 1}
+      ]
+    },
+    {
+      "kind": "general_store", "x": 14431, "y": 7571, "width": 8, "depth": 8, "door": "SOUTH", "floors": 2, "wall": "lightwood", "floor": "planks", "roof": "redslate",
+      "furniture": [
+        {"loc": "ladder", "x": 1, "y": 6, "rotation": 3},
+        {"loc": "laddertop", "x": 1, "y": 6, "rotation": 3, "level": 1},
+        {"loc": "table", "x": 3, "y": 5, "rotation": 3},
+        {"loc": "table", "x": 4, "y": 5, "rotation": 3},
+        {"loc": "table", "x": 5, "y": 5, "rotation": 3},
+        {"loc": "crate", "x": 1, "y": 1, "rotation": 3},
+        {"loc": "bed", "x": 1, "y": 5, "rotation": 3, "level": 1},
+        {"loc": "table", "x": 4, "y": 4, "rotation": 3, "level": 1},
+        {"loc": "chair", "x": 3, "y": 4, "rotation": 1, "level": 1},
+        {"loc": "bookcase", "x": 1, "y": 1, "rotation": 3, "level": 1}
+      ]
+    },
+    {
+      "kind": "herblore_shop", "x": 14420, "y": 7606, "width": 8, "depth": 9, "door": "EAST", "floors": 1, "wall": "greyplaster", "floor": "stone", "roof": "redslate",
+      "furniture": [
+        {"loc": "table", "x": 2, "y": 3, "rotation": 2},
+        {"loc": "table", "x": 2, "y": 4, "rotation": 2},
+        {"loc": "table", "x": 2, "y": 5, "rotation": 2},
+        {"loc": "shelves1", "x": 1, "y": 1, "rotation": 2},
+        {"loc": "shelves1", "x": 1, "y": 7, "rotation": 2},
+        {"loc": "crate", "x": 6, "y": 1, "rotation": 2},
+        {"loc": "barrel", "x": 6, "y": 7, "rotation": 2}
+      ]
+    },
+    {
+      "kind": "farming_shop", "x": 14437, "y": 7583, "width": 9, "depth": 7, "door": "NORTH", "floors": 1, "wall": "lightwood", "floor": "sandstone", "roof": "redslate",
+      "furniture": [
+        {"loc": "table", "x": 5, "y": 2, "rotation": 1},
+        {"loc": "table", "x": 4, "y": 2, "rotation": 1},
+        {"loc": "table", "x": 3, "y": 2, "rotation": 1},
+        {"loc": "shelves1", "x": 7, "y": 1, "rotation": 1},
+        {"loc": "shelves1", "x": 1, "y": 1, "rotation": 1},
+        {"loc": "crate", "x": 7, "y": 5, "rotation": 1},
+        {"loc": "barrel", "x": 1, "y": 5, "rotation": 1}
+      ]
+    },
+    {
+      "kind": "barber", "x": 14419, "y": 7573, "width": 9, "depth": 7, "door": "EAST", "floors": 1, "wall": "greyplaster", "floor": "cream", "roof": "blueslate",
+      "furniture": [
+        {"loc": "fai_falador_barbers_chair", "x": 2, "y": 2, "rotation": 2},
+        {"loc": "fai_falador_barbers_mirror", "x": 1, "y": 2, "rotation": 2},
+        {"loc": "fai_falador_barbers_chair", "x": 2, "y": 4, "rotation": 2},
+        {"loc": "fai_falador_barbers_mirror", "x": 1, "y": 4, "rotation": 2},
+        {"loc": "bench", "x": 7, "y": 1, "rotation": 2},
+        {"loc": "crate", "x": 7, "y": 5, "rotation": 2}
+      ]
+    },
+    {
+      "kind": "sword_shop", "x": 14431, "y": 7604, "width": 10, "depth": 7, "door": "NORTH", "floors": 2, "wall": "lightwood", "floor": "flagstone", "roof": "thatch",
+      "furniture": [
+        {"loc": "ladder", "x": 1, "y": 1, "rotation": 1},
+        {"loc": "laddertop", "x": 1, "y": 1, "rotation": 1, "level": 1},
+        {"loc": "table", "x": 6, "y": 2, "rotation": 1},
+        {"loc": "table", "x": 5, "y": 2, "rotation": 1},
+        {"loc": "table", "x": 4, "y": 2, "rotation": 1},
+        {"loc": "barrel", "x": 1, "y": 5, "rotation": 1},
+        {"loc": "table", "x": 5, "y": 3, "rotation": 1, "level": 1},
+        {"loc": "chair", "x": 6, "y": 3, "rotation": 1, "level": 1},
+        {"loc": "crate", "x": 1, "y": 5, "rotation": 1, "level": 1}
+      ]
+    },
+    {
+      "kind": "archery_shop", "x": 14463, "y": 7562, "width": 8, "depth": 7, "door": "NORTH", "floors": 1, "wall": "lightwood", "floor": "darkwood", "roof": "thatch",
+      "furniture": [
+        {"loc": "table", "x": 5, "y": 2, "rotation": 1},
+        {"loc": "table", "x": 4, "y": 2, "rotation": 1},
+        {"loc": "table", "x": 3, "y": 2, "rotation": 1},
+        {"loc": "shelves1", "x": 1, "y": 1, "rotation": 1},
+        {"loc": "barrel", "x": 1, "y": 5, "rotation": 1}
+      ]
+    },
+    {
+      "kind": "magic_shop", "x": 14463, "y": 7613, "width": 8, "depth": 7, "door": "SOUTH", "floors": 1, "wall": "lightwood", "floor": "slate", "roof": "redslate",
+      "furniture": [
+        {"loc": "table", "x": 3, "y": 4, "rotation": 3},
+        {"loc": "table", "x": 4, "y": 4, "rotation": 3},
+        {"loc": "table", "x": 5, "y": 4, "rotation": 3},
+        {"loc": "shelves1", "x": 1, "y": 5, "rotation": 3},
+        {"loc": "crate", "x": 1, "y": 1, "rotation": 3}
+      ]
+    },
+    {
+      "kind": "clothes_shop", "x": 14420, "y": 7593, "width": 8, "depth": 10, "door": "EAST", "floors": 2, "wall": "greyplaster", "floor": "terracotta", "roof": "blueslate",
+      "furniture": [
+        {"loc": "ladder", "x": 1, "y": 1, "rotation": 2},
+        {"loc": "laddertop", "x": 1, "y": 1, "rotation": 2, "level": 1},
+        {"loc": "table", "x": 2, "y": 4, "rotation": 2},
+        {"loc": "table", "x": 2, "y": 5, "rotation": 2},
+        {"loc": "table", "x": 2, "y": 6, "rotation": 2},
+        {"loc": "crate", "x": 6, "y": 1, "rotation": 2},
+        {"loc": "bed", "x": 2, "y": 1, "rotation": 2, "level": 1},
+        {"loc": "table", "x": 3, "y": 5, "rotation": 2, "level": 1},
+        {"loc": "chair", "x": 3, "y": 4, "rotation": 1, "level": 1},
+        {"loc": "bookcase", "x": 6, "y": 1, "rotation": 2, "level": 1}
+      ]
+    },
+    {
+      "kind": "food_shop", "x": 14433, "y": 7593, "width": 9, "depth": 8, "door": "SOUTH", "floors": 1, "wall": "greyplaster", "floor": "sandstone", "roof": "reed",
+      "furniture": [
+        {"loc": "table", "x": 3, "y": 5, "rotation": 3},
+        {"loc": "table", "x": 4, "y": 5, "rotation": 3},
+        {"loc": "table", "x": 5, "y": 5, "rotation": 3},
+        {"loc": "shelves1", "x": 1, "y": 6, "rotation": 3},
+        {"loc": "shelves1", "x": 7, "y": 6, "rotation": 3},
+        {"loc": "crate", "x": 1, "y": 1, "rotation": 3},
+        {"loc": "barrel", "x": 7, "y": 1, "rotation": 3}
+      ]
+    },
+    {
+      "kind": "armour_shop", "x": 14420, "y": 7582, "width": 7, "depth": 8, "door": "NORTH", "floors": 2, "wall": "greyplaster", "floor": "stone", "roof": "blueslate",
+      "furniture": [
+        {"loc": "ladder", "x": 1, "y": 1, "rotation": 1},
+        {"loc": "laddertop", "x": 1, "y": 1, "rotation": 1, "level": 1},
+        {"loc": "table", "x": 4, "y": 2, "rotation": 1},
+        {"loc": "table", "x": 3, "y": 2, "rotation": 1},
+        {"loc": "table", "x": 2, "y": 2, "rotation": 1},
+        {"loc": "shelves1", "x": 5, "y": 1, "rotation": 1},
+        {"loc": "crate", "x": 5, "y": 6, "rotation": 1},
+        {"loc": "barrel", "x": 1, "y": 6, "rotation": 1},
+        {"loc": "bed", "x": 5, "y": 2, "rotation": 1, "level": 1},
+        {"loc": "table", "x": 3, "y": 3, "rotation": 1, "level": 1},
+        {"loc": "chair", "x": 4, "y": 3, "rotation": 1, "level": 1},
+        {"loc": "bookcase", "x": 5, "y": 6, "rotation": 1, "level": 1},
+        {"loc": "crate", "x": 1, "y": 6, "rotation": 1, "level": 1}
+      ]
+    },
+    {
+      "kind": "fishing_shop", "x": 14454, "y": 7613, "width": 8, "depth": 8, "door": "SOUTH", "floors": 1, "wall": "greyplaster", "floor": "planks", "roof": "blueslate",
+      "furniture": [
+        {"loc": "table", "x": 3, "y": 5, "rotation": 3},
+        {"loc": "table", "x": 4, "y": 5, "rotation": 3},
+        {"loc": "table", "x": 5, "y": 5, "rotation": 3},
+        {"loc": "shelves1", "x": 1, "y": 6, "rotation": 3},
+        {"loc": "crate", "x": 1, "y": 1, "rotation": 3}
+      ]
+    },
+    {
+      "kind": "staff_shop", "x": 14472, "y": 7582, "width": 10, "depth": 8, "door": "WEST", "floors": 1, "wall": "greyplaster", "floor": "golden", "roof": "reed",
+      "furniture": [
+        {"loc": "table", "x": 7, "y": 5, "rotation": 0},
+        {"loc": "table", "x": 7, "y": 4, "rotation": 0},
+        {"loc": "table", "x": 7, "y": 3, "rotation": 0},
+        {"loc": "shelves1", "x": 8, "y": 1, "rotation": 0},
+        {"loc": "barrel", "x": 1, "y": 1, "rotation": 0}
+      ]
+    },
+    {
+      "kind": "house", "x": 14472, "y": 7609, "width": 7, "depth": 7, "door": "WEST", "floors": 2, "wall": "lightwood", "floor": "sandstone", "roof": "blueslate",
+      "furniture": [
+        {"loc": "ladder", "x": 5, "y": 1, "rotation": 0},
+        {"loc": "laddertop", "x": 5, "y": 1, "rotation": 0, "level": 1},
+        {"loc": "table", "x": 3, "y": 3, "rotation": 0},
+        {"loc": "chair", "x": 3, "y": 4, "rotation": 1},
+        {"loc": "chair", "x": 3, "y": 2, "rotation": 3},
+        {"loc": "bookcase", "x": 5, "y": 5, "rotation": 0},
+        {"loc": "barrel", "x": 1, "y": 5, "rotation": 0},
+        {"loc": "crate", "x": 1, "y": 1, "rotation": 0},
+        {"loc": "bed", "x": 4, "y": 5, "rotation": 0, "level": 1},
+        {"loc": "table", "x": 3, "y": 3, "rotation": 0, "level": 1},
+        {"loc": "chair", "x": 3, "y": 4, "rotation": 1, "level": 1},
+        {"loc": "bookcase", "x": 1, "y": 5, "rotation": 0, "level": 1},
+        {"loc": "crate", "x": 1, "y": 1, "rotation": 0, "level": 1}
+      ]
+    },
+    {
+      "kind": "house", "x": 14442, "y": 7602, "width": 7, "depth": 7, "door": "EAST", "floors": 2, "wall": "lightwood", "floor": "sandstone", "roof": "reed",
+      "furniture": [
+        {"loc": "ladder", "x": 1, "y": 5, "rotation": 2},
+        {"loc": "laddertop", "x": 1, "y": 5, "rotation": 2, "level": 1},
+        {"loc": "table", "x": 3, "y": 3, "rotation": 2},
+        {"loc": "chair", "x": 3, "y": 2, "rotation": 1},
+        {"loc": "chair", "x": 3, "y": 4, "rotation": 3},
+        {"loc": "bookcase", "x": 1, "y": 1, "rotation": 2},
+        {"loc": "barrel", "x": 5, "y": 1, "rotation": 2},
+        {"loc": "crate", "x": 5, "y": 5, "rotation": 2},
+        {"loc": "bed", "x": 2, "y": 1, "rotation": 2, "level": 1},
+        {"loc": "table", "x": 3, "y": 3, "rotation": 2, "level": 1},
+        {"loc": "chair", "x": 3, "y": 2, "rotation": 1, "level": 1},
+        {"loc": "bookcase", "x": 5, "y": 1, "rotation": 2, "level": 1},
+        {"loc": "crate", "x": 5, "y": 5, "rotation": 2, "level": 1}
+      ]
+    }
+  ],
+  "residents": [
+    {"npc": 456, "x": 14459, "y": 7575, "role": "priest"},
+    {"npc": 0, "x": 14462, "y": 7577, "role": "congregant"},
+    {"npc": 668, "x": 14456, "y": 7579, "role": "congregant"},
+    {"npc": 7969, "x": 14460, "y": 7581, "role": "congregant"},
+    {"npc": 8864, "x": 14457, "y": 7581, "role": "congregant"},
+    {"npc": 758, "x": 14460, "y": 7579, "role": "congregant"},
+    {"npc": 4589, "x": 14456, "y": 7577, "role": "congregant"},
+    {"npc": 494, "x": 14442, "y": 7573, "role": "banker"},
+    {"npc": 494, "x": 14442, "y": 7574, "role": "banker"},
+    {"npc": 9, "x": 14476, "y": 7574, "role": "guard"},
+    {"npc": 9, "x": 14476, "y": 7572, "role": "guard"},
+    {"npc": 15718, "x": 14439, "y": 7560, "role": "realtor"},
+    {"npc": 9, "x": 14440, "y": 7611, "role": "patrol"},
+    {"npc": 9, "x": 14460, "y": 7571, "role": "patrol"},
+    {"npc": 9, "x": 14430, "y": 7581, "role": "patrol"},
+    {"npc": 9, "x": 14470, "y": 7601, "role": "patrol"},
+    {"npc": 15697, "x": 14435, "y": 7577, "role": "shopkeeper", "shop": "corowstead_general_store"},
+    {"npc": 15684, "x": 14421, "y": 7610, "role": "shopkeeper", "shop": "corowstead_potion_ingredients"},
+    {"npc": 15675, "x": 14421, "y": 7609, "role": "shopkeeper", "shop": "corowstead_rare_ingredients"},
+    {"npc": 15701, "x": 14421, "y": 7611, "role": "shopkeeper", "shop": "corowstead_exotic_ingredients"},
+    {"npc": 15686, "x": 14441, "y": 7584, "role": "shopkeeper", "shop": "corowstead_master_farmer_seeds"},
+    {"npc": 15688, "x": 14442, "y": 7584, "role": "shopkeeper", "shop": "corowstead_master_farmer_herb_seeds"},
+    {"npc": 598, "x": 14423, "y": 7576, "role": "barber"},
+    {"npc": 15684, "x": 14436, "y": 7605, "role": "shopkeeper", "shop": "corowstead_sword_shop"},
+    {"npc": 15706, "x": 14467, "y": 7563, "role": "shopkeeper", "shop": "corowstead_archery_shop"},
+    {"npc": 15707, "x": 14467, "y": 7618, "role": "shopkeeper", "shop": "corowstead_magic_shop"},
+    {"npc": 15701, "x": 14421, "y": 7598, "role": "shopkeeper", "shop": "corowstead_clothes_shop"},
+    {"npc": 15688, "x": 14437, "y": 7599, "role": "shopkeeper", "shop": "corowstead_food_shop"},
+    {"npc": 15667, "x": 14423, "y": 7583, "role": "shopkeeper", "shop": "corowstead_armour_shop"},
+    {"npc": 15708, "x": 14458, "y": 7619, "role": "shopkeeper", "shop": "corowstead_fishing_shop"},
+    {"npc": 15673, "x": 14480, "y": 7586, "role": "shopkeeper", "shop": "corowstead_staff_shop"}
+  ]
+}

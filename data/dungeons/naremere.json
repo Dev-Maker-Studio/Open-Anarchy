@@ -1,0 +1,10 @@
+{
+  "id": "naremere",
+  "name": "Naremere Sewers",
+  "theme": "sewer",
+  "seed": 1043665355828577374,
+  "slot": 192,
+  "entranceX": 4990,
+  "entranceY": 834,
+  "origin": "city:naremere"
+}

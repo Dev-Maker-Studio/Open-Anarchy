@@ -1,0 +1,127 @@
+{
+  "area": "port_varanhollow",
+  "seed": -5443184676969703696,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_varanhollow_port_master_shark",
+      "name": "Shark off the Islands (Port Varanhollow)",
+      "area": "port_varanhollow",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Varanhollow wants 74 raw shark from the islands.",
+      "intro": [
+        "The cooks want raw shark, and the sharks keep to the island shores.",
+        "Sail out, gather 74 raw shark and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 74,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "port_varanhollow_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Varanhollow)",
+      "area": "port_varanhollow",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Varanhollow wants 44 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 44 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 44,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    },
+    {
+      "id": "port_varanhollow_port_master_ranarr",
+      "name": "Ranarr for the Apothecaries (Port Varanhollow)",
+      "area": "port_varanhollow",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Varanhollow wants 89 grimy ranarr from the islands.",
+      "intro": [
+        "The apothecaries inland pay well for grimy ranarr, and it only grows wild on the islands out there.",
+        "Sail out, gather 89 grimy ranarr and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 89,
+          "item": "unidentified_ranarr"
+        }
+      ]
+    },
+    {
+      "id": "port_varanhollow_port_master_kwuarm",
+      "name": "The Kwuarm Order (Port Varanhollow)",
+      "area": "port_varanhollow",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Varanhollow wants 44 grimy kwuarm from the islands.",
+      "intro": [
+        "A herbalist has a standing order for grimy kwuarm. Only some of the islands grow it, so you will have to look.",
+        "Sail out, gather 44 grimy kwuarm and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 44,
+          "item": "unidentified_kwuarm"
+        }
+      ]
+    }
+  ]
+}

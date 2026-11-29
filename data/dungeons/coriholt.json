@@ -1,0 +1,10 @@
+{
+  "id": "coriholt",
+  "name": "Coriholt Sewers",
+  "theme": "sewer",
+  "seed": -839865495414343672,
+  "slot": 165,
+  "entranceX": 13680,
+  "entranceY": 7561,
+  "origin": "city:coriholt"
+}

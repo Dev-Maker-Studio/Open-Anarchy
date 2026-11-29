@@ -1,0 +1,10 @@
+{
+  "id": "orumoor",
+  "name": "Orumoor Sewers",
+  "theme": "sewer",
+  "seed": -7866838370877157511,
+  "slot": 106,
+  "entranceX": 4533,
+  "entranceY": 4280,
+  "origin": "city:orumoor"
+}

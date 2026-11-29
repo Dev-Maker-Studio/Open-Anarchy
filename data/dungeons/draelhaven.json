@@ -1,0 +1,10 @@
+{
+  "id": "draelhaven",
+  "name": "Draelhaven Sewers",
+  "theme": "sewer",
+  "seed": -9176005602287536923,
+  "slot": 100,
+  "entranceX": 9640,
+  "entranceY": 3655,
+  "origin": "city:draelhaven"
+}

@@ -1,0 +1,127 @@
+{
+  "area": "port_varelmoor",
+  "seed": -6412351305014590844,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_varelmoor_port_master_maple",
+      "name": "Island Maple (Port Varelmoor)",
+      "area": "port_varelmoor",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Varelmoor wants 109 maple logs from the islands.",
+      "intro": [
+        "The shipwright swears by island maple. Cut some out there and bring the logs back.",
+        "Sail out, gather 109 maple logs and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 109,
+          "item": "maple_logs"
+        }
+      ]
+    },
+    {
+      "id": "port_varelmoor_port_master_kwuarm",
+      "name": "The Kwuarm Order (Port Varelmoor)",
+      "area": "port_varelmoor",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Varelmoor wants 41 grimy kwuarm from the islands.",
+      "intro": [
+        "A herbalist has a standing order for grimy kwuarm. Only some of the islands grow it, so you will have to look.",
+        "Sail out, gather 41 grimy kwuarm and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 41,
+          "item": "unidentified_kwuarm"
+        }
+      ]
+    },
+    {
+      "id": "port_varelmoor_port_master_ranarr",
+      "name": "Ranarr for the Apothecaries (Port Varelmoor)",
+      "area": "port_varelmoor",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Varelmoor wants 82 grimy ranarr from the islands.",
+      "intro": [
+        "The apothecaries inland pay well for grimy ranarr, and it only grows wild on the islands out there.",
+        "Sail out, gather 82 grimy ranarr and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 82,
+          "item": "unidentified_ranarr"
+        }
+      ]
+    },
+    {
+      "id": "port_varelmoor_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Varelmoor)",
+      "area": "port_varelmoor",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Varelmoor wants 41 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 41 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 41,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    }
+  ]
+}

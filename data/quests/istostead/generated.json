@@ -1,0 +1,1066 @@
+{
+  "area": "istostead",
+  "seed": 5764582,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "istostead_banker_parcel",
+      "name": "A Parcel for the Armour Shop Keeper",
+      "area": "istostead",
+      "giver": "banker",
+      "length": "short",
+      "summary": "Carry a parcel across Istostead to the armour shop keeper.",
+      "intro": [
+        "This should have gone to the armour shop keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "istostead",
+            "giver": "armour_shop"
+          },
+          "lines": [
+            "player: A delivery from the banker.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istostead_realtor_word",
+      "name": "Word to the Banker",
+      "area": "istostead",
+      "giver": "realtor",
+      "length": "short",
+      "summary": "Call on the banker of Istostead and bring back their answer.",
+      "intro": [
+        "I need an answer from the banker and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "istostead",
+            "giver": "banker"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "istostead",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The realtor sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istostead_general_store_scout",
+      "name": "Eyes on the Istostead Sewers",
+      "area": "istostead",
+      "giver": "general_store",
+      "length": "short",
+      "summary": "Climb down into Istostead Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Istostead Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "istostead"
+          }
+        }
+      ]
+    },
+    {
+      "id": "istostead_potion_ingredients_cull",
+      "name": "Trouble with Spiders",
+      "area": "istostead",
+      "giver": "potion_ingredients",
+      "length": "short",
+      "summary": "The potion ingredients keeper wants the spider near Istostead thinned out.",
+      "intro": [
+        "The spider beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 65 of them close to Istostead and I will make it worth your while."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "spider",
+          "amount": 65,
+          "where": {
+            "area": "istostead",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "istostead_rare_ingredients_stock",
+      "name": "Short on Raw Shark",
+      "area": "istostead",
+      "giver": "rare_ingredients",
+      "length": "short",
+      "summary": "The rare ingredients keeper of Istostead has run out of raw shark.",
+      "intro": [
+        "My stores are bare. I need 65 raw shark and nobody in Istostead has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 65,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "istostead_exotic_ingredients_parcel",
+      "name": "A Parcel for the Armour Shop Keeper (Exotic Ingredients Keeper)",
+      "area": "istostead",
+      "giver": "exotic_ingredients",
+      "length": "short",
+      "summary": "Carry a parcel across Istostead to the armour shop keeper.",
+      "intro": [
+        "This should have gone to the armour shop keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "istostead",
+            "giver": "armour_shop"
+          },
+          "lines": [
+            "player: A delivery from the exotic ingredients keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istostead_master_farmer_seeds_word",
+      "name": "Word to the Armour Shop Keeper",
+      "area": "istostead",
+      "giver": "master_farmer_seeds",
+      "length": "short",
+      "summary": "Call on the armour shop keeper of Istostead and bring back their answer.",
+      "intro": [
+        "I need an answer from the armour shop keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "istostead",
+            "giver": "armour_shop"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "istostead",
+            "giver": "armour_shop"
+          },
+          "lines": [
+            "player: The master farmer seeds keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istostead_master_farmer_herb_seeds_scout",
+      "name": "Eyes on the Istostead Sewers (Master Farmer Herb Seeds Keeper)",
+      "area": "istostead",
+      "giver": "master_farmer_herb_seeds",
+      "length": "short",
+      "summary": "Climb down into Istostead Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Istostead Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "istostead"
+          }
+        }
+      ]
+    },
+    {
+      "id": "istostead_banker_hunt",
+      "name": "The Long Hunt",
+      "area": "istostead",
+      "giver": "banker",
+      "length": "medium",
+      "summary": "Hunt the creatures around Istostead and bring back raw shark.",
+      "intro": [
+        "The wilds around Istostead need a firm hand. Start with 65 black bear outside the walls, then 104 cave slime down in Istostead Sewers.",
+        "When that is done, bring me 65 raw shark to show for it."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "black bear",
+          "amount": 65,
+          "where": {
+            "area": "istostead",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "cave slime",
+          "amount": 104,
+          "where": {
+            "dungeon": "istostead"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 65,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "istostead_realtor_council",
+      "name": "Votes for the Council",
+      "area": "istostead",
+      "giver": "realtor",
+      "length": "medium",
+      "summary": "Gather support around Istostead for the realtor.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the staff shop keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "istostead",
+            "giver": "staff_shop"
+          },
+          "lines": [
+            "player: The realtor asks whether you will stand with them at the next council.",
+            "I will, if the barber does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "istostead",
+            "giver": "barber"
+          },
+          "lines": [
+            "player: A sealed note, from the staff shop keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "istostead",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "istostead_general_store_sweep",
+      "name": "Sweeping the Istostead Sewers",
+      "area": "istostead",
+      "giver": "general_store",
+      "length": "medium",
+      "summary": "Clear giant spider out of Istostead Sewers and tell the exotic ingredients keeper.",
+      "intro": [
+        "Istostead Sewers is crawling with giant spider, and they come up through the drains.",
+        "Go down, kill 104 of them, then let the exotic ingredients keeper know their cellar is safe."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Both done? Istostead owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "istostead"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 104,
+          "where": {
+            "dungeon": "istostead"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "istostead",
+            "giver": "exotic_ingredients"
+          },
+          "lines": [
+            "player: Istostead Sewers is clearer than it was. 104 giant spider fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istostead_potion_ingredients_supply",
+      "name": "Supply Run to Yaromere",
+      "area": "istostead",
+      "giver": "potion_ingredients",
+      "length": "medium",
+      "summary": "Gather magic logs for the potion ingredients keeper, then carry a shipment to Yaromere.",
+      "intro": [
+        "I have an order from Yaromere and nothing to fill it with.",
+        "Bring me 78 magic logs, then take the packed shipment to the banker there and do some business while you are in town."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 78,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "yaromere",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Goods from the potion ingredients keeper in Istostead.",
+            "From Istostead? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "yaromere",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "istostead_rare_ingredients_hunt",
+      "name": "The Long Hunt (Rare Ingredients Keeper)",
+      "area": "istostead",
+      "giver": "rare_ingredients",
+      "length": "medium",
+      "summary": "Hunt the creatures around Istostead and bring back runite ore.",
+      "intro": [
+        "The wilds around Istostead need a firm hand. Start with 65 spider outside the walls, then 104 bat down in Istostead Sewers.",
+        "When that is done, bring me 52 runite ore to show for it."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "spider",
+          "amount": 65,
+          "where": {
+            "area": "istostead",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "bat",
+          "amount": 104,
+          "where": {
+            "dungeon": "istostead"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 52,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "istostead_exotic_ingredients_council",
+      "name": "Votes for the Council (Exotic Ingredients Keeper)",
+      "area": "istostead",
+      "giver": "exotic_ingredients",
+      "length": "medium",
+      "summary": "Gather support around Istostead for the exotic ingredients keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the general store keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "istostead",
+            "giver": "general_store"
+          },
+          "lines": [
+            "player: The exotic ingredients keeper asks whether you will stand with them at the next council.",
+            "I will, if the food shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "istostead",
+            "giver": "food_shop"
+          },
+          "lines": [
+            "player: A sealed note, from the general store keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "istostead",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "istostead_master_farmer_seeds_sweep",
+      "name": "Sweeping the Istostead Sewers (Master Farmer Seeds Keeper)",
+      "area": "istostead",
+      "giver": "master_farmer_seeds",
+      "length": "medium",
+      "summary": "Clear giant spider out of Istostead Sewers and tell the magic shop keeper.",
+      "intro": [
+        "Istostead Sewers is crawling with giant spider, and they come up through the drains.",
+        "Go down, kill 104 of them, then let the magic shop keeper know their cellar is safe."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Both done? Istostead owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "istostead"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 104,
+          "where": {
+            "dungeon": "istostead"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "istostead",
+            "giver": "magic_shop"
+          },
+          "lines": [
+            "player: Istostead Sewers is clearer than it was. 104 giant spider fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istostead_master_farmer_herb_seeds_supply",
+      "name": "Supply Run to Yaromere (Master Farmer Herb Seeds Keeper)",
+      "area": "istostead",
+      "giver": "master_farmer_herb_seeds",
+      "length": "medium",
+      "summary": "Gather runite ore for the master farmer herb seeds keeper, then carry a shipment to Yaromere.",
+      "intro": [
+        "I have an order from Yaromere and nothing to fill it with.",
+        "Bring me 52 runite ore, then take the packed shipment to the banker there and do some business while you are in town."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "mining",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 52,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "yaromere",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Goods from the master farmer herb seeds keeper in Istostead.",
+            "From Istostead? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "yaromere",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "istostead_general_store_nest",
+      "name": "The Thing Beneath Istostead",
+      "area": "istostead",
+      "giver": "general_store",
+      "length": "long",
+      "summary": "Find what rules Istostead Sewers, weaken its nest and destroy The Ooze Mother.",
+      "intro": [
+        "Something rules Istostead Sewers and it is getting stronger. I want it gone.",
+        "Ask the exotic ingredients keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "I felt the ground go still. Istostead is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "istostead_general_store_scout"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "mining",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "istostead",
+            "giver": "exotic_ingredients"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Ooze Mother."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "istostead"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "giant spider",
+          "amount": 156,
+          "where": {
+            "dungeon": "istostead"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 52,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "istostead"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "istostead",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Ooze Mother is dead. Istostead Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istostead_exotic_ingredients_expedition",
+      "name": "The Fall of the Broodmother",
+      "area": "istostead",
+      "giver": "exotic_ingredients",
+      "length": "long",
+      "summary": "March on Rootbound Hollow, break its creatures and bring down The Broodmother.",
+      "intro": [
+        "Rootbound Hollow has stood against Istostead for too long. The Broodmother sits at the bottom of it.",
+        "Learn what you can from the archery shop keeper, fight your way through 156 giant spider and end The Broodmother.",
+        "Bring 78 magic logs back so the town can rebuild."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "istostead_exotic_ingredients_parcel"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "istostead",
+            "giver": "archery_shop"
+          },
+          "lines": [
+            "player: What do you know of Rootbound Hollow?",
+            "Only that those who go in come back thin and quiet. The Broodmother rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "forest"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 156,
+          "where": {
+            "dungeon": "forest"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "forest"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 78,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "yaromere",
+            "giver": "exotic_ingredients"
+          },
+          "lines": [
+            "player: Word from Istostead: The Broodmother is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istostead_banker_route",
+      "name": "The Istostead Trade Route",
+      "area": "istostead",
+      "giver": "banker",
+      "length": "long",
+      "summary": "Open a trade route between Istostead and Yaromere.",
+      "intro": [
+        "I mean to open a trade route to Yaromere. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 156 giant spider near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the sword shop keeper underwrite the venture."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "istostead_banker_parcel"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "yaromere",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: A contract from the banker in Istostead.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "yaromere",
+            "giver": "banker"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 156,
+          "where": {
+            "area": "istostead",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 16
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "istostead",
+            "giver": "sword_shop"
+          },
+          "lines": [
+            "player: The route to Yaromere is open and the contract is signed.",
+            "Then I will underwrite it. Istostead has not had news this good in years."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istostead_potion_ingredients_nest",
+      "name": "The Thing Beneath Istostead (Potion Ingredients Keeper)",
+      "area": "istostead",
+      "giver": "potion_ingredients",
+      "length": "long",
+      "summary": "Find what rules Istostead Sewers, weaken its nest and destroy The Ooze Mother.",
+      "intro": [
+        "Something rules Istostead Sewers and it is getting stronger. I want it gone.",
+        "Ask the rare ingredients keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "I felt the ground go still. Istostead is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "istostead_potion_ingredients_cull"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "woodcutting",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "istostead",
+            "giver": "rare_ingredients"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Ooze Mother."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "istostead"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "giant spider",
+          "amount": 156,
+          "where": {
+            "dungeon": "istostead"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 78,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "istostead"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "istostead",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Ooze Mother is dead. Istostead Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    }
+  ]
+}

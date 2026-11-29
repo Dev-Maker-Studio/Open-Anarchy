@@ -1,0 +1,10 @@
+{
+  "id": "selumere",
+  "name": "Selumere Sewers",
+  "theme": "sewer",
+  "seed": 2050984264017776430,
+  "slot": 158,
+  "entranceX": 7649,
+  "entranceY": 14391,
+  "origin": "city:selumere"
+}

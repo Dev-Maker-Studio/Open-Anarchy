@@ -1,0 +1,127 @@
+{
+  "area": "port_oreburn",
+  "seed": -7185759991983076771,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_oreburn_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Oreburn)",
+      "area": "port_oreburn",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Oreburn wants 34 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 34 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 34,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    },
+    {
+      "id": "port_oreburn_port_master_maple",
+      "name": "Island Maple (Port Oreburn)",
+      "area": "port_oreburn",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Oreburn wants 90 maple logs from the islands.",
+      "intro": [
+        "The shipwright swears by island maple. Cut some out there and bring the logs back.",
+        "Sail out, gather 90 maple logs and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 90,
+          "item": "maple_logs"
+        }
+      ]
+    },
+    {
+      "id": "port_oreburn_port_master_kwuarm",
+      "name": "The Kwuarm Order (Port Oreburn)",
+      "area": "port_oreburn",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Oreburn wants 34 grimy kwuarm from the islands.",
+      "intro": [
+        "A herbalist has a standing order for grimy kwuarm. Only some of the islands grow it, so you will have to look.",
+        "Sail out, gather 34 grimy kwuarm and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 34,
+          "item": "unidentified_kwuarm"
+        }
+      ]
+    },
+    {
+      "id": "port_oreburn_port_master_shark",
+      "name": "Shark off the Islands (Port Oreburn)",
+      "area": "port_oreburn",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Oreburn wants 56 raw shark from the islands.",
+      "intro": [
+        "The cooks want raw shark, and the sharks keep to the island shores.",
+        "Sail out, gather 56 raw shark and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 56,
+          "item": "raw_shark"
+        }
+      ]
+    }
+  ]
+}

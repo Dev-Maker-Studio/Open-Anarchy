@@ -1,0 +1,10 @@
+{
+  "id": "tarowmere",
+  "name": "Tarowmere Sewers",
+  "theme": "sewer",
+  "seed": -8405875151833091601,
+  "slot": 93,
+  "entranceX": 8587,
+  "entranceY": 3180,
+  "origin": "city:tarowmere"
+}

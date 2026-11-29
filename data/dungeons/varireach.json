@@ -1,0 +1,10 @@
+{
+  "id": "varireach",
+  "name": "Varireach Sewers",
+  "theme": "sewer",
+  "seed": -3353896958942671532,
+  "slot": 116,
+  "entranceX": 11371,
+  "entranceY": 9996,
+  "origin": "city:varireach"
+}

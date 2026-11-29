@@ -1,0 +1,10 @@
+{
+  "id": "varemere",
+  "name": "Varemere Sewers",
+  "theme": "sewer",
+  "seed": -6474639722895232354,
+  "slot": 96,
+  "entranceX": 3448,
+  "entranceY": 11343,
+  "origin": "city:varemere"
+}

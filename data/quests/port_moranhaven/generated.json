@@ -1,0 +1,127 @@
+{
+  "area": "port_moranhaven",
+  "seed": 3730409656295281757,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_moranhaven_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Moranhaven)",
+      "area": "port_moranhaven",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Moranhaven wants 45 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 45 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 45,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    },
+    {
+      "id": "port_moranhaven_port_master_kwuarm",
+      "name": "The Kwuarm Order (Port Moranhaven)",
+      "area": "port_moranhaven",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Moranhaven wants 45 grimy kwuarm from the islands.",
+      "intro": [
+        "A herbalist has a standing order for grimy kwuarm. Only some of the islands grow it, so you will have to look.",
+        "Sail out, gather 45 grimy kwuarm and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 45,
+          "item": "unidentified_kwuarm"
+        }
+      ]
+    },
+    {
+      "id": "port_moranhaven_port_master_ranarr",
+      "name": "Ranarr for the Apothecaries (Port Moranhaven)",
+      "area": "port_moranhaven",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Moranhaven wants 90 grimy ranarr from the islands.",
+      "intro": [
+        "The apothecaries inland pay well for grimy ranarr, and it only grows wild on the islands out there.",
+        "Sail out, gather 90 grimy ranarr and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 90,
+          "item": "unidentified_ranarr"
+        }
+      ]
+    },
+    {
+      "id": "port_moranhaven_port_master_maple",
+      "name": "Island Maple (Port Moranhaven)",
+      "area": "port_moranhaven",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Moranhaven wants 120 maple logs from the islands.",
+      "intro": [
+        "The shipwright swears by island maple. Cut some out there and bring the logs back.",
+        "Sail out, gather 120 maple logs and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 120,
+          "item": "maple_logs"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "ararhaven",
+  "name": "Ararhaven Sewers",
+  "theme": "sewer",
+  "seed": 7150666932690007025,
+  "slot": 71,
+  "entranceX": 5509,
+  "entranceY": 4107,
+  "origin": "city:ararhaven"
+}

@@ -1,0 +1,1066 @@
+{
+  "area": "varelholt",
+  "seed": 5764478,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "varelholt_banker_parcel",
+      "name": "A Parcel for the Clothes Shop Keeper",
+      "area": "varelholt",
+      "giver": "banker",
+      "length": "short",
+      "summary": "Carry a parcel across Varelholt to the clothes shop keeper.",
+      "intro": [
+        "This should have gone to the clothes shop keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "varelholt",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: A delivery from the banker.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varelholt_realtor_word",
+      "name": "Word to the Clothes Shop Keeper",
+      "area": "varelholt",
+      "giver": "realtor",
+      "length": "short",
+      "summary": "Call on the clothes shop keeper of Varelholt and bring back their answer.",
+      "intro": [
+        "I need an answer from the clothes shop keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "varelholt",
+            "giver": "clothes_shop"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "varelholt",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: The realtor sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varelholt_general_store_scout",
+      "name": "Eyes on the Varelholt Sewers",
+      "area": "varelholt",
+      "giver": "general_store",
+      "length": "short",
+      "summary": "Climb down into Varelholt Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Varelholt Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "varelholt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "varelholt_potion_ingredients_cull",
+      "name": "Trouble with Hill Giants",
+      "area": "varelholt",
+      "giver": "potion_ingredients",
+      "length": "short",
+      "summary": "The potion ingredients keeper wants the hill giant near Varelholt thinned out.",
+      "intro": [
+        "The hill giant beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 52 of them close to Varelholt and I will make it worth your while."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "hill giant",
+          "amount": 52,
+          "where": {
+            "area": "varelholt",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "varelholt_rare_ingredients_stock",
+      "name": "Short on Raw Shark",
+      "area": "varelholt",
+      "giver": "rare_ingredients",
+      "length": "short",
+      "summary": "The rare ingredients keeper of Varelholt has run out of raw shark.",
+      "intro": [
+        "My stores are bare. I need 52 raw shark and nobody in Varelholt has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 52,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "varelholt_exotic_ingredients_parcel",
+      "name": "A Parcel for the Magic Shop Keeper",
+      "area": "varelholt",
+      "giver": "exotic_ingredients",
+      "length": "short",
+      "summary": "Carry a parcel across Varelholt to the magic shop keeper.",
+      "intro": [
+        "This should have gone to the magic shop keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "varelholt",
+            "giver": "magic_shop"
+          },
+          "lines": [
+            "player: A delivery from the exotic ingredients keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varelholt_master_farmer_seeds_word",
+      "name": "Word to the Banker",
+      "area": "varelholt",
+      "giver": "master_farmer_seeds",
+      "length": "short",
+      "summary": "Call on the banker of Varelholt and bring back their answer.",
+      "intro": [
+        "I need an answer from the banker and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "varelholt",
+            "giver": "banker"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "varelholt",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The master farmer seeds keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varelholt_master_farmer_herb_seeds_scout",
+      "name": "Eyes on the Varelholt Sewers (Master Farmer Herb Seeds Keeper)",
+      "area": "varelholt",
+      "giver": "master_farmer_herb_seeds",
+      "length": "short",
+      "summary": "Climb down into Varelholt Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Varelholt Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "varelholt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "varelholt_banker_hunt",
+      "name": "The Long Hunt",
+      "area": "varelholt",
+      "giver": "banker",
+      "length": "medium",
+      "summary": "Hunt the creatures around Varelholt and bring back magic logs.",
+      "intro": [
+        "The wilds around Varelholt need a firm hand. Start with 52 ghost outside the walls, then 83 king scorpion down in Varelholt Sewers.",
+        "When that is done, bring me 62 magic logs to show for it."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "ghost",
+          "amount": 52,
+          "where": {
+            "area": "varelholt",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "king scorpion",
+          "amount": 83,
+          "where": {
+            "dungeon": "varelholt"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 62,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "varelholt_realtor_council",
+      "name": "Votes for the Council",
+      "area": "varelholt",
+      "giver": "realtor",
+      "length": "medium",
+      "summary": "Gather support around Varelholt for the realtor.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the exotic ingredients keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "varelholt",
+            "giver": "exotic_ingredients"
+          },
+          "lines": [
+            "player: The realtor asks whether you will stand with them at the next council.",
+            "I will, if the fishing shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "varelholt",
+            "giver": "fishing_shop"
+          },
+          "lines": [
+            "player: A sealed note, from the exotic ingredients keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "varelholt",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "varelholt_general_store_sweep",
+      "name": "Sweeping the Varelholt Sewers",
+      "area": "varelholt",
+      "giver": "general_store",
+      "length": "medium",
+      "summary": "Clear giant rat out of Varelholt Sewers and tell the armour shop keeper.",
+      "intro": [
+        "Varelholt Sewers is crawling with giant rat, and they come up through the drains.",
+        "Go down, kill 83 of them, then let the armour shop keeper know their cellar is safe."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Both done? Varelholt owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "varelholt"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant rat",
+          "amount": 83,
+          "where": {
+            "dungeon": "varelholt"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "varelholt",
+            "giver": "armour_shop"
+          },
+          "lines": [
+            "player: Varelholt Sewers is clearer than it was. 83 giant rat fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varelholt_potion_ingredients_supply",
+      "name": "Supply Run to Varireach",
+      "area": "varelholt",
+      "giver": "potion_ingredients",
+      "length": "medium",
+      "summary": "Gather magic logs for the potion ingredients keeper, then carry a shipment to Varireach.",
+      "intro": [
+        "I have an order from Varireach and nothing to fill it with.",
+        "Bring me 62 magic logs, then take the packed shipment to the banker there and do some business while you are in town."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 62,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "varireach",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Goods from the potion ingredients keeper in Varelholt.",
+            "From Varelholt? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "varireach",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "varelholt_rare_ingredients_hunt",
+      "name": "The Long Hunt (Rare Ingredients Keeper)",
+      "area": "varelholt",
+      "giver": "rare_ingredients",
+      "length": "medium",
+      "summary": "Hunt the creatures around Varelholt and bring back runite ore.",
+      "intro": [
+        "The wilds around Varelholt need a firm hand. Start with 52 hill giant outside the walls, then 83 crawling hand down in Varelholt Sewers.",
+        "When that is done, bring me 42 runite ore to show for it."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "hill giant",
+          "amount": 52,
+          "where": {
+            "area": "varelholt",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "crawling hand",
+          "amount": 83,
+          "where": {
+            "dungeon": "varelholt"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 42,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "varelholt_exotic_ingredients_council",
+      "name": "Votes for the Council (Exotic Ingredients Keeper)",
+      "area": "varelholt",
+      "giver": "exotic_ingredients",
+      "length": "medium",
+      "summary": "Gather support around Varelholt for the exotic ingredients keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the staff shop keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "varelholt",
+            "giver": "staff_shop"
+          },
+          "lines": [
+            "player: The exotic ingredients keeper asks whether you will stand with them at the next council.",
+            "I will, if the realtor does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "varelholt",
+            "giver": "realtor"
+          },
+          "lines": [
+            "player: A sealed note, from the staff shop keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "varelholt",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "varelholt_master_farmer_seeds_sweep",
+      "name": "Sweeping the Varelholt Sewers (Master Farmer Seeds Keeper)",
+      "area": "varelholt",
+      "giver": "master_farmer_seeds",
+      "length": "medium",
+      "summary": "Clear king scorpion out of Varelholt Sewers and tell the archery shop keeper.",
+      "intro": [
+        "Varelholt Sewers is crawling with king scorpion, and they come up through the drains.",
+        "Go down, kill 83 of them, then let the archery shop keeper know their cellar is safe."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Both done? Varelholt owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "varelholt"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "king scorpion",
+          "amount": 83,
+          "where": {
+            "dungeon": "varelholt"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "varelholt",
+            "giver": "archery_shop"
+          },
+          "lines": [
+            "player: Varelholt Sewers is clearer than it was. 83 king scorpion fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varelholt_master_farmer_herb_seeds_supply",
+      "name": "Supply Run to Varireach (Master Farmer Herb Seeds Keeper)",
+      "area": "varelholt",
+      "giver": "master_farmer_herb_seeds",
+      "length": "medium",
+      "summary": "Gather magic logs for the master farmer herb seeds keeper, then carry a shipment to Varireach.",
+      "intro": [
+        "I have an order from Varireach and nothing to fill it with.",
+        "Bring me 62 magic logs, then take the packed shipment to the master farmer herb seeds keeper there and do some business while you are in town."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 62,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "varireach",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: Goods from the master farmer herb seeds keeper in Varelholt.",
+            "From Varelholt? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "varireach",
+            "giver": "master_farmer_herb_seeds"
+          }
+        }
+      ]
+    },
+    {
+      "id": "varelholt_general_store_nest",
+      "name": "The Thing Beneath Varelholt",
+      "area": "varelholt",
+      "giver": "general_store",
+      "length": "long",
+      "summary": "Find what rules Varelholt Sewers, weaken its nest and destroy The Plague Warden.",
+      "intro": [
+        "Something rules Varelholt Sewers and it is getting stronger. I want it gone.",
+        "Ask the master farmer seeds keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "I felt the ground go still. Varelholt is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "varelholt_general_store_scout"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "fishing",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "varelholt",
+            "giver": "master_farmer_seeds"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Plague Warden."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "varelholt"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "giant rat",
+          "amount": 125,
+          "where": {
+            "dungeon": "varelholt"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 52,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "varelholt"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "varelholt",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Plague Warden is dead. Varelholt Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varelholt_exotic_ingredients_expedition",
+      "name": "The Fall of the Broodmother",
+      "area": "varelholt",
+      "giver": "exotic_ingredients",
+      "length": "long",
+      "summary": "March on Rootbound Hollow, break its creatures and bring down The Broodmother.",
+      "intro": [
+        "Rootbound Hollow has stood against Varelholt for too long. The Broodmother sits at the bottom of it.",
+        "Learn what you can from the staff shop keeper, fight your way through 125 cave goblin and end The Broodmother.",
+        "Bring 62 magic logs back so the town can rebuild."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "varelholt_exotic_ingredients_parcel"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "varelholt",
+            "giver": "staff_shop"
+          },
+          "lines": [
+            "player: What do you know of Rootbound Hollow?",
+            "Only that those who go in come back thin and quiet. The Broodmother rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "forest"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "cave goblin",
+          "amount": 125,
+          "where": {
+            "dungeon": "forest"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "forest"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 62,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "varireach",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Word from Varelholt: The Broodmother is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varelholt_banker_route",
+      "name": "The Varelholt Trade Route",
+      "area": "varelholt",
+      "giver": "banker",
+      "length": "long",
+      "summary": "Open a trade route between Varelholt and Varireach.",
+      "intro": [
+        "I mean to open a trade route to Varireach. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 125 zombie near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the magic shop keeper underwrite the venture."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "varelholt_banker_parcel"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "varireach",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: A contract from the banker in Varelholt.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "varireach",
+            "giver": "banker"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "zombie",
+          "amount": 125,
+          "where": {
+            "area": "varelholt",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 13
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "varelholt",
+            "giver": "magic_shop"
+          },
+          "lines": [
+            "player: The route to Varireach is open and the contract is signed.",
+            "Then I will underwrite it. Varelholt has not had news this good in years."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varelholt_potion_ingredients_nest",
+      "name": "The Thing Beneath Varelholt (Potion Ingredients Keeper)",
+      "area": "varelholt",
+      "giver": "potion_ingredients",
+      "length": "long",
+      "summary": "Find what rules Varelholt Sewers, weaken its nest and destroy The Plague Warden.",
+      "intro": [
+        "Something rules Varelholt Sewers and it is getting stronger. I want it gone.",
+        "Ask the magic shop keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "I felt the ground go still. Varelholt is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "varelholt_potion_ingredients_cull"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "woodcutting",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "varelholt",
+            "giver": "magic_shop"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Plague Warden."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "varelholt"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "king scorpion",
+          "amount": 125,
+          "where": {
+            "dungeon": "varelholt"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 62,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "varelholt"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "varelholt",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Plague Warden is dead. Varelholt Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "lororeach",
+  "name": "Lororeach Sewers",
+  "theme": "sewer",
+  "seed": 7970028920950742511,
+  "slot": 60,
+  "entranceX": 3624,
+  "entranceY": 5835,
+  "origin": "city:lororeach"
+}

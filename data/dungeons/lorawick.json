@@ -1,0 +1,10 @@
+{
+  "id": "lorawick",
+  "name": "Lorawick Sewers",
+  "theme": "sewer",
+  "seed": 6733999295165623083,
+  "slot": 45,
+  "entranceX": 6887,
+  "entranceY": 4402,
+  "origin": "city:lorawick"
+}

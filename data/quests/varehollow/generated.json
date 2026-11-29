@@ -1,0 +1,1042 @@
+{
+  "area": "varehollow",
+  "seed": 5764443,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "varehollow_banker_stock",
+      "name": "Short on Raw Shark",
+      "area": "varehollow",
+      "giver": "banker",
+      "length": "short",
+      "summary": "The banker of Varehollow has run out of raw shark.",
+      "intro": [
+        "My stores are bare. I need 35 raw shark and nobody in Varehollow has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 35,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "varehollow_realtor_parcel",
+      "name": "A Parcel for the Rare Ingredients Keeper",
+      "area": "varehollow",
+      "giver": "realtor",
+      "length": "short",
+      "summary": "Carry a parcel across Varehollow to the rare ingredients keeper.",
+      "intro": [
+        "This should have gone to the rare ingredients keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "varehollow",
+            "giver": "rare_ingredients"
+          },
+          "lines": [
+            "player: A delivery from the realtor.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varehollow_general_store_word",
+      "name": "Word to the Master Farmer Seeds Keeper",
+      "area": "varehollow",
+      "giver": "general_store",
+      "length": "short",
+      "summary": "Call on the master farmer seeds keeper of Varehollow and bring back their answer.",
+      "intro": [
+        "I need an answer from the master farmer seeds keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "varehollow",
+            "giver": "master_farmer_seeds"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "varehollow",
+            "giver": "master_farmer_seeds"
+          },
+          "lines": [
+            "player: The general store keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varehollow_potion_ingredients_scout",
+      "name": "Eyes on the Varehollow Sewers",
+      "area": "varehollow",
+      "giver": "potion_ingredients",
+      "length": "short",
+      "summary": "Climb down into Varehollow Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Varehollow Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "varehollow"
+          }
+        }
+      ]
+    },
+    {
+      "id": "varehollow_rare_ingredients_cull",
+      "name": "Trouble with Skeletons",
+      "area": "varehollow",
+      "giver": "rare_ingredients",
+      "length": "short",
+      "summary": "The rare ingredients keeper wants the skeleton near Varehollow thinned out.",
+      "intro": [
+        "The skeleton beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 35 of them close to Varehollow and I will make it worth your while."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "skeleton",
+          "amount": 35,
+          "where": {
+            "area": "varehollow",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "varehollow_exotic_ingredients_stock",
+      "name": "Short on Runite Ore",
+      "area": "varehollow",
+      "giver": "exotic_ingredients",
+      "length": "short",
+      "summary": "The exotic ingredients keeper of Varehollow has run out of runite ore.",
+      "intro": [
+        "My stores are bare. I need 28 runite ore and nobody in Varehollow has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 28,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "varehollow_master_farmer_seeds_parcel",
+      "name": "A Parcel for the Clothes Shop Keeper",
+      "area": "varehollow",
+      "giver": "master_farmer_seeds",
+      "length": "short",
+      "summary": "Carry a parcel across Varehollow to the clothes shop keeper.",
+      "intro": [
+        "This should have gone to the clothes shop keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "varehollow",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: A delivery from the master farmer seeds keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varehollow_master_farmer_herb_seeds_word",
+      "name": "Word to the Fishing Shop Keeper",
+      "area": "varehollow",
+      "giver": "master_farmer_herb_seeds",
+      "length": "short",
+      "summary": "Call on the fishing shop keeper of Varehollow and bring back their answer.",
+      "intro": [
+        "I need an answer from the fishing shop keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "varehollow",
+            "giver": "fishing_shop"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "varehollow",
+            "giver": "fishing_shop"
+          },
+          "lines": [
+            "player: The master farmer herb seeds keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varehollow_banker_supply",
+      "name": "Supply Run to Oranhaven",
+      "area": "varehollow",
+      "giver": "banker",
+      "length": "medium",
+      "summary": "Gather runite ore for the banker, then carry a shipment to Oranhaven.",
+      "intro": [
+        "I have an order from Oranhaven and nothing to fill it with.",
+        "Bring me 28 runite ore, then take the packed shipment to the banker there and do some business while you are in town."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "mining",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 28,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "oranhaven",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Goods from the banker in Varehollow.",
+            "From Varehollow? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "oranhaven",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "varehollow_realtor_hunt",
+      "name": "The Long Hunt",
+      "area": "varehollow",
+      "giver": "realtor",
+      "length": "medium",
+      "summary": "Hunt the creatures around Varehollow and bring back magic logs.",
+      "intro": [
+        "The wilds around Varehollow need a firm hand. Start with 35 skeleton outside the walls, then 56 giant spider down in Varehollow Sewers.",
+        "When that is done, bring me 42 magic logs to show for it."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "skeleton",
+          "amount": 35,
+          "where": {
+            "area": "varehollow",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 56,
+          "where": {
+            "dungeon": "varehollow"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 42,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "varehollow_general_store_council",
+      "name": "Votes for the Council",
+      "area": "varehollow",
+      "giver": "general_store",
+      "length": "medium",
+      "summary": "Gather support around Varehollow for the general store keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the clothes shop keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "varehollow",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: The general store keeper asks whether you will stand with them at the next council.",
+            "I will, if the barber does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "varehollow",
+            "giver": "barber"
+          },
+          "lines": [
+            "player: A sealed note, from the clothes shop keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "varehollow",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "varehollow_potion_ingredients_sweep",
+      "name": "Sweeping the Varehollow Sewers",
+      "area": "varehollow",
+      "giver": "potion_ingredients",
+      "length": "medium",
+      "summary": "Clear giant spider out of Varehollow Sewers and tell the general store keeper.",
+      "intro": [
+        "Varehollow Sewers is crawling with giant spider, and they come up through the drains.",
+        "Go down, kill 56 of them, then let the general store keeper know their cellar is safe."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Both done? Varehollow owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "varehollow"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 56,
+          "where": {
+            "dungeon": "varehollow"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "varehollow",
+            "giver": "general_store"
+          },
+          "lines": [
+            "player: Varehollow Sewers is clearer than it was. 56 giant spider fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varehollow_rare_ingredients_supply",
+      "name": "Supply Run to Oranhaven (Rare Ingredients Keeper)",
+      "area": "varehollow",
+      "giver": "rare_ingredients",
+      "length": "medium",
+      "summary": "Gather magic logs for the rare ingredients keeper, then carry a shipment to Oranhaven.",
+      "intro": [
+        "I have an order from Oranhaven and nothing to fill it with.",
+        "Bring me 42 magic logs, then take the packed shipment to the banker there and do some business while you are in town."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 42,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "oranhaven",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Goods from the rare ingredients keeper in Varehollow.",
+            "From Varehollow? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "oranhaven",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "varehollow_exotic_ingredients_hunt",
+      "name": "The Long Hunt (Exotic Ingredients Keeper)",
+      "area": "varehollow",
+      "giver": "exotic_ingredients",
+      "length": "medium",
+      "summary": "Hunt the creatures around Varehollow and bring back magic logs.",
+      "intro": [
+        "The wilds around Varehollow need a firm hand. Start with 35 ghost outside the walls, then 56 rogue down in Varehollow Sewers.",
+        "When that is done, bring me 42 magic logs to show for it."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "ghost",
+          "amount": 35,
+          "where": {
+            "area": "varehollow",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "rogue",
+          "amount": 56,
+          "where": {
+            "dungeon": "varehollow"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 42,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "varehollow_master_farmer_seeds_council",
+      "name": "Votes for the Council (Master Farmer Seeds Keeper)",
+      "area": "varehollow",
+      "giver": "master_farmer_seeds",
+      "length": "medium",
+      "summary": "Gather support around Varehollow for the master farmer seeds keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the magic shop keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "varehollow",
+            "giver": "magic_shop"
+          },
+          "lines": [
+            "player: The master farmer seeds keeper asks whether you will stand with them at the next council.",
+            "I will, if the barber does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "varehollow",
+            "giver": "barber"
+          },
+          "lines": [
+            "player: A sealed note, from the magic shop keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "varehollow",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "varehollow_master_farmer_herb_seeds_sweep",
+      "name": "Sweeping the Varehollow Sewers (Master Farmer Herb Seeds Keeper)",
+      "area": "varehollow",
+      "giver": "master_farmer_herb_seeds",
+      "length": "medium",
+      "summary": "Clear rogue out of Varehollow Sewers and tell the rare ingredients keeper.",
+      "intro": [
+        "Varehollow Sewers is crawling with rogue, and they come up through the drains.",
+        "Go down, kill 56 of them, then let the rare ingredients keeper know their cellar is safe."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Both done? Varehollow owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "varehollow"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "rogue",
+          "amount": 56,
+          "where": {
+            "dungeon": "varehollow"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "varehollow",
+            "giver": "rare_ingredients"
+          },
+          "lines": [
+            "player: Varehollow Sewers is clearer than it was. 56 rogue fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varehollow_realtor_route",
+      "name": "The Varehollow Trade Route",
+      "area": "varehollow",
+      "giver": "realtor",
+      "length": "long",
+      "summary": "Open a trade route between Varehollow and Oranhaven.",
+      "intro": [
+        "I mean to open a trade route to Oranhaven. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 84 zombie near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the banker underwrite the venture."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "varehollow_realtor_parcel"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "oranhaven",
+            "giver": "realtor"
+          },
+          "lines": [
+            "player: A contract from the realtor in Varehollow.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "oranhaven",
+            "giver": "realtor"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "zombie",
+          "amount": 84,
+          "where": {
+            "area": "varehollow",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 8
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "varehollow",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The route to Oranhaven is open and the contract is signed.",
+            "Then I will underwrite it. Varehollow has not had news this good in years."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varehollow_rare_ingredients_nest",
+      "name": "The Thing Beneath Varehollow",
+      "area": "varehollow",
+      "giver": "rare_ingredients",
+      "length": "long",
+      "summary": "Find what rules Varehollow Sewers, weaken its nest and destroy The Ooze Mother.",
+      "intro": [
+        "Something rules Varehollow Sewers and it is getting stronger. I want it gone.",
+        "Ask the master farmer herb seeds keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "I felt the ground go still. Varehollow is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "varehollow_rare_ingredients_cull"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "mining",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "varehollow",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Ooze Mother."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "varehollow"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "giant rat",
+          "amount": 84,
+          "where": {
+            "dungeon": "varehollow"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 28,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "varehollow"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "varehollow",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Ooze Mother is dead. Varehollow Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varehollow_master_farmer_herb_seeds_expedition",
+      "name": "The Fall of the Broodmother",
+      "area": "varehollow",
+      "giver": "master_farmer_herb_seeds",
+      "length": "long",
+      "summary": "March on Cinder Maw, break its creatures and bring down The Broodmother.",
+      "intro": [
+        "Cinder Maw has stood against Varehollow for too long. The Broodmother sits at the bottom of it.",
+        "Learn what you can from the clothes shop keeper, fight your way through 84 bat and end The Broodmother.",
+        "Bring 35 raw shark back so the town can rebuild."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "varehollow_master_farmer_herb_seeds_word"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "varehollow",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: What do you know of Cinder Maw?",
+            "Only that those who go in come back thin and quiet. The Broodmother rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "volcano"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "bat",
+          "amount": 84,
+          "where": {
+            "dungeon": "volcano"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "volcano"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 35,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "oranhaven",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: Word from Varehollow: The Broodmother is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varehollow_general_store_route",
+      "name": "The Varehollow Trade Route (General Store Keeper)",
+      "area": "varehollow",
+      "giver": "general_store",
+      "length": "long",
+      "summary": "Open a trade route between Varehollow and Oranhaven.",
+      "intro": [
+        "I mean to open a trade route to Oranhaven. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 84 skeleton near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the banker underwrite the venture."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "varehollow_general_store_word"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "oranhaven",
+            "giver": "general_store"
+          },
+          "lines": [
+            "player: A contract from the general store keeper in Varehollow.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "oranhaven",
+            "giver": "general_store"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "skeleton",
+          "amount": 84,
+          "where": {
+            "area": "varehollow",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 8
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "varehollow",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The route to Oranhaven is open and the contract is signed.",
+            "Then I will underwrite it. Varehollow has not had news this good in years."
+          ]
+        }
+      ]
+    }
+  ]
+}

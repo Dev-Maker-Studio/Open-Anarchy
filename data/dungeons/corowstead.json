@@ -1,0 +1,10 @@
+{
+  "id": "corowstead",
+  "name": "Corowstead Sewers",
+  "theme": "sewer",
+  "seed": -2233617529841668009,
+  "slot": 126,
+  "entranceX": 14464,
+  "entranceY": 7594,
+  "origin": "city:corowstead"
+}

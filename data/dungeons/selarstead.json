@@ -1,0 +1,10 @@
+{
+  "id": "selarstead",
+  "name": "Selarstead Sewers",
+  "theme": "sewer",
+  "seed": 8173363037137760525,
+  "slot": 188,
+  "entranceX": 882,
+  "entranceY": 12028,
+  "origin": "city:selarstead"
+}

@@ -1,0 +1,127 @@
+{
+  "area": "port_coraholt",
+  "seed": -7270784964569245341,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_coraholt_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Coraholt)",
+      "area": "port_coraholt",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Coraholt wants 29 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 29 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 29,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    },
+    {
+      "id": "port_coraholt_port_master_shark",
+      "name": "Shark off the Islands (Port Coraholt)",
+      "area": "port_coraholt",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Coraholt wants 48 raw shark from the islands.",
+      "intro": [
+        "The cooks want raw shark, and the sharks keep to the island shores.",
+        "Sail out, gather 48 raw shark and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 48,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "port_coraholt_port_master_maple",
+      "name": "Island Maple (Port Coraholt)",
+      "area": "port_coraholt",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Coraholt wants 77 maple logs from the islands.",
+      "intro": [
+        "The shipwright swears by island maple. Cut some out there and bring the logs back.",
+        "Sail out, gather 77 maple logs and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 77,
+          "item": "maple_logs"
+        }
+      ]
+    },
+    {
+      "id": "port_coraholt_port_master_ranarr",
+      "name": "Ranarr for the Apothecaries (Port Coraholt)",
+      "area": "port_coraholt",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Coraholt wants 58 grimy ranarr from the islands.",
+      "intro": [
+        "The apothecaries inland pay well for grimy ranarr, and it only grows wild on the islands out there.",
+        "Sail out, gather 58 grimy ranarr and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 58,
+          "item": "unidentified_ranarr"
+        }
+      ]
+    }
+  ]
+}

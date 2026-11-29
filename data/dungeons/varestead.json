@@ -1,0 +1,10 @@
+{
+  "id": "varestead",
+  "name": "Varestead Sewers",
+  "theme": "sewer",
+  "seed": -8224549884364866008,
+  "slot": 195,
+  "entranceX": 7266,
+  "entranceY": 1089,
+  "origin": "city:varestead"
+}

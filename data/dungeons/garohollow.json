@@ -1,0 +1,10 @@
+{
+  "id": "garohollow",
+  "name": "Garohollow Sewers",
+  "theme": "sewer",
+  "seed": -3456450298057903382,
+  "slot": 107,
+  "entranceX": 2197,
+  "entranceY": 7939,
+  "origin": "city:garohollow"
+}

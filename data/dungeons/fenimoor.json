@@ -1,0 +1,10 @@
+{
+  "id": "fenimoor",
+  "name": "Fenimoor Sewers",
+  "theme": "sewer",
+  "seed": -8883058906463933883,
+  "slot": 187,
+  "entranceX": 1230,
+  "entranceY": 10085,
+  "origin": "city:fenimoor"
+}

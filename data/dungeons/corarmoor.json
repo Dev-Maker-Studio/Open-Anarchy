@@ -1,0 +1,10 @@
+{
+  "id": "corarmoor",
+  "name": "Corarmoor Sewers",
+  "theme": "sewer",
+  "seed": 7996097676051694315,
+  "slot": 180,
+  "entranceX": 1764,
+  "entranceY": 3718,
+  "origin": "city:corarmoor"
+}

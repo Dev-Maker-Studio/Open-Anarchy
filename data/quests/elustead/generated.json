@@ -1,0 +1,1041 @@
+{
+  "area": "elustead",
+  "seed": 5764457,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "elustead_banker_cull",
+      "name": "Trouble with Black Bears",
+      "area": "elustead",
+      "giver": "banker",
+      "length": "short",
+      "summary": "The banker wants the black bear near Elustead thinned out.",
+      "intro": [
+        "The black bear beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 62 of them close to Elustead and I will make it worth your while."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "black bear",
+          "amount": 62,
+          "where": {
+            "area": "elustead",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "elustead_realtor_stock",
+      "name": "Short on Magic Logs",
+      "area": "elustead",
+      "giver": "realtor",
+      "length": "short",
+      "summary": "The realtor of Elustead has run out of magic logs.",
+      "intro": [
+        "My stores are bare. I need 74 magic logs and nobody in Elustead has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 74,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "elustead_general_store_parcel",
+      "name": "A Parcel for the Armour Shop Keeper",
+      "area": "elustead",
+      "giver": "general_store",
+      "length": "short",
+      "summary": "Carry a parcel across Elustead to the armour shop keeper.",
+      "intro": [
+        "This should have gone to the armour shop keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "elustead",
+            "giver": "armour_shop"
+          },
+          "lines": [
+            "player: A delivery from the general store keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elustead_potion_ingredients_word",
+      "name": "Word to the Armour Shop Keeper",
+      "area": "elustead",
+      "giver": "potion_ingredients",
+      "length": "short",
+      "summary": "Call on the armour shop keeper of Elustead and bring back their answer.",
+      "intro": [
+        "I need an answer from the armour shop keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "elustead",
+            "giver": "armour_shop"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "elustead",
+            "giver": "armour_shop"
+          },
+          "lines": [
+            "player: The potion ingredients keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elustead_rare_ingredients_scout",
+      "name": "Eyes on the Elustead Sewers",
+      "area": "elustead",
+      "giver": "rare_ingredients",
+      "length": "short",
+      "summary": "Climb down into Elustead Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Elustead Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "elustead"
+          }
+        }
+      ]
+    },
+    {
+      "id": "elustead_exotic_ingredients_cull",
+      "name": "Trouble with Hill Giants",
+      "area": "elustead",
+      "giver": "exotic_ingredients",
+      "length": "short",
+      "summary": "The exotic ingredients keeper wants the hill giant near Elustead thinned out.",
+      "intro": [
+        "The hill giant beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 62 of them close to Elustead and I will make it worth your while."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "hill giant",
+          "amount": 62,
+          "where": {
+            "area": "elustead",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "elustead_master_farmer_seeds_stock",
+      "name": "Short on Magic Logs (Master Farmer Seeds Keeper)",
+      "area": "elustead",
+      "giver": "master_farmer_seeds",
+      "length": "short",
+      "summary": "The master farmer seeds keeper of Elustead has run out of magic logs.",
+      "intro": [
+        "My stores are bare. I need 74 magic logs and nobody in Elustead has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 74,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "elustead_master_farmer_herb_seeds_parcel",
+      "name": "A Parcel for the Clothes Shop Keeper",
+      "area": "elustead",
+      "giver": "master_farmer_herb_seeds",
+      "length": "short",
+      "summary": "Carry a parcel across Elustead to the clothes shop keeper.",
+      "intro": [
+        "This should have gone to the clothes shop keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "elustead",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: A delivery from the master farmer herb seeds keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elustead_banker_sweep",
+      "name": "Sweeping the Elustead Sewers",
+      "area": "elustead",
+      "giver": "banker",
+      "length": "medium",
+      "summary": "Clear jelly out of Elustead Sewers and tell the master farmer herb seeds keeper.",
+      "intro": [
+        "Elustead Sewers is crawling with jelly, and they come up through the drains.",
+        "Go down, kill 99 of them, then let the master farmer herb seeds keeper know their cellar is safe."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Both done? Elustead owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "elustead"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "jelly",
+          "amount": 99,
+          "where": {
+            "dungeon": "elustead"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "elustead",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: Elustead Sewers is clearer than it was. 99 jelly fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elustead_realtor_supply",
+      "name": "Supply Run to Pelowford",
+      "area": "elustead",
+      "giver": "realtor",
+      "length": "medium",
+      "summary": "Gather raw shark for the realtor, then carry a shipment to Pelowford.",
+      "intro": [
+        "I have an order from Pelowford and nothing to fill it with.",
+        "Bring me 62 raw shark, then take the packed shipment to the banker there and do some business while you are in town."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 62,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "pelowford",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Goods from the realtor in Elustead.",
+            "From Elustead? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "pelowford",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "elustead_general_store_hunt",
+      "name": "The Long Hunt",
+      "area": "elustead",
+      "giver": "general_store",
+      "length": "medium",
+      "summary": "Hunt the creatures around Elustead and bring back magic logs.",
+      "intro": [
+        "The wilds around Elustead need a firm hand. Start with 62 black bear outside the walls, then 99 jelly down in Elustead Sewers.",
+        "When that is done, bring me 74 magic logs to show for it."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "black bear",
+          "amount": 62,
+          "where": {
+            "area": "elustead",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "jelly",
+          "amount": 99,
+          "where": {
+            "dungeon": "elustead"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 74,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "elustead_potion_ingredients_council",
+      "name": "Votes for the Council",
+      "area": "elustead",
+      "giver": "potion_ingredients",
+      "length": "medium",
+      "summary": "Gather support around Elustead for the potion ingredients keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the exotic ingredients keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "elustead",
+            "giver": "exotic_ingredients"
+          },
+          "lines": [
+            "player: The potion ingredients keeper asks whether you will stand with them at the next council.",
+            "I will, if the clothes shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "elustead",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: A sealed note, from the exotic ingredients keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "elustead",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "elustead_rare_ingredients_sweep",
+      "name": "Sweeping the Elustead Sewers (Rare Ingredients Keeper)",
+      "area": "elustead",
+      "giver": "rare_ingredients",
+      "length": "medium",
+      "summary": "Clear jelly out of Elustead Sewers and tell the sword shop keeper.",
+      "intro": [
+        "Elustead Sewers is crawling with jelly, and they come up through the drains.",
+        "Go down, kill 99 of them, then let the sword shop keeper know their cellar is safe."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Both done? Elustead owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "elustead"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "jelly",
+          "amount": 99,
+          "where": {
+            "dungeon": "elustead"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "elustead",
+            "giver": "sword_shop"
+          },
+          "lines": [
+            "player: Elustead Sewers is clearer than it was. 99 jelly fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elustead_exotic_ingredients_supply",
+      "name": "Supply Run to Pelowford (Exotic Ingredients Keeper)",
+      "area": "elustead",
+      "giver": "exotic_ingredients",
+      "length": "medium",
+      "summary": "Gather magic logs for the exotic ingredients keeper, then carry a shipment to Pelowford.",
+      "intro": [
+        "I have an order from Pelowford and nothing to fill it with.",
+        "Bring me 74 magic logs, then take the packed shipment to the banker there and do some business while you are in town."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 74,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "pelowford",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Goods from the exotic ingredients keeper in Elustead.",
+            "From Elustead? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "pelowford",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "elustead_master_farmer_seeds_hunt",
+      "name": "The Long Hunt (Master Farmer Seeds Keeper)",
+      "area": "elustead",
+      "giver": "master_farmer_seeds",
+      "length": "medium",
+      "summary": "Hunt the creatures around Elustead and bring back magic logs.",
+      "intro": [
+        "The wilds around Elustead need a firm hand. Start with 62 black bear outside the walls, then 99 jelly down in Elustead Sewers.",
+        "When that is done, bring me 74 magic logs to show for it."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "black bear",
+          "amount": 62,
+          "where": {
+            "area": "elustead",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "jelly",
+          "amount": 99,
+          "where": {
+            "dungeon": "elustead"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 74,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "elustead_master_farmer_herb_seeds_council",
+      "name": "Votes for the Council (Master Farmer Herb Seeds Keeper)",
+      "area": "elustead",
+      "giver": "master_farmer_herb_seeds",
+      "length": "medium",
+      "summary": "Gather support around Elustead for the master farmer herb seeds keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the realtor, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "elustead",
+            "giver": "realtor"
+          },
+          "lines": [
+            "player: The master farmer herb seeds keeper asks whether you will stand with them at the next council.",
+            "I will, if the food shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "elustead",
+            "giver": "food_shop"
+          },
+          "lines": [
+            "player: A sealed note, from the realtor.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "elustead",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "elustead_banker_expedition",
+      "name": "The Fall of the Broodmother",
+      "area": "elustead",
+      "giver": "banker",
+      "length": "long",
+      "summary": "March on Frostbite Cavern, break its creatures and bring down The Broodmother.",
+      "intro": [
+        "Frostbite Cavern has stood against Elustead for too long. The Broodmother sits at the bottom of it.",
+        "Learn what you can from the master farmer seeds keeper, fight your way through 149 giant spider and end The Broodmother.",
+        "Bring 62 raw shark back so the town can rebuild."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "elustead_banker_cull"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "elustead",
+            "giver": "master_farmer_seeds"
+          },
+          "lines": [
+            "player: What do you know of Frostbite Cavern?",
+            "Only that those who go in come back thin and quiet. The Broodmother rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "winter"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 149,
+          "where": {
+            "dungeon": "winter"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "winter"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 62,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "pelowford",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Word from Elustead: The Broodmother is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elustead_potion_ingredients_route",
+      "name": "The Elustead Trade Route",
+      "area": "elustead",
+      "giver": "potion_ingredients",
+      "length": "long",
+      "summary": "Open a trade route between Elustead and Pelowford.",
+      "intro": [
+        "I mean to open a trade route to Pelowford. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 149 hill giant near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the banker underwrite the venture."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "elustead_potion_ingredients_word"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "pelowford",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: A contract from the potion ingredients keeper in Elustead.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "pelowford",
+            "giver": "banker"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "hill giant",
+          "amount": 149,
+          "where": {
+            "area": "elustead",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 15
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "elustead",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The route to Pelowford is open and the contract is signed.",
+            "Then I will underwrite it. Elustead has not had news this good in years."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elustead_master_farmer_seeds_nest",
+      "name": "The Thing Beneath Elustead",
+      "area": "elustead",
+      "giver": "master_farmer_seeds",
+      "length": "long",
+      "summary": "Find what rules Elustead Sewers, weaken its nest and destroy The Ooze Mother.",
+      "intro": [
+        "Something rules Elustead Sewers and it is getting stronger. I want it gone.",
+        "Ask the clothes shop keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "I felt the ground go still. Elustead is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "elustead_master_farmer_seeds_stock"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "mining",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "elustead",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Ooze Mother."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "elustead"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "giant spider",
+          "amount": 149,
+          "where": {
+            "dungeon": "elustead"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 50,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "elustead"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "elustead",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Ooze Mother is dead. Elustead Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elustead_realtor_expedition",
+      "name": "The Fall of the Broodmother (Realtor)",
+      "area": "elustead",
+      "giver": "realtor",
+      "length": "long",
+      "summary": "March on Frostbite Cavern, break its creatures and bring down The Broodmother.",
+      "intro": [
+        "Frostbite Cavern has stood against Elustead for too long. The Broodmother sits at the bottom of it.",
+        "Learn what you can from the staff shop keeper, fight your way through 149 cave goblin and end The Broodmother.",
+        "Bring 62 raw shark back so the town can rebuild."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "elustead_realtor_stock"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "elustead",
+            "giver": "staff_shop"
+          },
+          "lines": [
+            "player: What do you know of Frostbite Cavern?",
+            "Only that those who go in come back thin and quiet. The Broodmother rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "winter"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "cave goblin",
+          "amount": 149,
+          "where": {
+            "dungeon": "winter"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "winter"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 62,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "pelowford",
+            "giver": "realtor"
+          },
+          "lines": [
+            "player: Word from Elustead: The Broodmother is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    }
+  ]
+}

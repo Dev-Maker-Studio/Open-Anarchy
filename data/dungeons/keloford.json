@@ -1,0 +1,10 @@
+{
+  "id": "keloford",
+  "name": "Keloford Sewers",
+  "theme": "sewer",
+  "seed": -2206503207328275745,
+  "slot": 30,
+  "entranceX": 8022,
+  "entranceY": 10637,
+  "origin": "city:keloford"
+}

@@ -1,0 +1,127 @@
+{
+  "area": "port_kelanmere",
+  "seed": 8512433243479575980,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_kelanmere_port_master_maple",
+      "name": "Island Maple (Port Kelanmere)",
+      "area": "port_kelanmere",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Kelanmere wants 85 maple logs from the islands.",
+      "intro": [
+        "The shipwright swears by island maple. Cut some out there and bring the logs back.",
+        "Sail out, gather 85 maple logs and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 85,
+          "item": "maple_logs"
+        }
+      ]
+    },
+    {
+      "id": "port_kelanmere_port_master_ranarr",
+      "name": "Ranarr for the Apothecaries (Port Kelanmere)",
+      "area": "port_kelanmere",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Kelanmere wants 64 grimy ranarr from the islands.",
+      "intro": [
+        "The apothecaries inland pay well for grimy ranarr, and it only grows wild on the islands out there.",
+        "Sail out, gather 64 grimy ranarr and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 64,
+          "item": "unidentified_ranarr"
+        }
+      ]
+    },
+    {
+      "id": "port_kelanmere_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Kelanmere)",
+      "area": "port_kelanmere",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Kelanmere wants 32 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 32 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 32,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    },
+    {
+      "id": "port_kelanmere_port_master_kwuarm",
+      "name": "The Kwuarm Order (Port Kelanmere)",
+      "area": "port_kelanmere",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Kelanmere wants 32 grimy kwuarm from the islands.",
+      "intro": [
+        "A herbalist has a standing order for grimy kwuarm. Only some of the islands grow it, so you will have to look.",
+        "Sail out, gather 32 grimy kwuarm and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 32,
+          "item": "unidentified_kwuarm"
+        }
+      ]
+    }
+  ]
+}

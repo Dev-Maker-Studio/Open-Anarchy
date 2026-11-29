@@ -1,0 +1,10 @@
+{
+  "id": "istowmoor",
+  "name": "Istowmoor Sewers",
+  "theme": "sewer",
+  "seed": 6569710413611541415,
+  "slot": 175,
+  "entranceX": 821,
+  "entranceY": 5225,
+  "origin": "city:istowmoor"
+}

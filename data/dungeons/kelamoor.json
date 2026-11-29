@@ -1,0 +1,10 @@
+{
+  "id": "kelamoor",
+  "name": "Kelamoor Sewers",
+  "theme": "sewer",
+  "seed": 5887350696193170721,
+  "slot": 84,
+  "entranceX": 11998,
+  "entranceY": 5777,
+  "origin": "city:kelamoor"
+}

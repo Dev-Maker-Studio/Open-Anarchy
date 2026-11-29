@@ -1,0 +1,1042 @@
+{
+  "area": "belidale",
+  "seed": 5764454,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "belidale_banker_stock",
+      "name": "Short on Raw Shark",
+      "area": "belidale",
+      "giver": "banker",
+      "length": "short",
+      "summary": "The banker of Belidale has run out of raw shark.",
+      "intro": [
+        "My stores are bare. I need 41 raw shark and nobody in Belidale has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 41,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "belidale_realtor_parcel",
+      "name": "A Parcel for the Rare Ingredients Keeper",
+      "area": "belidale",
+      "giver": "realtor",
+      "length": "short",
+      "summary": "Carry a parcel across Belidale to the rare ingredients keeper.",
+      "intro": [
+        "This should have gone to the rare ingredients keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "belidale",
+            "giver": "rare_ingredients"
+          },
+          "lines": [
+            "player: A delivery from the realtor.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "belidale_general_store_word",
+      "name": "Word to the Exotic Ingredients Keeper",
+      "area": "belidale",
+      "giver": "general_store",
+      "length": "short",
+      "summary": "Call on the exotic ingredients keeper of Belidale and bring back their answer.",
+      "intro": [
+        "I need an answer from the exotic ingredients keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "belidale",
+            "giver": "exotic_ingredients"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "belidale",
+            "giver": "exotic_ingredients"
+          },
+          "lines": [
+            "player: The general store keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "belidale_potion_ingredients_scout",
+      "name": "Eyes on the Belidale Sewers",
+      "area": "belidale",
+      "giver": "potion_ingredients",
+      "length": "short",
+      "summary": "Climb down into Belidale Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Belidale Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "belidale"
+          }
+        }
+      ]
+    },
+    {
+      "id": "belidale_rare_ingredients_cull",
+      "name": "Trouble with Skeletons",
+      "area": "belidale",
+      "giver": "rare_ingredients",
+      "length": "short",
+      "summary": "The rare ingredients keeper wants the skeleton near Belidale thinned out.",
+      "intro": [
+        "The skeleton beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 41 of them close to Belidale and I will make it worth your while."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "skeleton",
+          "amount": 41,
+          "where": {
+            "area": "belidale",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "belidale_exotic_ingredients_stock",
+      "name": "Short on Raw Shark (Exotic Ingredients Keeper)",
+      "area": "belidale",
+      "giver": "exotic_ingredients",
+      "length": "short",
+      "summary": "The exotic ingredients keeper of Belidale has run out of raw shark.",
+      "intro": [
+        "My stores are bare. I need 41 raw shark and nobody in Belidale has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 41,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "belidale_master_farmer_seeds_parcel",
+      "name": "A Parcel for the Barber",
+      "area": "belidale",
+      "giver": "master_farmer_seeds",
+      "length": "short",
+      "summary": "Carry a parcel across Belidale to the barber.",
+      "intro": [
+        "This should have gone to the barber days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "belidale",
+            "giver": "barber"
+          },
+          "lines": [
+            "player: A delivery from the master farmer seeds keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "belidale_master_farmer_herb_seeds_word",
+      "name": "Word to the Potion Ingredients Keeper",
+      "area": "belidale",
+      "giver": "master_farmer_herb_seeds",
+      "length": "short",
+      "summary": "Call on the potion ingredients keeper of Belidale and bring back their answer.",
+      "intro": [
+        "I need an answer from the potion ingredients keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "belidale",
+            "giver": "potion_ingredients"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "belidale",
+            "giver": "potion_ingredients"
+          },
+          "lines": [
+            "player: The master farmer herb seeds keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "belidale_banker_supply",
+      "name": "Supply Run to Wenumere",
+      "area": "belidale",
+      "giver": "banker",
+      "length": "medium",
+      "summary": "Gather runite ore for the banker, then carry a shipment to Wenumere.",
+      "intro": [
+        "I have an order from Wenumere and nothing to fill it with.",
+        "Bring me 33 runite ore, then take the packed shipment to the banker there and do some business while you are in town."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "mining",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 33,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "wenumere",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Goods from the banker in Belidale.",
+            "From Belidale? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "wenumere",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "belidale_realtor_hunt",
+      "name": "The Long Hunt",
+      "area": "belidale",
+      "giver": "realtor",
+      "length": "medium",
+      "summary": "Hunt the creatures around Belidale and bring back runite ore.",
+      "intro": [
+        "The wilds around Belidale need a firm hand. Start with 41 skeleton outside the walls, then 66 pyrefiend down in Belidale Sewers.",
+        "When that is done, bring me 33 runite ore to show for it."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "skeleton",
+          "amount": 41,
+          "where": {
+            "area": "belidale",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "pyrefiend",
+          "amount": 66,
+          "where": {
+            "dungeon": "belidale"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 33,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "belidale_general_store_council",
+      "name": "Votes for the Council",
+      "area": "belidale",
+      "giver": "general_store",
+      "length": "medium",
+      "summary": "Gather support around Belidale for the general store keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the sword shop keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "belidale",
+            "giver": "sword_shop"
+          },
+          "lines": [
+            "player: The general store keeper asks whether you will stand with them at the next council.",
+            "I will, if the realtor does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "belidale",
+            "giver": "realtor"
+          },
+          "lines": [
+            "player: A sealed note, from the sword shop keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "belidale",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "belidale_potion_ingredients_sweep",
+      "name": "Sweeping the Belidale Sewers",
+      "area": "belidale",
+      "giver": "potion_ingredients",
+      "length": "medium",
+      "summary": "Clear giant spider out of Belidale Sewers and tell the food shop keeper.",
+      "intro": [
+        "Belidale Sewers is crawling with giant spider, and they come up through the drains.",
+        "Go down, kill 66 of them, then let the food shop keeper know their cellar is safe."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Both done? Belidale owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "belidale"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 66,
+          "where": {
+            "dungeon": "belidale"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "belidale",
+            "giver": "food_shop"
+          },
+          "lines": [
+            "player: Belidale Sewers is clearer than it was. 66 giant spider fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "belidale_rare_ingredients_supply",
+      "name": "Supply Run to Wenumere (Rare Ingredients Keeper)",
+      "area": "belidale",
+      "giver": "rare_ingredients",
+      "length": "medium",
+      "summary": "Gather runite ore for the rare ingredients keeper, then carry a shipment to Wenumere.",
+      "intro": [
+        "I have an order from Wenumere and nothing to fill it with.",
+        "Bring me 33 runite ore, then take the packed shipment to the rare ingredients keeper there and do some business while you are in town."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "mining",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 33,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "wenumere",
+            "giver": "rare_ingredients"
+          },
+          "lines": [
+            "player: Goods from the rare ingredients keeper in Belidale.",
+            "From Belidale? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "wenumere",
+            "giver": "rare_ingredients"
+          }
+        }
+      ]
+    },
+    {
+      "id": "belidale_exotic_ingredients_hunt",
+      "name": "The Long Hunt (Exotic Ingredients Keeper)",
+      "area": "belidale",
+      "giver": "exotic_ingredients",
+      "length": "medium",
+      "summary": "Hunt the creatures around Belidale and bring back runite ore.",
+      "intro": [
+        "The wilds around Belidale need a firm hand. Start with 41 zombie outside the walls, then 66 pyrefiend down in Belidale Sewers.",
+        "When that is done, bring me 33 runite ore to show for it."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "zombie",
+          "amount": 41,
+          "where": {
+            "area": "belidale",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "pyrefiend",
+          "amount": 66,
+          "where": {
+            "dungeon": "belidale"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 33,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "belidale_master_farmer_seeds_council",
+      "name": "Votes for the Council (Master Farmer Seeds Keeper)",
+      "area": "belidale",
+      "giver": "master_farmer_seeds",
+      "length": "medium",
+      "summary": "Gather support around Belidale for the master farmer seeds keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the archery shop keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "belidale",
+            "giver": "archery_shop"
+          },
+          "lines": [
+            "player: The master farmer seeds keeper asks whether you will stand with them at the next council.",
+            "I will, if the clothes shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "belidale",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: A sealed note, from the archery shop keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "belidale",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "belidale_master_farmer_herb_seeds_sweep",
+      "name": "Sweeping the Belidale Sewers (Master Farmer Herb Seeds Keeper)",
+      "area": "belidale",
+      "giver": "master_farmer_herb_seeds",
+      "length": "medium",
+      "summary": "Clear giant rat out of Belidale Sewers and tell the realtor.",
+      "intro": [
+        "Belidale Sewers is crawling with giant rat, and they come up through the drains.",
+        "Go down, kill 66 of them, then let the realtor know their cellar is safe."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Both done? Belidale owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "belidale"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant rat",
+          "amount": 66,
+          "where": {
+            "dungeon": "belidale"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "belidale",
+            "giver": "realtor"
+          },
+          "lines": [
+            "player: Belidale Sewers is clearer than it was. 66 giant rat fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "belidale_realtor_route",
+      "name": "The Belidale Trade Route",
+      "area": "belidale",
+      "giver": "realtor",
+      "length": "long",
+      "summary": "Open a trade route between Belidale and Wenumere.",
+      "intro": [
+        "I mean to open a trade route to Wenumere. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 98 zombie near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the banker underwrite the venture."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "belidale_realtor_parcel"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "wenumere",
+            "giver": "realtor"
+          },
+          "lines": [
+            "player: A contract from the realtor in Belidale.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "wenumere",
+            "giver": "realtor"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "zombie",
+          "amount": 98,
+          "where": {
+            "area": "belidale",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 10
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "belidale",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The route to Wenumere is open and the contract is signed.",
+            "Then I will underwrite it. Belidale has not had news this good in years."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "belidale_rare_ingredients_nest",
+      "name": "The Thing Beneath Belidale",
+      "area": "belidale",
+      "giver": "rare_ingredients",
+      "length": "long",
+      "summary": "Find what rules Belidale Sewers, weaken its nest and destroy The Ooze Mother.",
+      "intro": [
+        "Something rules Belidale Sewers and it is getting stronger. I want it gone.",
+        "Ask the armour shop keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "I felt the ground go still. Belidale is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "belidale_rare_ingredients_cull"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "mining",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "belidale",
+            "giver": "armour_shop"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Ooze Mother."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "belidale"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "pyrefiend",
+          "amount": 98,
+          "where": {
+            "dungeon": "belidale"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 33,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "belidale"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "belidale",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Ooze Mother is dead. Belidale Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "belidale_master_farmer_herb_seeds_expedition",
+      "name": "The Fall of the Broodmother",
+      "area": "belidale",
+      "giver": "master_farmer_herb_seeds",
+      "length": "long",
+      "summary": "March on Frostbite Cavern, break its creatures and bring down The Broodmother.",
+      "intro": [
+        "Frostbite Cavern has stood against Belidale for too long. The Broodmother sits at the bottom of it.",
+        "Learn what you can from the general store keeper, fight your way through 98 cave goblin and end The Broodmother.",
+        "Bring 49 magic logs back so the town can rebuild."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "belidale_master_farmer_herb_seeds_word"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "belidale",
+            "giver": "general_store"
+          },
+          "lines": [
+            "player: What do you know of Frostbite Cavern?",
+            "Only that those who go in come back thin and quiet. The Broodmother rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "winter"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "cave goblin",
+          "amount": 98,
+          "where": {
+            "dungeon": "winter"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "winter"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 49,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "wenumere",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: Word from Belidale: The Broodmother is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "belidale_general_store_route",
+      "name": "The Belidale Trade Route (General Store Keeper)",
+      "area": "belidale",
+      "giver": "general_store",
+      "length": "long",
+      "summary": "Open a trade route between Belidale and Wenumere.",
+      "intro": [
+        "I mean to open a trade route to Wenumere. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 98 skeleton near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the banker underwrite the venture."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "belidale_general_store_word"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "wenumere",
+            "giver": "general_store"
+          },
+          "lines": [
+            "player: A contract from the general store keeper in Belidale.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "wenumere",
+            "giver": "general_store"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "skeleton",
+          "amount": 98,
+          "where": {
+            "area": "belidale",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 10
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "belidale",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The route to Wenumere is open and the contract is signed.",
+            "Then I will underwrite it. Belidale has not had news this good in years."
+          ]
+        }
+      ]
+    }
+  ]
+}

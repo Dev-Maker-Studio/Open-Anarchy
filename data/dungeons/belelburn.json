@@ -1,0 +1,10 @@
+{
+  "id": "belelburn",
+  "name": "Belelburn Sewers",
+  "theme": "sewer",
+  "seed": -1775606015329417451,
+  "slot": 150,
+  "entranceX": 3742,
+  "entranceY": 3582,
+  "origin": "city:belelburn"
+}

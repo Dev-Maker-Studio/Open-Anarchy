@@ -1,0 +1,127 @@
+{
+  "area": "port_pelareach",
+  "seed": -8492210787969979494,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_pelareach_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Pelareach)",
+      "area": "port_pelareach",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Pelareach wants 31 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 31 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 31,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    },
+    {
+      "id": "port_pelareach_port_master_kwuarm",
+      "name": "The Kwuarm Order (Port Pelareach)",
+      "area": "port_pelareach",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Pelareach wants 31 grimy kwuarm from the islands.",
+      "intro": [
+        "A herbalist has a standing order for grimy kwuarm. Only some of the islands grow it, so you will have to look.",
+        "Sail out, gather 31 grimy kwuarm and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 31,
+          "item": "unidentified_kwuarm"
+        }
+      ]
+    },
+    {
+      "id": "port_pelareach_port_master_ranarr",
+      "name": "Ranarr for the Apothecaries (Port Pelareach)",
+      "area": "port_pelareach",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Pelareach wants 61 grimy ranarr from the islands.",
+      "intro": [
+        "The apothecaries inland pay well for grimy ranarr, and it only grows wild on the islands out there.",
+        "Sail out, gather 61 grimy ranarr and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 61,
+          "item": "unidentified_ranarr"
+        }
+      ]
+    },
+    {
+      "id": "port_pelareach_port_master_shark",
+      "name": "Shark off the Islands (Port Pelareach)",
+      "area": "port_pelareach",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Pelareach wants 51 raw shark from the islands.",
+      "intro": [
+        "The cooks want raw shark, and the sharks keep to the island shores.",
+        "Sail out, gather 51 raw shark and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 51,
+          "item": "raw_shark"
+        }
+      ]
+    }
+  ]
+}

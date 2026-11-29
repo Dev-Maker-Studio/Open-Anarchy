@@ -1,0 +1,10 @@
+{
+  "id": "coridale",
+  "name": "Coridale Sewers",
+  "theme": "sewer",
+  "seed": -3785718948121486057,
+  "slot": 36,
+  "entranceX": 9276,
+  "entranceY": 6076,
+  "origin": "city:coridale"
+}

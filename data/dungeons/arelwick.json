@@ -1,0 +1,10 @@
+{
+  "id": "arelwick",
+  "name": "Arelwick Sewers",
+  "theme": "sewer",
+  "seed": 6828151894878589786,
+  "slot": 153,
+  "entranceX": 8698,
+  "entranceY": 13068,
+  "origin": "city:arelwick"
+}

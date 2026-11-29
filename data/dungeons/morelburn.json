@@ -1,0 +1,10 @@
+{
+  "id": "morelburn",
+  "name": "Morelburn Sewers",
+  "theme": "sewer",
+  "seed": 3639672996244789253,
+  "slot": 83,
+  "entranceX": 10851,
+  "entranceY": 11758,
+  "origin": "city:morelburn"
+}

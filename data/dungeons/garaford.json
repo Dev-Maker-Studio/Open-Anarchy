@@ -1,0 +1,10 @@
+{
+  "id": "garaford",
+  "name": "Garaford Sewers",
+  "theme": "sewer",
+  "seed": -5721810379614943884,
+  "slot": 64,
+  "entranceX": 5442,
+  "entranceY": 10444,
+  "origin": "city:garaford"
+}

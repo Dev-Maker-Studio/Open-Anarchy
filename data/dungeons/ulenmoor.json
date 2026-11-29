@@ -1,0 +1,10 @@
+{
+  "id": "ulenmoor",
+  "name": "Ulenmoor Sewers",
+  "theme": "sewer",
+  "seed": -7987421128599914583,
+  "slot": 157,
+  "entranceX": 5284,
+  "entranceY": 14516,
+  "origin": "city:ulenmoor"
+}

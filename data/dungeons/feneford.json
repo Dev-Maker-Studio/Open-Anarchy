@@ -1,0 +1,10 @@
+{
+  "id": "feneford",
+  "name": "Feneford Sewers",
+  "theme": "sewer",
+  "seed": -6881164324809498567,
+  "slot": 125,
+  "entranceX": 13637,
+  "entranceY": 8638,
+  "origin": "city:feneford"
+}

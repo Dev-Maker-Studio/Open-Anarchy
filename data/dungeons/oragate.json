@@ -1,0 +1,10 @@
+{
+  "id": "oragate",
+  "name": "Oragate Sewers",
+  "theme": "sewer",
+  "seed": 6840482972109160301,
+  "slot": 97,
+  "entranceX": 3007,
+  "entranceY": 10562,
+  "origin": "city:oragate"
+}

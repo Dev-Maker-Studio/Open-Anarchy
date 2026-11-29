@@ -1,0 +1,10 @@
+{
+  "id": "garimoor",
+  "name": "Garimoor Sewers",
+  "theme": "sewer",
+  "seed": 2731888946937893877,
+  "slot": 49,
+  "entranceX": 4238,
+  "entranceY": 7315,
+  "origin": "city:garimoor"
+}

@@ -1,0 +1,1057 @@
+{
+  "area": "pelereach",
+  "seed": 5764562,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "pelereach_banker_parcel",
+      "name": "A Parcel for the Archery Shop Keeper",
+      "area": "pelereach",
+      "giver": "banker",
+      "length": "short",
+      "summary": "Carry a parcel across Pelereach to the archery shop keeper.",
+      "intro": [
+        "This should have gone to the archery shop keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "pelereach",
+            "giver": "archery_shop"
+          },
+          "lines": [
+            "player: A delivery from the banker.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pelereach_realtor_word",
+      "name": "Word to the Rare Ingredients Keeper",
+      "area": "pelereach",
+      "giver": "realtor",
+      "length": "short",
+      "summary": "Call on the rare ingredients keeper of Pelereach and bring back their answer.",
+      "intro": [
+        "I need an answer from the rare ingredients keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "pelereach",
+            "giver": "rare_ingredients"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "pelereach",
+            "giver": "rare_ingredients"
+          },
+          "lines": [
+            "player: The realtor sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pelereach_general_store_scout",
+      "name": "Eyes on the Pelereach Sewers",
+      "area": "pelereach",
+      "giver": "general_store",
+      "length": "short",
+      "summary": "Climb down into Pelereach Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Pelereach Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "pelereach"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pelereach_potion_ingredients_cull",
+      "name": "Trouble with Spiders",
+      "area": "pelereach",
+      "giver": "potion_ingredients",
+      "length": "short",
+      "summary": "The potion ingredients keeper wants the spider near Pelereach thinned out.",
+      "intro": [
+        "The spider beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 68 of them close to Pelereach and I will make it worth your while."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "spider",
+          "amount": 68,
+          "where": {
+            "area": "pelereach",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "pelereach_rare_ingredients_stock",
+      "name": "Short on Runite Ore",
+      "area": "pelereach",
+      "giver": "rare_ingredients",
+      "length": "short",
+      "summary": "The rare ingredients keeper of Pelereach has run out of runite ore.",
+      "intro": [
+        "My stores are bare. I need 54 runite ore and nobody in Pelereach has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 54,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "pelereach_exotic_ingredients_parcel",
+      "name": "A Parcel for the Banker",
+      "area": "pelereach",
+      "giver": "exotic_ingredients",
+      "length": "short",
+      "summary": "Carry a parcel across Pelereach to the banker.",
+      "intro": [
+        "This should have gone to the banker days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "pelereach",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: A delivery from the exotic ingredients keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pelereach_master_farmer_seeds_word",
+      "name": "Word to the Master Farmer Herb Seeds Keeper",
+      "area": "pelereach",
+      "giver": "master_farmer_seeds",
+      "length": "short",
+      "summary": "Call on the master farmer herb seeds keeper of Pelereach and bring back their answer.",
+      "intro": [
+        "I need an answer from the master farmer herb seeds keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "pelereach",
+            "giver": "master_farmer_herb_seeds"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "pelereach",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: The master farmer seeds keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pelereach_master_farmer_herb_seeds_scout",
+      "name": "Eyes on the Pelereach Sewers (Master Farmer Herb Seeds Keeper)",
+      "area": "pelereach",
+      "giver": "master_farmer_herb_seeds",
+      "length": "short",
+      "summary": "Climb down into Pelereach Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Pelereach Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "pelereach"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pelereach_banker_hunt",
+      "name": "The Long Hunt",
+      "area": "pelereach",
+      "giver": "banker",
+      "length": "medium",
+      "summary": "Hunt the creatures around Pelereach and bring back runite ore.",
+      "intro": [
+        "The wilds around Pelereach need a firm hand. Start with 68 spider outside the walls, then 109 giant rat down in Pelereach Sewers.",
+        "When that is done, bring me 54 runite ore to show for it."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "spider",
+          "amount": 68,
+          "where": {
+            "area": "pelereach",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant rat",
+          "amount": 109,
+          "where": {
+            "dungeon": "pelereach"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 54,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "pelereach_realtor_council",
+      "name": "Votes for the Council",
+      "area": "pelereach",
+      "giver": "realtor",
+      "length": "medium",
+      "summary": "Gather support around Pelereach for the realtor.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the barber, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "pelereach",
+            "giver": "barber"
+          },
+          "lines": [
+            "player: The realtor asks whether you will stand with them at the next council.",
+            "I will, if the clothes shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "pelereach",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: A sealed note, from the barber.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "pelereach",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pelereach_general_store_sweep",
+      "name": "Sweeping the Pelereach Sewers",
+      "area": "pelereach",
+      "giver": "general_store",
+      "length": "medium",
+      "summary": "Clear giant rat out of Pelereach Sewers and tell the fishing shop keeper.",
+      "intro": [
+        "Pelereach Sewers is crawling with giant rat, and they come up through the drains.",
+        "Go down, kill 109 of them, then let the fishing shop keeper know their cellar is safe."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Both done? Pelereach owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "pelereach"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant rat",
+          "amount": 109,
+          "where": {
+            "dungeon": "pelereach"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "pelereach",
+            "giver": "fishing_shop"
+          },
+          "lines": [
+            "player: Pelereach Sewers is clearer than it was. 109 giant rat fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pelereach_potion_ingredients_supply",
+      "name": "Supply Run to Selarstead",
+      "area": "pelereach",
+      "giver": "potion_ingredients",
+      "length": "medium",
+      "summary": "Gather magic logs for the potion ingredients keeper, then carry a shipment to Selarstead.",
+      "intro": [
+        "I have an order from Selarstead and nothing to fill it with.",
+        "Bring me 82 magic logs, then take the packed shipment to the banker there and do some business while you are in town."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 82,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "selarstead",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Goods from the potion ingredients keeper in Pelereach.",
+            "From Pelereach? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "selarstead",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pelereach_rare_ingredients_hunt",
+      "name": "The Long Hunt (Rare Ingredients Keeper)",
+      "area": "pelereach",
+      "giver": "rare_ingredients",
+      "length": "medium",
+      "summary": "Hunt the creatures around Pelereach and bring back runite ore.",
+      "intro": [
+        "The wilds around Pelereach need a firm hand. Start with 68 black bear outside the walls, then 109 giant rat down in Pelereach Sewers.",
+        "When that is done, bring me 54 runite ore to show for it."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "black bear",
+          "amount": 68,
+          "where": {
+            "area": "pelereach",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant rat",
+          "amount": 109,
+          "where": {
+            "dungeon": "pelereach"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 54,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "pelereach_exotic_ingredients_council",
+      "name": "Votes for the Council (Exotic Ingredients Keeper)",
+      "area": "pelereach",
+      "giver": "exotic_ingredients",
+      "length": "medium",
+      "summary": "Gather support around Pelereach for the exotic ingredients keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the staff shop keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "pelereach",
+            "giver": "staff_shop"
+          },
+          "lines": [
+            "player: The exotic ingredients keeper asks whether you will stand with them at the next council.",
+            "I will, if the staff shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "pelereach",
+            "giver": "staff_shop"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "pelereach",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pelereach_master_farmer_seeds_sweep",
+      "name": "Sweeping the Pelereach Sewers (Master Farmer Seeds Keeper)",
+      "area": "pelereach",
+      "giver": "master_farmer_seeds",
+      "length": "medium",
+      "summary": "Clear bat out of Pelereach Sewers and tell the banker.",
+      "intro": [
+        "Pelereach Sewers is crawling with bat, and they come up through the drains.",
+        "Go down, kill 109 of them, then let the banker know their cellar is safe."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Both done? Pelereach owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "pelereach"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "bat",
+          "amount": 109,
+          "where": {
+            "dungeon": "pelereach"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "pelereach",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Pelereach Sewers is clearer than it was. 109 bat fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pelereach_master_farmer_herb_seeds_supply",
+      "name": "Supply Run to Selarstead (Master Farmer Herb Seeds Keeper)",
+      "area": "pelereach",
+      "giver": "master_farmer_herb_seeds",
+      "length": "medium",
+      "summary": "Gather runite ore for the master farmer herb seeds keeper, then carry a shipment to Selarstead.",
+      "intro": [
+        "I have an order from Selarstead and nothing to fill it with.",
+        "Bring me 54 runite ore, then take the packed shipment to the master farmer herb seeds keeper there and do some business while you are in town."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "mining",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 54,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "selarstead",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: Goods from the master farmer herb seeds keeper in Pelereach.",
+            "From Pelereach? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "selarstead",
+            "giver": "master_farmer_herb_seeds"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pelereach_general_store_nest",
+      "name": "The Thing Beneath Pelereach",
+      "area": "pelereach",
+      "giver": "general_store",
+      "length": "long",
+      "summary": "Find what rules Pelereach Sewers, weaken its nest and destroy The Ooze Mother.",
+      "intro": [
+        "Something rules Pelereach Sewers and it is getting stronger. I want it gone.",
+        "Ask the potion ingredients keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "I felt the ground go still. Pelereach is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "pelereach_general_store_scout"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "mining",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "pelereach",
+            "giver": "potion_ingredients"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Ooze Mother."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "pelereach"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "giant spider",
+          "amount": 163,
+          "where": {
+            "dungeon": "pelereach"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 54,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "pelereach"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "pelereach",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Ooze Mother is dead. Pelereach Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pelereach_exotic_ingredients_expedition",
+      "name": "The Fall of the Broodmother",
+      "area": "pelereach",
+      "giver": "exotic_ingredients",
+      "length": "long",
+      "summary": "March on Stonejaw Depths, break its creatures and bring down The Broodmother.",
+      "intro": [
+        "Stonejaw Depths has stood against Pelereach for too long. The Broodmother sits at the bottom of it.",
+        "Learn what you can from the barber, fight your way through 163 spider and end The Broodmother.",
+        "Bring 54 runite ore back so the town can rebuild."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "pelereach_exotic_ingredients_parcel"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "pelereach",
+            "giver": "barber"
+          },
+          "lines": [
+            "player: What do you know of Stonejaw Depths?",
+            "Only that those who go in come back thin and quiet. The Broodmother rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "mountain"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "spider",
+          "amount": 163,
+          "where": {
+            "dungeon": "mountain"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "mountain"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 54,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "selarstead",
+            "giver": "exotic_ingredients"
+          },
+          "lines": [
+            "player: Word from Pelereach: The Broodmother is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pelereach_banker_route",
+      "name": "The Pelereach Trade Route",
+      "area": "pelereach",
+      "giver": "banker",
+      "length": "long",
+      "summary": "Open a trade route between Pelereach and Selarstead.",
+      "intro": [
+        "I mean to open a trade route to Selarstead. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 163 black bear near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the food shop keeper underwrite the venture."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "pelereach_banker_parcel"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "selarstead",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: A contract from the banker in Pelereach.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "selarstead",
+            "giver": "banker"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "black bear",
+          "amount": 163,
+          "where": {
+            "area": "pelereach",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 17
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "pelereach",
+            "giver": "food_shop"
+          },
+          "lines": [
+            "player: The route to Selarstead is open and the contract is signed.",
+            "Then I will underwrite it. Pelereach has not had news this good in years."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pelereach_potion_ingredients_nest",
+      "name": "The Thing Beneath Pelereach (Potion Ingredients Keeper)",
+      "area": "pelereach",
+      "giver": "potion_ingredients",
+      "length": "long",
+      "summary": "Find what rules Pelereach Sewers, weaken its nest and destroy The Ooze Mother.",
+      "intro": [
+        "Something rules Pelereach Sewers and it is getting stronger. I want it gone.",
+        "Ask the staff shop keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "I felt the ground go still. Pelereach is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "pelereach_potion_ingredients_cull"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "fishing",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "pelereach",
+            "giver": "staff_shop"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Ooze Mother."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "pelereach"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "giant spider",
+          "amount": 163,
+          "where": {
+            "dungeon": "pelereach"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 68,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "pelereach"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "pelereach",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Ooze Mother is dead. Pelereach Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    }
+  ]
+}

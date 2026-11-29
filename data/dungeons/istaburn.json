@@ -1,0 +1,10 @@
+{
+  "id": "istaburn",
+  "name": "Istaburn Sewers",
+  "theme": "sewer",
+  "seed": 196294409816918386,
+  "slot": 95,
+  "entranceX": 4383,
+  "entranceY": 11540,
+  "origin": "city:istaburn"
+}

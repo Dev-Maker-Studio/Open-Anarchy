@@ -1,0 +1,10 @@
+{
+  "id": "taredale",
+  "name": "Taredale Sewers",
+  "theme": "sewer",
+  "seed": -8482868621724010098,
+  "slot": 173,
+  "entranceX": 14505,
+  "entranceY": 9569,
+  "origin": "city:taredale"
+}

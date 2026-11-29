@@ -1,0 +1,1042 @@
+{
+  "area": "morowreach",
+  "seed": 5764563,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "morowreach_banker_stock",
+      "name": "Short on Runite Ore",
+      "area": "morowreach",
+      "giver": "banker",
+      "length": "short",
+      "summary": "The banker of Morowreach has run out of runite ore.",
+      "intro": [
+        "My stores are bare. I need 54 runite ore and nobody in Morowreach has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 54,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "morowreach_realtor_parcel",
+      "name": "A Parcel for the Exotic Ingredients Keeper",
+      "area": "morowreach",
+      "giver": "realtor",
+      "length": "short",
+      "summary": "Carry a parcel across Morowreach to the exotic ingredients keeper.",
+      "intro": [
+        "This should have gone to the exotic ingredients keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "morowreach",
+            "giver": "exotic_ingredients"
+          },
+          "lines": [
+            "player: A delivery from the realtor.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morowreach_general_store_word",
+      "name": "Word to the Staff Shop Keeper",
+      "area": "morowreach",
+      "giver": "general_store",
+      "length": "short",
+      "summary": "Call on the staff shop keeper of Morowreach and bring back their answer.",
+      "intro": [
+        "I need an answer from the staff shop keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "morowreach",
+            "giver": "staff_shop"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "morowreach",
+            "giver": "staff_shop"
+          },
+          "lines": [
+            "player: The general store keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morowreach_potion_ingredients_scout",
+      "name": "Eyes on the Morowreach Sewers",
+      "area": "morowreach",
+      "giver": "potion_ingredients",
+      "length": "short",
+      "summary": "Climb down into Morowreach Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Morowreach Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "morowreach"
+          }
+        }
+      ]
+    },
+    {
+      "id": "morowreach_rare_ingredients_cull",
+      "name": "Trouble with Black Bears",
+      "area": "morowreach",
+      "giver": "rare_ingredients",
+      "length": "short",
+      "summary": "The rare ingredients keeper wants the black bear near Morowreach thinned out.",
+      "intro": [
+        "The black bear beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 67 of them close to Morowreach and I will make it worth your while."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "black bear",
+          "amount": 67,
+          "where": {
+            "area": "morowreach",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "morowreach_exotic_ingredients_stock",
+      "name": "Short on Magic Logs",
+      "area": "morowreach",
+      "giver": "exotic_ingredients",
+      "length": "short",
+      "summary": "The exotic ingredients keeper of Morowreach has run out of magic logs.",
+      "intro": [
+        "My stores are bare. I need 80 magic logs and nobody in Morowreach has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 80,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "morowreach_master_farmer_seeds_parcel",
+      "name": "A Parcel for the Master Farmer Herb Seeds Keeper",
+      "area": "morowreach",
+      "giver": "master_farmer_seeds",
+      "length": "short",
+      "summary": "Carry a parcel across Morowreach to the master farmer herb seeds keeper.",
+      "intro": [
+        "This should have gone to the master farmer herb seeds keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "morowreach",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: A delivery from the master farmer seeds keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morowreach_master_farmer_herb_seeds_word",
+      "name": "Word to the Magic Shop Keeper",
+      "area": "morowreach",
+      "giver": "master_farmer_herb_seeds",
+      "length": "short",
+      "summary": "Call on the magic shop keeper of Morowreach and bring back their answer.",
+      "intro": [
+        "I need an answer from the magic shop keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "morowreach",
+            "giver": "magic_shop"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "morowreach",
+            "giver": "magic_shop"
+          },
+          "lines": [
+            "player: The master farmer herb seeds keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morowreach_banker_supply",
+      "name": "Supply Run to Wenehollow",
+      "area": "morowreach",
+      "giver": "banker",
+      "length": "medium",
+      "summary": "Gather raw shark for the banker, then carry a shipment to Wenehollow.",
+      "intro": [
+        "I have an order from Wenehollow and nothing to fill it with.",
+        "Bring me 67 raw shark, then take the packed shipment to the banker there and do some business while you are in town."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 67,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "wenehollow",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Goods from the banker in Morowreach.",
+            "From Morowreach? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "wenehollow",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "morowreach_realtor_hunt",
+      "name": "The Long Hunt",
+      "area": "morowreach",
+      "giver": "realtor",
+      "length": "medium",
+      "summary": "Hunt the creatures around Morowreach and bring back runite ore.",
+      "intro": [
+        "The wilds around Morowreach need a firm hand. Start with 67 spider outside the walls, then 107 giant rat down in Morowreach Sewers.",
+        "When that is done, bring me 54 runite ore to show for it."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "spider",
+          "amount": 67,
+          "where": {
+            "area": "morowreach",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant rat",
+          "amount": 107,
+          "where": {
+            "dungeon": "morowreach"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 54,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "morowreach_general_store_council",
+      "name": "Votes for the Council",
+      "area": "morowreach",
+      "giver": "general_store",
+      "length": "medium",
+      "summary": "Gather support around Morowreach for the general store keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the exotic ingredients keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "morowreach",
+            "giver": "exotic_ingredients"
+          },
+          "lines": [
+            "player: The general store keeper asks whether you will stand with them at the next council.",
+            "I will, if the master farmer herb seeds keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "morowreach",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: A sealed note, from the exotic ingredients keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "morowreach",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "morowreach_potion_ingredients_sweep",
+      "name": "Sweeping the Morowreach Sewers",
+      "area": "morowreach",
+      "giver": "potion_ingredients",
+      "length": "medium",
+      "summary": "Clear giant spider out of Morowreach Sewers and tell the armour shop keeper.",
+      "intro": [
+        "Morowreach Sewers is crawling with giant spider, and they come up through the drains.",
+        "Go down, kill 107 of them, then let the armour shop keeper know their cellar is safe."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Both done? Morowreach owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "morowreach"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 107,
+          "where": {
+            "dungeon": "morowreach"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "morowreach",
+            "giver": "armour_shop"
+          },
+          "lines": [
+            "player: Morowreach Sewers is clearer than it was. 107 giant spider fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morowreach_rare_ingredients_supply",
+      "name": "Supply Run to Wenehollow (Rare Ingredients Keeper)",
+      "area": "morowreach",
+      "giver": "rare_ingredients",
+      "length": "medium",
+      "summary": "Gather magic logs for the rare ingredients keeper, then carry a shipment to Wenehollow.",
+      "intro": [
+        "I have an order from Wenehollow and nothing to fill it with.",
+        "Bring me 80 magic logs, then take the packed shipment to the rare ingredients keeper there and do some business while you are in town."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 80,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "wenehollow",
+            "giver": "rare_ingredients"
+          },
+          "lines": [
+            "player: Goods from the rare ingredients keeper in Morowreach.",
+            "From Morowreach? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "wenehollow",
+            "giver": "rare_ingredients"
+          }
+        }
+      ]
+    },
+    {
+      "id": "morowreach_exotic_ingredients_hunt",
+      "name": "The Long Hunt (Exotic Ingredients Keeper)",
+      "area": "morowreach",
+      "giver": "exotic_ingredients",
+      "length": "medium",
+      "summary": "Hunt the creatures around Morowreach and bring back magic logs.",
+      "intro": [
+        "The wilds around Morowreach need a firm hand. Start with 67 black bear outside the walls, then 107 giant spider down in Morowreach Sewers.",
+        "When that is done, bring me 80 magic logs to show for it."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "black bear",
+          "amount": 67,
+          "where": {
+            "area": "morowreach",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 107,
+          "where": {
+            "dungeon": "morowreach"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 80,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "morowreach_master_farmer_seeds_council",
+      "name": "Votes for the Council (Master Farmer Seeds Keeper)",
+      "area": "morowreach",
+      "giver": "master_farmer_seeds",
+      "length": "medium",
+      "summary": "Gather support around Morowreach for the master farmer seeds keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the potion ingredients keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "morowreach",
+            "giver": "potion_ingredients"
+          },
+          "lines": [
+            "player: The master farmer seeds keeper asks whether you will stand with them at the next council.",
+            "I will, if the food shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "morowreach",
+            "giver": "food_shop"
+          },
+          "lines": [
+            "player: A sealed note, from the potion ingredients keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "morowreach",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "morowreach_master_farmer_herb_seeds_sweep",
+      "name": "Sweeping the Morowreach Sewers (Master Farmer Herb Seeds Keeper)",
+      "area": "morowreach",
+      "giver": "master_farmer_herb_seeds",
+      "length": "medium",
+      "summary": "Clear spider out of Morowreach Sewers and tell the master farmer seeds keeper.",
+      "intro": [
+        "Morowreach Sewers is crawling with spider, and they come up through the drains.",
+        "Go down, kill 107 of them, then let the master farmer seeds keeper know their cellar is safe."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Both done? Morowreach owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "morowreach"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "spider",
+          "amount": 107,
+          "where": {
+            "dungeon": "morowreach"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "morowreach",
+            "giver": "master_farmer_seeds"
+          },
+          "lines": [
+            "player: Morowreach Sewers is clearer than it was. 107 spider fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morowreach_realtor_route",
+      "name": "The Morowreach Trade Route",
+      "area": "morowreach",
+      "giver": "realtor",
+      "length": "long",
+      "summary": "Open a trade route between Morowreach and Wenehollow.",
+      "intro": [
+        "I mean to open a trade route to Wenehollow. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 161 black bear near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the banker underwrite the venture."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "morowreach_realtor_parcel"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "wenehollow",
+            "giver": "realtor"
+          },
+          "lines": [
+            "player: A contract from the realtor in Morowreach.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "wenehollow",
+            "giver": "realtor"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "black bear",
+          "amount": 161,
+          "where": {
+            "area": "morowreach",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 16
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "morowreach",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The route to Wenehollow is open and the contract is signed.",
+            "Then I will underwrite it. Morowreach has not had news this good in years."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morowreach_rare_ingredients_nest",
+      "name": "The Thing Beneath Morowreach",
+      "area": "morowreach",
+      "giver": "rare_ingredients",
+      "length": "long",
+      "summary": "Find what rules Morowreach Sewers, weaken its nest and destroy The Ooze Mother.",
+      "intro": [
+        "Something rules Morowreach Sewers and it is getting stronger. I want it gone.",
+        "Ask the master farmer herb seeds keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "I felt the ground go still. Morowreach is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "morowreach_rare_ingredients_cull"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "mining",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "morowreach",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Ooze Mother."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "morowreach"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "giant spider",
+          "amount": 161,
+          "where": {
+            "dungeon": "morowreach"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 54,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "morowreach"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "morowreach",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Ooze Mother is dead. Morowreach Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morowreach_master_farmer_herb_seeds_expedition",
+      "name": "The Fall of the Broodmother",
+      "area": "morowreach",
+      "giver": "master_farmer_herb_seeds",
+      "length": "long",
+      "summary": "March on Frostbite Cavern, break its creatures and bring down The Broodmother.",
+      "intro": [
+        "Frostbite Cavern has stood against Morowreach for too long. The Broodmother sits at the bottom of it.",
+        "Learn what you can from the barber, fight your way through 161 cave goblin and end The Broodmother.",
+        "Bring 80 magic logs back so the town can rebuild."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "morowreach_master_farmer_herb_seeds_word"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "morowreach",
+            "giver": "barber"
+          },
+          "lines": [
+            "player: What do you know of Frostbite Cavern?",
+            "Only that those who go in come back thin and quiet. The Broodmother rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "winter"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "cave goblin",
+          "amount": 161,
+          "where": {
+            "dungeon": "winter"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "winter"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 80,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "wenehollow",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: Word from Morowreach: The Broodmother is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morowreach_general_store_route",
+      "name": "The Morowreach Trade Route (General Store Keeper)",
+      "area": "morowreach",
+      "giver": "general_store",
+      "length": "long",
+      "summary": "Open a trade route between Morowreach and Wenehollow.",
+      "intro": [
+        "I mean to open a trade route to Wenehollow. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 161 black bear near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the banker underwrite the venture."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "morowreach_general_store_word"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "wenehollow",
+            "giver": "general_store"
+          },
+          "lines": [
+            "player: A contract from the general store keeper in Morowreach.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "wenehollow",
+            "giver": "general_store"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "black bear",
+          "amount": 161,
+          "where": {
+            "area": "morowreach",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 16
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "morowreach",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The route to Wenehollow is open and the contract is signed.",
+            "Then I will underwrite it. Morowreach has not had news this good in years."
+          ]
+        }
+      ]
+    }
+  ]
+}

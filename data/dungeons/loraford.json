@@ -1,0 +1,10 @@
+{
+  "id": "loraford",
+  "name": "Loraford Sewers",
+  "theme": "sewer",
+  "seed": -7778794000333352280,
+  "slot": 178,
+  "entranceX": 283,
+  "entranceY": 8030,
+  "origin": "city:loraford"
+}

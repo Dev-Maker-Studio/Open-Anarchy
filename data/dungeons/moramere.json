@@ -1,0 +1,10 @@
+{
+  "id": "moramere",
+  "name": "Moramere Sewers",
+  "theme": "sewer",
+  "seed": 1338732094006131983,
+  "slot": 42,
+  "entranceX": 9488,
+  "entranceY": 9600,
+  "origin": "city:moramere"
+}

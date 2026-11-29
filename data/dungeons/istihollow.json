@@ -1,0 +1,10 @@
+{
+  "id": "istihollow",
+  "name": "Istihollow Sewers",
+  "theme": "sewer",
+  "seed": -4249339797831854273,
+  "slot": 76,
+  "entranceX": 5786,
+  "entranceY": 11288,
+  "origin": "city:istihollow"
+}

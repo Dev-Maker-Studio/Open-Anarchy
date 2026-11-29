@@ -1,0 +1,10 @@
+{
+  "id": "wenarhaven",
+  "name": "Wenarhaven Sewers",
+  "theme": "sewer",
+  "seed": -6552278253771756903,
+  "slot": 169,
+  "entranceX": 12699,
+  "entranceY": 2403,
+  "origin": "city:wenarhaven"
+}

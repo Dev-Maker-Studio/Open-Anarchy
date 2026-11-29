@@ -1,0 +1,10 @@
+{
+  "id": "wenarholt",
+  "name": "Wenarholt Sewers",
+  "theme": "sewer",
+  "seed": -4929686600302085088,
+  "slot": 40,
+  "entranceX": 10337,
+  "entranceY": 9160,
+  "origin": "city:wenarholt"
+}

@@ -1,0 +1,127 @@
+{
+  "area": "port_yaridale",
+  "seed": 447519975799556383,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_yaridale_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Yaridale)",
+      "area": "port_yaridale",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Yaridale wants 42 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 42 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 42,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    },
+    {
+      "id": "port_yaridale_port_master_ranarr",
+      "name": "Ranarr for the Apothecaries (Port Yaridale)",
+      "area": "port_yaridale",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Yaridale wants 84 grimy ranarr from the islands.",
+      "intro": [
+        "The apothecaries inland pay well for grimy ranarr, and it only grows wild on the islands out there.",
+        "Sail out, gather 84 grimy ranarr and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 84,
+          "item": "unidentified_ranarr"
+        }
+      ]
+    },
+    {
+      "id": "port_yaridale_port_master_shark",
+      "name": "Shark off the Islands (Port Yaridale)",
+      "area": "port_yaridale",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Yaridale wants 70 raw shark from the islands.",
+      "intro": [
+        "The cooks want raw shark, and the sharks keep to the island shores.",
+        "Sail out, gather 70 raw shark and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 70,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "port_yaridale_port_master_maple",
+      "name": "Island Maple (Port Yaridale)",
+      "area": "port_yaridale",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Yaridale wants 112 maple logs from the islands.",
+      "intro": [
+        "The shipwright swears by island maple. Cut some out there and bring the logs back.",
+        "Sail out, gather 112 maple logs and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 112,
+          "item": "maple_logs"
+        }
+      ]
+    }
+  ]
+}

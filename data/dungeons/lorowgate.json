@@ -1,0 +1,10 @@
+{
+  "id": "lorowgate",
+  "name": "Lorowgate Sewers",
+  "theme": "sewer",
+  "seed": 6774260203349528879,
+  "slot": 98,
+  "entranceX": 2757,
+  "entranceY": 9420,
+  "origin": "city:lorowgate"
+}

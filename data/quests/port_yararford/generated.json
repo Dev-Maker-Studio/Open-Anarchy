@@ -1,0 +1,127 @@
+{
+  "area": "port_yararford",
+  "seed": -3519190142633020020,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_yararford_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Yararford)",
+      "area": "port_yararford",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Yararford wants 28 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 28 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 28,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    },
+    {
+      "id": "port_yararford_port_master_ranarr",
+      "name": "Ranarr for the Apothecaries (Port Yararford)",
+      "area": "port_yararford",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Yararford wants 56 grimy ranarr from the islands.",
+      "intro": [
+        "The apothecaries inland pay well for grimy ranarr, and it only grows wild on the islands out there.",
+        "Sail out, gather 56 grimy ranarr and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 56,
+          "item": "unidentified_ranarr"
+        }
+      ]
+    },
+    {
+      "id": "port_yararford_port_master_kwuarm",
+      "name": "The Kwuarm Order (Port Yararford)",
+      "area": "port_yararford",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Yararford wants 28 grimy kwuarm from the islands.",
+      "intro": [
+        "A herbalist has a standing order for grimy kwuarm. Only some of the islands grow it, so you will have to look.",
+        "Sail out, gather 28 grimy kwuarm and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 28,
+          "item": "unidentified_kwuarm"
+        }
+      ]
+    },
+    {
+      "id": "port_yararford_port_master_maple",
+      "name": "Island Maple (Port Yararford)",
+      "area": "port_yararford",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Yararford wants 75 maple logs from the islands.",
+      "intro": [
+        "The shipwright swears by island maple. Cut some out there and bring the logs back.",
+        "Sail out, gather 75 maple logs and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 75,
+          "item": "maple_logs"
+        }
+      ]
+    }
+  ]
+}

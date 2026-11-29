@@ -1,0 +1,10 @@
+{
+  "id": "varengate",
+  "name": "Varengate Sewers",
+  "theme": "sewer",
+  "seed": -641173388839639644,
+  "slot": 154,
+  "entranceX": 10437,
+  "entranceY": 14039,
+  "origin": "city:varengate"
+}

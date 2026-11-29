@@ -1,0 +1,10 @@
+{
+  "id": "kelowgate",
+  "name": "Kelowgate Sewers",
+  "theme": "sewer",
+  "seed": 3780778115960671537,
+  "slot": 164,
+  "entranceX": 12283,
+  "entranceY": 13844,
+  "origin": "city:kelowgate"
+}

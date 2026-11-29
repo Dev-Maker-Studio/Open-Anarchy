@@ -30,8 +30,8 @@ fi
 WORLD_ID=$(setting WORLD_ID)
 TREE=$(realpath "$(setting CACHE_SOURCE_PATH)")
 BUILD=$(setting CACHE_BUILD_PATH)
-DATABASE=$(setting MONGO_URI)
-DATABASE=${DATABASE##*/}
+MONGO_URI=$(setting MONGO_URI)
+DATABASE=${MONGO_URI##*/}
 DATABASE=${DATABASE%%\?*}
 BACKUP=data/backup-regenerate-$(date +%Y%m%d-%H%M%S)
 
@@ -46,7 +46,7 @@ fi
 
 mkdir -p "$BACKUP"
 
-podman exec "$MONGO_CONTAINER" mongodump --quiet --db "$DATABASE" --archive=/tmp/regenerate.archive
+podman exec "$MONGO_CONTAINER" mongodump --quiet --uri "$MONGO_URI" --archive=/tmp/regenerate.archive
 podman cp "$MONGO_CONTAINER":/tmp/regenerate.archive "$BACKUP/mongo-$DATABASE.archive"
 podman exec "$MONGO_CONTAINER" rm /tmp/regenerate.archive
 
@@ -75,7 +75,7 @@ done
 
 rm -rf "$BUILD"
 
-podman exec "$MONGO_CONTAINER" mongosh --quiet "$DATABASE" --eval "
+podman exec "$MONGO_CONTAINER" mongosh --quiet "$MONGO_URI" --eval "
 const moved = db.players.updateMany({}, {
   \$set: {tile: {x: $SPAWN_X, y: $SPAWN_Y, plane: $SPAWN_PLANE}},
   \$unset: {'savingAttributes.respawnBedTile': '', 'savingAttributes.respawnBedLoc': '', 'savingAttributes.respawnWakeTile': ''}

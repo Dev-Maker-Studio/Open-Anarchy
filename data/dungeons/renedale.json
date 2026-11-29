@@ -1,0 +1,10 @@
+{
+  "id": "renedale",
+  "name": "Renedale Sewers",
+  "theme": "sewer",
+  "seed": -5230305415132146661,
+  "slot": 87,
+  "entranceX": 11025,
+  "entranceY": 7872,
+  "origin": "city:renedale"
+}

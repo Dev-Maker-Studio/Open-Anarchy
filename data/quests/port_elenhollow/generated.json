@@ -1,0 +1,127 @@
+{
+  "area": "port_elenhollow",
+  "seed": 3299169773599570426,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_elenhollow_port_master_shark",
+      "name": "Shark off the Islands (Port Elenhollow)",
+      "area": "port_elenhollow",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Elenhollow wants 70 raw shark from the islands.",
+      "intro": [
+        "The cooks want raw shark, and the sharks keep to the island shores.",
+        "Sail out, gather 70 raw shark and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 70,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "port_elenhollow_port_master_ranarr",
+      "name": "Ranarr for the Apothecaries (Port Elenhollow)",
+      "area": "port_elenhollow",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Elenhollow wants 84 grimy ranarr from the islands.",
+      "intro": [
+        "The apothecaries inland pay well for grimy ranarr, and it only grows wild on the islands out there.",
+        "Sail out, gather 84 grimy ranarr and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 84,
+          "item": "unidentified_ranarr"
+        }
+      ]
+    },
+    {
+      "id": "port_elenhollow_port_master_maple",
+      "name": "Island Maple (Port Elenhollow)",
+      "area": "port_elenhollow",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Elenhollow wants 112 maple logs from the islands.",
+      "intro": [
+        "The shipwright swears by island maple. Cut some out there and bring the logs back.",
+        "Sail out, gather 112 maple logs and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 112,
+          "item": "maple_logs"
+        }
+      ]
+    },
+    {
+      "id": "port_elenhollow_port_master_kwuarm",
+      "name": "The Kwuarm Order (Port Elenhollow)",
+      "area": "port_elenhollow",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Elenhollow wants 42 grimy kwuarm from the islands.",
+      "intro": [
+        "A herbalist has a standing order for grimy kwuarm. Only some of the islands grow it, so you will have to look.",
+        "Sail out, gather 42 grimy kwuarm and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 42,
+          "item": "unidentified_kwuarm"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "selehaven",
+  "name": "Selehaven Sewers",
+  "theme": "sewer",
+  "seed": -4128534815519039641,
+  "slot": 44,
+  "entranceX": 8797,
+  "entranceY": 9881,
+  "origin": "city:selehaven"
+}

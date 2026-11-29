@@ -1,0 +1,10 @@
+{
+  "id": "wenestead",
+  "name": "Wenestead Sewers",
+  "theme": "sewer",
+  "seed": 4057398377115350283,
+  "slot": 89,
+  "entranceX": 2376,
+  "entranceY": 5630,
+  "origin": "city:wenestead"
+}

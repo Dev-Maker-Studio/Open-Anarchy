@@ -1,0 +1,10 @@
+{
+  "id": "morowreach",
+  "name": "Morowreach Sewers",
+  "theme": "sewer",
+  "seed": 6834815784325520350,
+  "slot": 186,
+  "entranceX": 3112,
+  "entranceY": 13417,
+  "origin": "city:morowreach"
+}

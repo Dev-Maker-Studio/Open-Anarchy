@@ -1,0 +1,10 @@
+{
+  "id": "yarelgate",
+  "name": "Yarelgate Sewers",
+  "theme": "sewer",
+  "seed": -2835753946285054910,
+  "slot": 35,
+  "entranceX": 5237,
+  "entranceY": 9616,
+  "origin": "city:yarelgate"
+}

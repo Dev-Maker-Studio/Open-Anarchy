@@ -1,0 +1,10 @@
+{
+  "id": "yarareach",
+  "name": "Yarareach Sewers",
+  "theme": "sewer",
+  "seed": 5721735388161817693,
+  "slot": 123,
+  "entranceX": 11308,
+  "entranceY": 2969,
+  "origin": "city:yarareach"
+}

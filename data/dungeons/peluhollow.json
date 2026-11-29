@@ -1,0 +1,10 @@
+{
+  "id": "peluhollow",
+  "name": "Peluhollow Sewers",
+  "theme": "sewer",
+  "seed": 251746341632030418,
+  "slot": 161,
+  "entranceX": 12537,
+  "entranceY": 11650,
+  "origin": "city:peluhollow"
+}

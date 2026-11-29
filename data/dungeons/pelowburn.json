@@ -1,0 +1,10 @@
+{
+  "id": "pelowburn",
+  "name": "Pelowburn Sewers",
+  "theme": "sewer",
+  "seed": -6169124593875462169,
+  "slot": 41,
+  "entranceX": 4737,
+  "entranceY": 8917,
+  "origin": "city:pelowburn"
+}

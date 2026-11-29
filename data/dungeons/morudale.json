@@ -1,0 +1,10 @@
+{
+  "id": "morudale",
+  "name": "Morudale Sewers",
+  "theme": "sewer",
+  "seed": -4387503515449841715,
+  "slot": 109,
+  "entranceX": 9875,
+  "entranceY": 13142,
+  "origin": "city:morudale"
+}

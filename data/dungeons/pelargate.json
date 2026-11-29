@@ -1,0 +1,10 @@
+{
+  "id": "pelargate",
+  "name": "Pelargate Sewers",
+  "theme": "sewer",
+  "seed": 8655441104664673966,
+  "slot": 131,
+  "entranceX": 1800,
+  "entranceY": 6397,
+  "origin": "city:pelargate"
+}

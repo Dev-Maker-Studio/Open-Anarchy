@@ -1,0 +1,127 @@
+{
+  "area": "port_orowburn",
+  "seed": -2456683742106991445,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_orowburn_port_master_shark",
+      "name": "Shark off the Islands (Port Orowburn)",
+      "area": "port_orowburn",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Orowburn wants 65 raw shark from the islands.",
+      "intro": [
+        "The cooks want raw shark, and the sharks keep to the island shores.",
+        "Sail out, gather 65 raw shark and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 65,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "port_orowburn_port_master_ranarr",
+      "name": "Ranarr for the Apothecaries (Port Orowburn)",
+      "area": "port_orowburn",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Orowburn wants 78 grimy ranarr from the islands.",
+      "intro": [
+        "The apothecaries inland pay well for grimy ranarr, and it only grows wild on the islands out there.",
+        "Sail out, gather 78 grimy ranarr and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 78,
+          "item": "unidentified_ranarr"
+        }
+      ]
+    },
+    {
+      "id": "port_orowburn_port_master_maple",
+      "name": "Island Maple (Port Orowburn)",
+      "area": "port_orowburn",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Orowburn wants 104 maple logs from the islands.",
+      "intro": [
+        "The shipwright swears by island maple. Cut some out there and bring the logs back.",
+        "Sail out, gather 104 maple logs and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 104,
+          "item": "maple_logs"
+        }
+      ]
+    },
+    {
+      "id": "port_orowburn_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Orowburn)",
+      "area": "port_orowburn",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Orowburn wants 39 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 39 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 39,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    }
+  ]
+}

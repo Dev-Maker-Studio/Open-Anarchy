@@ -1,0 +1,10 @@
+{
+  "id": "haligate",
+  "name": "Haligate Sewers",
+  "theme": "sewer",
+  "seed": -7816545407013150522,
+  "slot": 46,
+  "entranceX": 7325,
+  "entranceY": 4948,
+  "origin": "city:haligate"
+}

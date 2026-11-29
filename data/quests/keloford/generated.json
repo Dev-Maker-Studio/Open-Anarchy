@@ -1,0 +1,1066 @@
+{
+  "area": "keloford",
+  "seed": 5764407,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "keloford_banker_parcel",
+      "name": "A Parcel for the Sword Shop Keeper",
+      "area": "keloford",
+      "giver": "banker",
+      "length": "short",
+      "summary": "Carry a parcel across Keloford to the sword shop keeper.",
+      "intro": [
+        "This should have gone to the sword shop keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "keloford",
+            "giver": "sword_shop"
+          },
+          "lines": [
+            "player: A delivery from the banker.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keloford_realtor_word",
+      "name": "Word to the General Store Keeper",
+      "area": "keloford",
+      "giver": "realtor",
+      "length": "short",
+      "summary": "Call on the general store keeper of Keloford and bring back their answer.",
+      "intro": [
+        "I need an answer from the general store keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "keloford",
+            "giver": "general_store"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "keloford",
+            "giver": "general_store"
+          },
+          "lines": [
+            "player: The realtor sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keloford_general_store_scout",
+      "name": "Eyes on the Keloford Sewers",
+      "area": "keloford",
+      "giver": "general_store",
+      "length": "short",
+      "summary": "Climb down into Keloford Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Keloford Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "keloford"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keloford_potion_ingredients_cull",
+      "name": "Trouble with Skeletons",
+      "area": "keloford",
+      "giver": "potion_ingredients",
+      "length": "short",
+      "summary": "The potion ingredients keeper wants the skeleton near Keloford thinned out.",
+      "intro": [
+        "The skeleton beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 38 of them close to Keloford and I will make it worth your while."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "skeleton",
+          "amount": 38,
+          "where": {
+            "area": "keloford",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "keloford_rare_ingredients_stock",
+      "name": "Short on Runite Ore",
+      "area": "keloford",
+      "giver": "rare_ingredients",
+      "length": "short",
+      "summary": "The rare ingredients keeper of Keloford has run out of runite ore.",
+      "intro": [
+        "My stores are bare. I need 30 runite ore and nobody in Keloford has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 30,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "keloford_exotic_ingredients_parcel",
+      "name": "A Parcel for the General Store Keeper",
+      "area": "keloford",
+      "giver": "exotic_ingredients",
+      "length": "short",
+      "summary": "Carry a parcel across Keloford to the general store keeper.",
+      "intro": [
+        "This should have gone to the general store keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "keloford",
+            "giver": "general_store"
+          },
+          "lines": [
+            "player: A delivery from the exotic ingredients keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keloford_master_farmer_seeds_word",
+      "name": "Word to the Sword Shop Keeper",
+      "area": "keloford",
+      "giver": "master_farmer_seeds",
+      "length": "short",
+      "summary": "Call on the sword shop keeper of Keloford and bring back their answer.",
+      "intro": [
+        "I need an answer from the sword shop keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "keloford",
+            "giver": "sword_shop"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "keloford",
+            "giver": "sword_shop"
+          },
+          "lines": [
+            "player: The master farmer seeds keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keloford_master_farmer_herb_seeds_scout",
+      "name": "Eyes on the Keloford Sewers (Master Farmer Herb Seeds Keeper)",
+      "area": "keloford",
+      "giver": "master_farmer_herb_seeds",
+      "length": "short",
+      "summary": "Climb down into Keloford Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Keloford Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "keloford"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keloford_banker_hunt",
+      "name": "The Long Hunt",
+      "area": "keloford",
+      "giver": "banker",
+      "length": "medium",
+      "summary": "Hunt the creatures around Keloford and bring back runite ore.",
+      "intro": [
+        "The wilds around Keloford need a firm hand. Start with 38 ghost outside the walls, then 61 giant spider down in Keloford Sewers.",
+        "When that is done, bring me 30 runite ore to show for it."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "ghost",
+          "amount": 38,
+          "where": {
+            "area": "keloford",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 61,
+          "where": {
+            "dungeon": "keloford"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 30,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "keloford_realtor_council",
+      "name": "Votes for the Council",
+      "area": "keloford",
+      "giver": "realtor",
+      "length": "medium",
+      "summary": "Gather support around Keloford for the realtor.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the food shop keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "keloford",
+            "giver": "food_shop"
+          },
+          "lines": [
+            "player: The realtor asks whether you will stand with them at the next council.",
+            "I will, if the staff shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "keloford",
+            "giver": "staff_shop"
+          },
+          "lines": [
+            "player: A sealed note, from the food shop keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "keloford",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keloford_general_store_sweep",
+      "name": "Sweeping the Keloford Sewers",
+      "area": "keloford",
+      "giver": "general_store",
+      "length": "medium",
+      "summary": "Clear giant spider out of Keloford Sewers and tell the staff shop keeper.",
+      "intro": [
+        "Keloford Sewers is crawling with giant spider, and they come up through the drains.",
+        "Go down, kill 61 of them, then let the staff shop keeper know their cellar is safe."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Both done? Keloford owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "keloford"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 61,
+          "where": {
+            "dungeon": "keloford"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "keloford",
+            "giver": "staff_shop"
+          },
+          "lines": [
+            "player: Keloford Sewers is clearer than it was. 61 giant spider fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keloford_potion_ingredients_supply",
+      "name": "Supply Run to Belidale",
+      "area": "keloford",
+      "giver": "potion_ingredients",
+      "length": "medium",
+      "summary": "Gather raw shark for the potion ingredients keeper, then carry a shipment to Belidale.",
+      "intro": [
+        "I have an order from Belidale and nothing to fill it with.",
+        "Bring me 38 raw shark, then take the packed shipment to the potion ingredients keeper there and do some business while you are in town."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 38,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "belidale",
+            "giver": "potion_ingredients"
+          },
+          "lines": [
+            "player: Goods from the potion ingredients keeper in Keloford.",
+            "From Keloford? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "belidale",
+            "giver": "potion_ingredients"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keloford_rare_ingredients_hunt",
+      "name": "The Long Hunt (Rare Ingredients Keeper)",
+      "area": "keloford",
+      "giver": "rare_ingredients",
+      "length": "medium",
+      "summary": "Hunt the creatures around Keloford and bring back runite ore.",
+      "intro": [
+        "The wilds around Keloford need a firm hand. Start with 38 skeleton outside the walls, then 61 giant spider down in Keloford Sewers.",
+        "When that is done, bring me 30 runite ore to show for it."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "skeleton",
+          "amount": 38,
+          "where": {
+            "area": "keloford",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 61,
+          "where": {
+            "dungeon": "keloford"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 30,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "keloford_exotic_ingredients_council",
+      "name": "Votes for the Council (Exotic Ingredients Keeper)",
+      "area": "keloford",
+      "giver": "exotic_ingredients",
+      "length": "medium",
+      "summary": "Gather support around Keloford for the exotic ingredients keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the armour shop keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "keloford",
+            "giver": "armour_shop"
+          },
+          "lines": [
+            "player: The exotic ingredients keeper asks whether you will stand with them at the next council.",
+            "I will, if the archery shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "keloford",
+            "giver": "archery_shop"
+          },
+          "lines": [
+            "player: A sealed note, from the armour shop keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "keloford",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keloford_master_farmer_seeds_sweep",
+      "name": "Sweeping the Keloford Sewers (Master Farmer Seeds Keeper)",
+      "area": "keloford",
+      "giver": "master_farmer_seeds",
+      "length": "medium",
+      "summary": "Clear rogue out of Keloford Sewers and tell the sword shop keeper.",
+      "intro": [
+        "Keloford Sewers is crawling with rogue, and they come up through the drains.",
+        "Go down, kill 61 of them, then let the sword shop keeper know their cellar is safe."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Both done? Keloford owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "keloford"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "rogue",
+          "amount": 61,
+          "where": {
+            "dungeon": "keloford"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "keloford",
+            "giver": "sword_shop"
+          },
+          "lines": [
+            "player: Keloford Sewers is clearer than it was. 61 rogue fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keloford_master_farmer_herb_seeds_supply",
+      "name": "Supply Run to Belidale (Master Farmer Herb Seeds Keeper)",
+      "area": "keloford",
+      "giver": "master_farmer_herb_seeds",
+      "length": "medium",
+      "summary": "Gather runite ore for the master farmer herb seeds keeper, then carry a shipment to Belidale.",
+      "intro": [
+        "I have an order from Belidale and nothing to fill it with.",
+        "Bring me 30 runite ore, then take the packed shipment to the master farmer herb seeds keeper there and do some business while you are in town."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "mining",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 30,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "belidale",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: Goods from the master farmer herb seeds keeper in Keloford.",
+            "From Keloford? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "belidale",
+            "giver": "master_farmer_herb_seeds"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keloford_general_store_nest",
+      "name": "The Thing Beneath Keloford",
+      "area": "keloford",
+      "giver": "general_store",
+      "length": "long",
+      "summary": "Find what rules Keloford Sewers, weaken its nest and destroy The Rat King.",
+      "intro": [
+        "Something rules Keloford Sewers and it is getting stronger. I want it gone.",
+        "Ask the armour shop keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "I felt the ground go still. Keloford is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "keloford_general_store_scout"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "woodcutting",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "keloford",
+            "giver": "armour_shop"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Rat King."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "keloford"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "jelly",
+          "amount": 91,
+          "where": {
+            "dungeon": "keloford"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 46,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "keloford"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "keloford",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Rat King is dead. Keloford Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keloford_exotic_ingredients_expedition",
+      "name": "The Fall of the Broodmother",
+      "area": "keloford",
+      "giver": "exotic_ingredients",
+      "length": "long",
+      "summary": "March on Frostbite Cavern, break its creatures and bring down The Broodmother.",
+      "intro": [
+        "Frostbite Cavern has stood against Keloford for too long. The Broodmother sits at the bottom of it.",
+        "Learn what you can from the armour shop keeper, fight your way through 91 black bear and end The Broodmother.",
+        "Bring 30 runite ore back so the town can rebuild."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "keloford_exotic_ingredients_parcel"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "keloford",
+            "giver": "armour_shop"
+          },
+          "lines": [
+            "player: What do you know of Frostbite Cavern?",
+            "Only that those who go in come back thin and quiet. The Broodmother rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "winter"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "black bear",
+          "amount": 91,
+          "where": {
+            "dungeon": "winter"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "winter"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 30,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "belidale",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Word from Keloford: The Broodmother is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keloford_banker_route",
+      "name": "The Keloford Trade Route",
+      "area": "keloford",
+      "giver": "banker",
+      "length": "long",
+      "summary": "Open a trade route between Keloford and Belidale.",
+      "intro": [
+        "I mean to open a trade route to Belidale. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 91 zombie near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the clothes shop keeper underwrite the venture."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "keloford_banker_parcel"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "belidale",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: A contract from the banker in Keloford.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "belidale",
+            "giver": "banker"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "zombie",
+          "amount": 91,
+          "where": {
+            "area": "keloford",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 9
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "keloford",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: The route to Belidale is open and the contract is signed.",
+            "Then I will underwrite it. Keloford has not had news this good in years."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keloford_potion_ingredients_nest",
+      "name": "The Thing Beneath Keloford (Potion Ingredients Keeper)",
+      "area": "keloford",
+      "giver": "potion_ingredients",
+      "length": "long",
+      "summary": "Find what rules Keloford Sewers, weaken its nest and destroy The Rat King.",
+      "intro": [
+        "Something rules Keloford Sewers and it is getting stronger. I want it gone.",
+        "Ask the general store keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "I felt the ground go still. Keloford is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "keloford_potion_ingredients_cull"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "mining",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "keloford",
+            "giver": "general_store"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Rat King."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "keloford"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "jelly",
+          "amount": 91,
+          "where": {
+            "dungeon": "keloford"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 30,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "keloford"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "keloford",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Rat King is dead. Keloford Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "istardale",
+  "name": "Istardale Sewers",
+  "theme": "sewer",
+  "seed": 8230949916831216710,
+  "slot": 121,
+  "entranceX": 12239,
+  "entranceY": 6488,
+  "origin": "city:istardale"
+}

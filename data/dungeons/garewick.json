@@ -1,0 +1,10 @@
+{
+  "id": "garewick",
+  "name": "Garewick Sewers",
+  "theme": "sewer",
+  "seed": 2617147244426644239,
+  "slot": 122,
+  "entranceX": 11579,
+  "entranceY": 3679,
+  "origin": "city:garewick"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "ulewick",
+  "name": "Ulewick Sewers",
+  "theme": "sewer",
+  "seed": 981350172409359683,
+  "slot": 75,
+  "entranceX": 7967,
+  "entranceY": 12087,
+  "origin": "city:ulewick"
+}

@@ -1,0 +1,1041 @@
+{
+  "area": "pelowburn",
+  "seed": 5764418,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "pelowburn_banker_cull",
+      "name": "Trouble with Skeletons",
+      "area": "pelowburn",
+      "giver": "banker",
+      "length": "short",
+      "summary": "The banker wants the skeleton near Pelowburn thinned out.",
+      "intro": [
+        "The skeleton beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 34 of them close to Pelowburn and I will make it worth your while."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "skeleton",
+          "amount": 34,
+          "where": {
+            "area": "pelowburn",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "pelowburn_realtor_stock",
+      "name": "Short on Raw Shark",
+      "area": "pelowburn",
+      "giver": "realtor",
+      "length": "short",
+      "summary": "The realtor of Pelowburn has run out of raw shark.",
+      "intro": [
+        "My stores are bare. I need 34 raw shark and nobody in Pelowburn has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 34,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "pelowburn_general_store_parcel",
+      "name": "A Parcel for the Staff Shop Keeper",
+      "area": "pelowburn",
+      "giver": "general_store",
+      "length": "short",
+      "summary": "Carry a parcel across Pelowburn to the staff shop keeper.",
+      "intro": [
+        "This should have gone to the staff shop keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "pelowburn",
+            "giver": "staff_shop"
+          },
+          "lines": [
+            "player: A delivery from the general store keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pelowburn_potion_ingredients_word",
+      "name": "Word to the General Store Keeper",
+      "area": "pelowburn",
+      "giver": "potion_ingredients",
+      "length": "short",
+      "summary": "Call on the general store keeper of Pelowburn and bring back their answer.",
+      "intro": [
+        "I need an answer from the general store keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "pelowburn",
+            "giver": "general_store"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "pelowburn",
+            "giver": "general_store"
+          },
+          "lines": [
+            "player: The potion ingredients keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pelowburn_rare_ingredients_scout",
+      "name": "Eyes on the Pelowburn Sewers",
+      "area": "pelowburn",
+      "giver": "rare_ingredients",
+      "length": "short",
+      "summary": "Climb down into Pelowburn Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Pelowburn Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "pelowburn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pelowburn_exotic_ingredients_cull",
+      "name": "Trouble with Ghosts",
+      "area": "pelowburn",
+      "giver": "exotic_ingredients",
+      "length": "short",
+      "summary": "The exotic ingredients keeper wants the ghost near Pelowburn thinned out.",
+      "intro": [
+        "The ghost beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 34 of them close to Pelowburn and I will make it worth your while."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "ghost",
+          "amount": 34,
+          "where": {
+            "area": "pelowburn",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "pelowburn_master_farmer_seeds_stock",
+      "name": "Short on Magic Logs",
+      "area": "pelowburn",
+      "giver": "master_farmer_seeds",
+      "length": "short",
+      "summary": "The master farmer seeds keeper of Pelowburn has run out of magic logs.",
+      "intro": [
+        "My stores are bare. I need 41 magic logs and nobody in Pelowburn has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 41,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "pelowburn_master_farmer_herb_seeds_parcel",
+      "name": "A Parcel for the Archery Shop Keeper",
+      "area": "pelowburn",
+      "giver": "master_farmer_herb_seeds",
+      "length": "short",
+      "summary": "Carry a parcel across Pelowburn to the archery shop keeper.",
+      "intro": [
+        "This should have gone to the archery shop keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "pelowburn",
+            "giver": "archery_shop"
+          },
+          "lines": [
+            "player: A delivery from the master farmer herb seeds keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pelowburn_banker_sweep",
+      "name": "Sweeping the Pelowburn Sewers",
+      "area": "pelowburn",
+      "giver": "banker",
+      "length": "medium",
+      "summary": "Clear rat out of Pelowburn Sewers and tell the armour shop keeper.",
+      "intro": [
+        "Pelowburn Sewers is crawling with rat, and they come up through the drains.",
+        "Go down, kill 54 of them, then let the armour shop keeper know their cellar is safe."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Both done? Pelowburn owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "pelowburn"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "rat",
+          "amount": 54,
+          "where": {
+            "dungeon": "pelowburn"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "pelowburn",
+            "giver": "armour_shop"
+          },
+          "lines": [
+            "player: Pelowburn Sewers is clearer than it was. 54 rat fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pelowburn_realtor_supply",
+      "name": "Supply Run to Draihaven",
+      "area": "pelowburn",
+      "giver": "realtor",
+      "length": "medium",
+      "summary": "Gather runite ore for the realtor, then carry a shipment to Draihaven.",
+      "intro": [
+        "I have an order from Draihaven and nothing to fill it with.",
+        "Bring me 27 runite ore, then take the packed shipment to the banker there and do some business while you are in town."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "mining",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 27,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "draihaven",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Goods from the realtor in Pelowburn.",
+            "From Pelowburn? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "draihaven",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pelowburn_general_store_hunt",
+      "name": "The Long Hunt",
+      "area": "pelowburn",
+      "giver": "general_store",
+      "length": "medium",
+      "summary": "Hunt the creatures around Pelowburn and bring back magic logs.",
+      "intro": [
+        "The wilds around Pelowburn need a firm hand. Start with 34 skeleton outside the walls, then 54 rat down in Pelowburn Sewers.",
+        "When that is done, bring me 41 magic logs to show for it."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "skeleton",
+          "amount": 34,
+          "where": {
+            "area": "pelowburn",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "rat",
+          "amount": 54,
+          "where": {
+            "dungeon": "pelowburn"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 41,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "pelowburn_potion_ingredients_council",
+      "name": "Votes for the Council",
+      "area": "pelowburn",
+      "giver": "potion_ingredients",
+      "length": "medium",
+      "summary": "Gather support around Pelowburn for the potion ingredients keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the clothes shop keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "pelowburn",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: The potion ingredients keeper asks whether you will stand with them at the next council.",
+            "I will, if the barber does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "pelowburn",
+            "giver": "barber"
+          },
+          "lines": [
+            "player: A sealed note, from the clothes shop keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "pelowburn",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pelowburn_rare_ingredients_sweep",
+      "name": "Sweeping the Pelowburn Sewers (Rare Ingredients Keeper)",
+      "area": "pelowburn",
+      "giver": "rare_ingredients",
+      "length": "medium",
+      "summary": "Clear rat out of Pelowburn Sewers and tell the realtor.",
+      "intro": [
+        "Pelowburn Sewers is crawling with rat, and they come up through the drains.",
+        "Go down, kill 54 of them, then let the realtor know their cellar is safe."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Both done? Pelowburn owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "pelowburn"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "rat",
+          "amount": 54,
+          "where": {
+            "dungeon": "pelowburn"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "pelowburn",
+            "giver": "realtor"
+          },
+          "lines": [
+            "player: Pelowburn Sewers is clearer than it was. 54 rat fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pelowburn_exotic_ingredients_supply",
+      "name": "Supply Run to Draihaven (Exotic Ingredients Keeper)",
+      "area": "pelowburn",
+      "giver": "exotic_ingredients",
+      "length": "medium",
+      "summary": "Gather runite ore for the exotic ingredients keeper, then carry a shipment to Draihaven.",
+      "intro": [
+        "I have an order from Draihaven and nothing to fill it with.",
+        "Bring me 27 runite ore, then take the packed shipment to the banker there and do some business while you are in town."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "mining",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 27,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "draihaven",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Goods from the exotic ingredients keeper in Pelowburn.",
+            "From Pelowburn? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "draihaven",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pelowburn_master_farmer_seeds_hunt",
+      "name": "The Long Hunt (Master Farmer Seeds Keeper)",
+      "area": "pelowburn",
+      "giver": "master_farmer_seeds",
+      "length": "medium",
+      "summary": "Hunt the creatures around Pelowburn and bring back raw shark.",
+      "intro": [
+        "The wilds around Pelowburn need a firm hand. Start with 34 skeleton outside the walls, then 54 giant rat down in Pelowburn Sewers.",
+        "When that is done, bring me 34 raw shark to show for it."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "skeleton",
+          "amount": 34,
+          "where": {
+            "area": "pelowburn",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant rat",
+          "amount": 54,
+          "where": {
+            "dungeon": "pelowburn"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 34,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "pelowburn_master_farmer_herb_seeds_council",
+      "name": "Votes for the Council (Master Farmer Herb Seeds Keeper)",
+      "area": "pelowburn",
+      "giver": "master_farmer_herb_seeds",
+      "length": "medium",
+      "summary": "Gather support around Pelowburn for the master farmer herb seeds keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the fishing shop keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "pelowburn",
+            "giver": "fishing_shop"
+          },
+          "lines": [
+            "player: The master farmer herb seeds keeper asks whether you will stand with them at the next council.",
+            "I will, if the armour shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "pelowburn",
+            "giver": "armour_shop"
+          },
+          "lines": [
+            "player: A sealed note, from the fishing shop keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "pelowburn",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pelowburn_banker_expedition",
+      "name": "The Fall of the Broodmother",
+      "area": "pelowburn",
+      "giver": "banker",
+      "length": "long",
+      "summary": "March on Stonejaw Depths, break its creatures and bring down The Broodmother.",
+      "intro": [
+        "Stonejaw Depths has stood against Pelowburn for too long. The Broodmother sits at the bottom of it.",
+        "Learn what you can from the fishing shop keeper, fight your way through 82 spider and end The Broodmother.",
+        "Bring 34 raw shark back so the town can rebuild."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "pelowburn_banker_cull"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "pelowburn",
+            "giver": "fishing_shop"
+          },
+          "lines": [
+            "player: What do you know of Stonejaw Depths?",
+            "Only that those who go in come back thin and quiet. The Broodmother rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "mountain"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "spider",
+          "amount": 82,
+          "where": {
+            "dungeon": "mountain"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "mountain"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 34,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "draihaven",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Word from Pelowburn: The Broodmother is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pelowburn_potion_ingredients_route",
+      "name": "The Pelowburn Trade Route",
+      "area": "pelowburn",
+      "giver": "potion_ingredients",
+      "length": "long",
+      "summary": "Open a trade route between Pelowburn and Draihaven.",
+      "intro": [
+        "I mean to open a trade route to Draihaven. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 82 zombie near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the banker underwrite the venture."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "pelowburn_potion_ingredients_word"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "draihaven",
+            "giver": "potion_ingredients"
+          },
+          "lines": [
+            "player: A contract from the potion ingredients keeper in Pelowburn.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "draihaven",
+            "giver": "potion_ingredients"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "zombie",
+          "amount": 82,
+          "where": {
+            "area": "pelowburn",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 8
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "pelowburn",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The route to Draihaven is open and the contract is signed.",
+            "Then I will underwrite it. Pelowburn has not had news this good in years."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pelowburn_master_farmer_seeds_nest",
+      "name": "The Thing Beneath Pelowburn",
+      "area": "pelowburn",
+      "giver": "master_farmer_seeds",
+      "length": "long",
+      "summary": "Find what rules Pelowburn Sewers, weaken its nest and destroy The Plague Warden.",
+      "intro": [
+        "Something rules Pelowburn Sewers and it is getting stronger. I want it gone.",
+        "Ask the banker what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "I felt the ground go still. Pelowburn is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "pelowburn_master_farmer_seeds_stock"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "mining",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "pelowburn",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Plague Warden."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "pelowburn"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "giant rat",
+          "amount": 82,
+          "where": {
+            "dungeon": "pelowburn"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 27,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "pelowburn"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "pelowburn",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Plague Warden is dead. Pelowburn Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pelowburn_realtor_expedition",
+      "name": "The Fall of the Broodmother (Realtor)",
+      "area": "pelowburn",
+      "giver": "realtor",
+      "length": "long",
+      "summary": "March on Stonejaw Depths, break its creatures and bring down The Broodmother.",
+      "intro": [
+        "Stonejaw Depths has stood against Pelowburn for too long. The Broodmother sits at the bottom of it.",
+        "Learn what you can from the staff shop keeper, fight your way through 82 bat and end The Broodmother.",
+        "Bring 41 magic logs back so the town can rebuild."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "pelowburn_realtor_stock"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "pelowburn",
+            "giver": "staff_shop"
+          },
+          "lines": [
+            "player: What do you know of Stonejaw Depths?",
+            "Only that those who go in come back thin and quiet. The Broodmother rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "mountain"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "bat",
+          "amount": 82,
+          "where": {
+            "dungeon": "mountain"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "mountain"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 41,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "draihaven",
+            "giver": "realtor"
+          },
+          "lines": [
+            "player: Word from Pelowburn: The Broodmother is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    }
+  ]
+}

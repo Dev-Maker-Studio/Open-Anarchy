@@ -1,0 +1,10 @@
+{
+  "id": "renenmoor",
+  "name": "Renenmoor Sewers",
+  "theme": "sewer",
+  "seed": -5932824771446451321,
+  "slot": 105,
+  "entranceX": 7091,
+  "entranceY": 2831,
+  "origin": "city:renenmoor"
+}

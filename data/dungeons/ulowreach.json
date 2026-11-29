@@ -1,0 +1,10 @@
+{
+  "id": "ulowreach",
+  "name": "Ulowreach Sewers",
+  "theme": "sewer",
+  "seed": -7271103204163718868,
+  "slot": 90,
+  "entranceX": 1928,
+  "entranceY": 7084,
+  "origin": "city:ulowreach"
+}

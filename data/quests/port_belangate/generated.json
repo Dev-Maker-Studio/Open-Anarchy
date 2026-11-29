@@ -1,0 +1,127 @@
+{
+  "area": "port_belangate",
+  "seed": 8478362364823930765,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_belangate_port_master_maple",
+      "name": "Island Maple (Port Belangate)",
+      "area": "port_belangate",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Belangate wants 123 maple logs from the islands.",
+      "intro": [
+        "The shipwright swears by island maple. Cut some out there and bring the logs back.",
+        "Sail out, gather 123 maple logs and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 123,
+          "item": "maple_logs"
+        }
+      ]
+    },
+    {
+      "id": "port_belangate_port_master_kwuarm",
+      "name": "The Kwuarm Order (Port Belangate)",
+      "area": "port_belangate",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Belangate wants 46 grimy kwuarm from the islands.",
+      "intro": [
+        "A herbalist has a standing order for grimy kwuarm. Only some of the islands grow it, so you will have to look.",
+        "Sail out, gather 46 grimy kwuarm and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 46,
+          "item": "unidentified_kwuarm"
+        }
+      ]
+    },
+    {
+      "id": "port_belangate_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Belangate)",
+      "area": "port_belangate",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Belangate wants 46 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 46 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 46,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    },
+    {
+      "id": "port_belangate_port_master_shark",
+      "name": "Shark off the Islands (Port Belangate)",
+      "area": "port_belangate",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Belangate wants 77 raw shark from the islands.",
+      "intro": [
+        "The cooks want raw shark, and the sharks keep to the island shores.",
+        "Sail out, gather 77 raw shark and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 77,
+          "item": "raw_shark"
+        }
+      ]
+    }
+  ]
+}

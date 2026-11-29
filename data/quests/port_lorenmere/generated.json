@@ -1,0 +1,127 @@
+{
+  "area": "port_lorenmere",
+  "seed": -7194843611159488182,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_lorenmere_port_master_maple",
+      "name": "Island Maple (Port Lorenmere)",
+      "area": "port_lorenmere",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Lorenmere wants 133 maple logs from the islands.",
+      "intro": [
+        "The shipwright swears by island maple. Cut some out there and bring the logs back.",
+        "Sail out, gather 133 maple logs and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 133,
+          "item": "maple_logs"
+        }
+      ]
+    },
+    {
+      "id": "port_lorenmere_port_master_shark",
+      "name": "Shark off the Islands (Port Lorenmere)",
+      "area": "port_lorenmere",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Lorenmere wants 83 raw shark from the islands.",
+      "intro": [
+        "The cooks want raw shark, and the sharks keep to the island shores.",
+        "Sail out, gather 83 raw shark and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 83,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "port_lorenmere_port_master_kwuarm",
+      "name": "The Kwuarm Order (Port Lorenmere)",
+      "area": "port_lorenmere",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Lorenmere wants 50 grimy kwuarm from the islands.",
+      "intro": [
+        "A herbalist has a standing order for grimy kwuarm. Only some of the islands grow it, so you will have to look.",
+        "Sail out, gather 50 grimy kwuarm and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 50,
+          "item": "unidentified_kwuarm"
+        }
+      ]
+    },
+    {
+      "id": "port_lorenmere_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Lorenmere)",
+      "area": "port_lorenmere",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Lorenmere wants 50 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 50 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 50,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    }
+  ]
+}
