@@ -1,6 +1,7 @@
 package com.rs.game.map
 
 import com.rs.game.content.skills.fishing.FixedFishingSpots
+import com.rs.game.content.skills.sailing.Ports
 import com.rs.game.model.gameobject.GameObject
 import org.darkan.core.EnvVars
 import org.darkan.core.model.ObjectShape
@@ -43,7 +44,7 @@ object GeneratedScenery {
             val x = baseX + scenery.x
             val y = baseY + scenery.y
             if (scenery.level != chunk.plane || x shr 3 != chunk.x || y shr 3 != chunk.y) continue
-            if (Cities.covers(x, y) || DungeoneeringCaves.covers(x, y) || GodwarsDungeons.covers(x, y) || CarpetRiders.covers(x, y)) continue
+            if (Cities.covers(x, y) || DungeoneeringCaves.covers(x, y) || GodwarsDungeons.covers(x, y) || CarpetRiders.covers(x, y) || Ports.covers(x, y)) continue
             val shape = ObjectShape.forId(scenery.shape) ?: continue
             chunk.addGeneratedObject(GameObject(scenery.id, shape, scenery.rotation, x, y, scenery.level))
         }
@@ -55,6 +56,7 @@ object GeneratedScenery {
         GodwarsDungeons.spawn(chunk)
         RoadMenu.spawn(chunk)
         CarpetRiders.spawn(chunk)
+        Ports.spawn(chunk)
     }
 
     private fun scenery(generator: WorldGenerator, regionX: Int, regionY: Int): List<MapObject> {

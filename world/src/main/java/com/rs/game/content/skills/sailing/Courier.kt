@@ -44,21 +44,21 @@ object Courier {
         SailorStore.save(profile)
         player.sendMessage(
             if (task.kind == TaskKind.BOUNTY) "Bounty taken: bring back ${task.crates} trophies from ${BountyMonster.entries[task.monster].label}s for ${task.baseXp} Sailing xp and a ${task.bag.name.lowercase()} bag. Keep them in the hold and claim at a Port master."
-            else "Task taken: carry ${task.crates} crate(s) from port ${task.from.name} to port ${task.to.name} for ${task.baseXp} Sailing xp and a ${task.bag.name.lowercase()} bag. Collect the crates here with a boat moored at this port."
+            else "Task taken: carry ${task.crates} crate(s) from ${task.from.name} to ${task.to.name} for ${task.baseXp} Sailing xp and a ${task.bag.name.lowercase()} bag. Collect the crates here with a boat moored at this port."
         )
     }
 
     fun collect(player: Player, site: PortSite) {
         val profile = SailorStore.of(player.username)
         val pending = profile.tasks.filter { it.kind == TaskKind.COURIER && it.from == site.name && !it.collected }
-        if (pending.isEmpty()) return player.sendMessage("You have no crates waiting at port ${site.name}.")
+        if (pending.isEmpty()) return player.sendMessage("You have no crates waiting at ${site.name}.")
         val boat = BoatStore.ownedBy(player.username).firstOrNull { it.dockPort == site.name && it.state == BoatState.DOCKED }
             ?: return player.sendMessage("You need a boat moored at this port to load the crates.")
         pending.forEach { task ->
             if (boat.hold.free < task.crates) return@forEach player.sendMessage("The ${boat.name}'s hold has no room for ${task.crates} crate(s).")
             boat.hold.addCrates(task.id, task.crates)
             task.collected = true
-            player.sendMessage("${task.crates} crate(s) for port ${task.to} are stowed in the ${boat.name}'s hold.")
+            player.sendMessage("${task.crates} crate(s) for ${task.to} are stowed in the ${boat.name}'s hold.")
         }
         BoatStore.save(boat)
         SailorStore.save(profile)
@@ -67,7 +67,7 @@ object Courier {
     fun deliver(player: Player, site: PortSite) {
         val profile = SailorStore.of(player.username)
         val due = profile.tasks.filter { it.kind == TaskKind.COURIER && it.to == site.name && it.collected }
-        if (due.isEmpty()) return player.sendMessage("You have no crates to deliver to port ${site.name}.")
+        if (due.isEmpty()) return player.sendMessage("You have no crates to deliver to ${site.name}.")
         val boat = BoatStore.ownedBy(player.username).firstOrNull { it.dockPort == site.name && it.state == BoatState.DOCKED && due.any { task -> holds(it, task) } }
             ?: return player.sendMessage("Moor the boat carrying the crates at this port first.")
         due.filter { holds(boat, it) }.forEach { task ->

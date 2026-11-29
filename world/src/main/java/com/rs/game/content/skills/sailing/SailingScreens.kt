@@ -184,7 +184,7 @@ object SailingScreens {
 
     fun openNoticeBoard(player: Player, site: PortSite) {
         if (!openScreen(player, Interface.sailing_notice_board)) return
-        player.packets.setIFText(Component.sailing_notice_board.title, "Notice board: port ${site.name}")
+        player.packets.setIFText(Component.sailing_notice_board.title, "Notice board: ${site.name}")
         player.packets.setIFEvents(IFEvents(Component.sailing_notice_board.cards, 0, LIST_SLOTS * CARD_SLOTS - 1).enableRightClickOption(0))
         refreshOffers(player, site)
     }

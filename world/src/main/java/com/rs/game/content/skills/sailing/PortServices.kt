@@ -1,12 +1,20 @@
 package com.rs.game.content.skills.sailing
 
+import com.rs.engine.pathfinder.RouteEvent
+import com.rs.game.content.quests.area.AreaQuests
 import com.rs.plugin.annotations.ServerStartupEvent
+import com.rs.plugin.events.ObjectClickEvent
 import com.rs.plugin.kts.interceptNpcClick
+import com.rs.plugin.kts.onNpcClick
 import com.rs.plugin.kts.onObjectClick
 import org.darkan.core.EnvVars
 import org.darkan.core.gameval.gen.Loc
+import org.darkan.core.gameval.gen.Npc
+import kotlin.math.abs
 
 private const val TALK = "Talk-to"
+private const val BOARD = "Board"
+private const val MOOR_REACH = 3
 
 @ServerStartupEvent
 fun mapPortServices() {
@@ -15,13 +23,14 @@ fun mapPortServices() {
         val staff = npc as? PortStaffNPC ?: return@interceptNpcClick false
         when (staff.role) {
             PortRole.SHIPWRIGHT -> Shipwright.talk(player, staff)
-            PortRole.PORT_MASTER -> PortMaster.talk(player, staff)
+            PortRole.PORT_MASTER -> if (!AreaQuests.talk(player, staff)) PortMaster.talk(player, staff)
         }
         true
     }
-    onObjectClick(Loc.sailing_gangplank, Loc.sailing_mooring_post) { e ->
-        val site = PortSites.nearest(e.obj.tile.x, e.obj.tile.y, PortSites.ZONE_RADIUS) ?: return@onObjectClick
-        if (e.opNum == 2) e.player.sendInputName("Whose boat would you like to board?") { name -> Voyages.boardFriend(e.player, site, name) } else Voyages.board(e.player, site)
+    onObjectClick(Loc.sailing_gangplank, Loc.sailing_mooring_post, checkDistance = false) { e ->
+        if (Voyages.of(e.player)?.raft != true) return@onObjectClick e.player.setRouteEvent(RouteEvent(e.obj) { board(e) })
+        if (maxOf(abs(e.player.x - e.obj.tile.x), abs(e.player.y - e.obj.tile.y)) > MOOR_REACH) return@onObjectClick e.player.sendMessage("Bring your raft alongside the pier first.")
+        Voyages.leave(e.player)
     }
     onObjectClick(Loc.sailing_notice_board) { (player, obj) ->
         val site = PortSites.nearest(obj.tile.x, obj.tile.y, PortSites.ZONE_RADIUS) ?: return@onObjectClick
@@ -42,7 +51,16 @@ fun mapPortServices() {
         val spot = SeaContent.wreckAt(obj.tile.x, obj.tile.y) ?: return@onObjectClick
         Voyages.startSalvage(player, spot)
     }
+    onNpcClick(Npc.sailing_raft, checkDistance = false, options = arrayOf(BOARD)) { (player, npc) ->
+        val voyage = Voyages.of(player)?.takeIf { it.visual === npc } ?: return@onNpcClick player.sendMessage("Use a gangplank or mooring post to board a moored boat.")
+        RaftSailing.click(player, voyage, npc.tile)
+    }
     mapBoatObjects()
+}
+
+private fun board(e: ObjectClickEvent) {
+    val site = PortSites.nearest(e.obj.tile.x, e.obj.tile.y, PortSites.ZONE_RADIUS) ?: return
+    if (e.opNum == 2) e.player.sendInputName("Whose boat would you like to board?") { name -> Voyages.boardFriend(e.player, site, name) } else Voyages.board(e.player, site)
 }
 
 private fun mapBoatObjects() {

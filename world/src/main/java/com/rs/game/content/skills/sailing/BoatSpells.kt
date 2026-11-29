@@ -41,7 +41,7 @@ object BoatSpells {
             spend(player, SUMMON_LAW, SUMMON_WATER)
             Shipwright.moveBoat(player, boat, site)
             player.skills.addXp(Constants.MAGIC, SUMMON_XP)
-            player.sendMessage("The ${boat.name} glides in to port ${site.name}. Cargo, crates and salvage in the hold are lost.")
+            player.sendMessage("The ${boat.name} glides in to ${site.name}. Cargo, crates and salvage in the hold are lost.")
         }
     }
 
@@ -53,7 +53,7 @@ object BoatSpells {
             spend(player, TELEPORT_LAW, TELEPORT_WATER)
             player.tele(Ports.landingTile(site))
             player.skills.addXp(Constants.MAGIC, TELEPORT_XP)
-            player.sendMessage("You teleport to the ${boat.name} at port ${site.name}.")
+            player.sendMessage("You teleport to the ${boat.name} at ${site.name}.")
         }
     }
 }
