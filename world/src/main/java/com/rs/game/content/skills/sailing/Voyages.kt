@@ -230,7 +230,7 @@ object Voyages {
         releaseGuests(voyage)
         voyage.deck.clear()
         World.getPlayerByUsername(voyage.username)?.let { if (voyage.raft) RaftSailing.stand(it) else SailingPanel.close(it) }
-        voyage.route.clear()
+        voyage.landing = null
         voyage.visual.finish()
         voyage.monsters.forEach { it.finish() }
         voyage.monsters.clear()
