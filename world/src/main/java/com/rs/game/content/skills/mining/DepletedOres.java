@@ -1,5 +1,7 @@
 package com.rs.game.content.skills.mining;
 
+import org.darkan.core.gameval.gen.Loc;
+
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -84,6 +86,7 @@ public class DepletedOres {
 		ORE_MAP.put(11189, 37700);
 		ORE_MAP.put(37208, 37700);
 		ORE_MAP.put(11948, 11555);
+		ORE_MAP.put(Loc.mysterious_rock, 11555);
 		ORE_MAP.put(11951, 11555);
 		ORE_MAP.put(11954, 11555);
 		ORE_MAP.put(11957, 11555);

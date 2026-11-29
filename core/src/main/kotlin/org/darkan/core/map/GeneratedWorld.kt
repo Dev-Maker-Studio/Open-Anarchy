@@ -2,12 +2,18 @@ package org.darkan.core.map
 
 import org.darkan.core.EnvVars
 import org.darkan.core.city.City
+import org.darkan.core.city.CityJson
 import org.darkan.core.city.CityRegistry
 import org.darkan.core.dungeon.Dungeon
 import org.darkan.core.dungeon.DungeonGrid
 import org.darkan.core.dungeon.DungeonRegistry
 import org.darkan.core.port.PortPlan
 import org.darkan.core.port.PortPlanner
+import org.darkan.core.river.BridgePlan
+import org.darkan.core.river.RiverPlanner
+import org.darkan.core.river.RiverRegistry
+import org.darkan.core.river.RiverSystem
+import java.io.File
 import world.gregs.voidps.cache.source.codec.WorldGenerator
 
 object GeneratedWorld {
@@ -17,6 +23,11 @@ object GeneratedWorld {
     private const val CAVE_ENTRANCE_DISTANCE = 16
     private const val REGION_SHIFT = 6
     private const val REGION_BITS = 8
+    private const val RIVER_CITY_HALF = 70
+    private const val RIVER_CITY_MARGIN = 40
+    private const val RIVER_PORT_MARGIN = 70
+    private const val RIVER_ENTRANCE_MARGIN = 40
+    private const val RIVER_SPAWN_MARGIN = 400
 
     private val sector: Pair<Int, Int> = resolveSector()
 
@@ -43,14 +54,30 @@ object GeneratedWorld {
         else CityRegistry.load(::plainGenerator, WorldGenerator.DEFAULT_SEED, spawnX, spawnY)
     }
 
+    val rivers: RiverSystem by lazy {
+        if (!EnvVars.generateMaps) RiverSystem.NONE else RiverRegistry.load(::planRivers)
+    }
+
+    private fun planRivers(): RiverSystem {
+        val bare = WorldGenerator(WorldGenerator.DEFAULT_SEED, WorldWindow.origin(windowX), WorldWindow.origin(windowY), EnvVars.generateSize)
+        val saved = CityJson.readAll(File(CityRegistry.DIRECTORY))
+        val zones = saved.map { RiverPlanner.Zone(it.centerX, it.centerY, maxOf(it.halfSize, RIVER_CITY_HALF) + RIVER_CITY_MARGIN) } +
+            PortPlanner.plan(bare, saved, WorldGenerator.DEFAULT_SEED).map { RiverPlanner.Zone(it.x, it.y, RIVER_PORT_MARGIN) } +
+            DungeonRegistry.readAll().map { RiverPlanner.Zone(it.entranceX, it.entranceY, RIVER_ENTRANCE_MARGIN) } +
+            RiverPlanner.Zone(spawnX, spawnY, RIVER_SPAWN_MARGIN)
+        return RiverPlanner.plan(bare, WorldWindow.origin(windowX), WorldWindow.origin(windowY), zones)
+    }
+
+    fun bridgeAt(x: Int, y: Int, margin: Int = 0): BridgePlan? = rivers.bridges.firstOrNull { it.near(x, y, margin) }
+
     private val plain: WorldGenerator by lazy {
-        WorldGenerator(WorldGenerator.DEFAULT_SEED, WorldWindow.origin(windowX), WorldWindow.origin(windowY), EnvVars.generateSize)
+        WorldGenerator(WorldGenerator.DEFAULT_SEED, WorldWindow.origin(windowX), WorldWindow.origin(windowY), EnvVars.generateSize, rivers = rivers)
     }
 
     fun plainGenerator(): WorldGenerator = plain
 
     val generator: WorldGenerator by lazy {
-        WorldGenerator(WorldGenerator.DEFAULT_SEED, WorldWindow.origin(windowX), WorldWindow.origin(windowY), EnvVars.generateSize, cities, ports)
+        WorldGenerator(WorldGenerator.DEFAULT_SEED, WorldWindow.origin(windowX), WorldWindow.origin(windowY), EnvVars.generateSize, cities, ports, rivers)
     }
 
     val ports: List<PortPlan> by lazy {

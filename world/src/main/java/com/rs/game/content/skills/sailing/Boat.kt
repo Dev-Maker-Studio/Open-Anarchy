@@ -1,6 +1,6 @@
 package com.rs.game.content.skills.sailing
 
-enum class BoatState { DOCKED, SAILING, CAPSIZED, BOTTLED }
+enum class BoatState { DOCKED, SAILING, CAPSIZED, BOTTLED, ANCHORED }
 
 class Boat(
     val id: Long,

@@ -13,6 +13,7 @@ import world.gregs.voidps.cache.source.codec.WorldGenerator
 import world.gregs.voidps.type.Tile
 import java.util.Random
 import java.util.concurrent.ConcurrentHashMap
+import kotlin.math.abs
 
 private const val GROUND_LEVEL = 0
 private const val LEAVE_RANGE = 26
@@ -39,6 +40,7 @@ private const val SALVAGE_SUCCESSES = 5
 private const val EDGE_LOOKAHEAD = 3
 private const val BERTH_TRIES = 4
 private const val LAUNCH_SEARCH = 10
+private const val DISEMBARK_REACH = 8
 private const val GUEST_ZONE_MARGIN = 20
 private const val ETERNAL_DROP_PERCENT = 3
 private const val ABYSSAL_DROP_PERCENT = 2
@@ -88,8 +90,8 @@ object Voyages {
         }
     }
 
-    private fun releaseGuests(voyage: Voyage) {
-        val landing = PortSites.nearest(voyage.tileX, voyage.tileY, LEAVE_RANGE)?.let { Ports.landingTile(it) } ?: Settings.getConfig().playerRespawnTile
+    private fun releaseGuests(voyage: Voyage, ashore: Tile?) {
+        val landing = ashore ?: PortSites.nearest(voyage.tileX, voyage.tileY, LEAVE_RANGE)?.let { Ports.landingTile(it) } ?: Settings.getConfig().playerRespawnTile
         voyage.guests.toList().forEach { name ->
             guests.remove(name)
             World.getPlayerByUsername(name)?.let {
@@ -129,7 +131,7 @@ object Voyages {
     }
 
     private fun whereAre(owned: List<Boat>): String =
-        owned.joinToString(" ") { "${it.name}: ${if (it.dockPort.isEmpty()) "unmoored" else "${it.dockPort}"} (${it.state.name.lowercase()})." }
+        owned.joinToString(" ") { "${it.name}: ${if (it.state == BoatState.ANCHORED) "at anchor, see your world map" else it.dockPort.ifEmpty { "unmoored" }} (${it.state.name.lowercase()})." }
 
     fun start(player: Player, boat: Boat, site: PortSite) {
         if (player.skills.getLevelForXp(Constants.SAILING) < boat.type.sailingLevel) {
@@ -192,19 +194,56 @@ object Voyages {
         player.sendMessage("You are back aboard the ${boat.name}.")
     }
 
-    fun driftHome(voyage: Voyage, player: Player) {
+    fun anchor(player: Player, voyage: Voyage, landing: Tile?) {
         val boat = voyage.boat
-        end(voyage)
-        boat.state = BoatState.DOCKED
+        val x = voyage.tileX
+        val y = voyage.tileY
+        val heading = voyage.movement.heading
+        val stepping = landing != null && voyage.raft && maxOf(abs(landing.x - player.x), abs(landing.y - player.y)) == 1
+        end(voyage, landing)
+        boat.state = BoatState.ANCHORED
+        boat.heading = heading
+        boat.globalX = WorldWindow.toGlobal(x, GeneratedWorld.windowX)
+        boat.globalY = WorldWindow.toGlobal(y, GeneratedWorld.windowY)
         BoatStore.save(boat)
-        PortSites.byName(boat.dockPort)?.let { Ports.refreshBoats(it) }
-        player.sendMessage("Left alone, the ${boat.name} drifts back to ${boat.dockPort.ifEmpty { "port" }}.")
+        AnchoredBoats.refresh(player.username)
+        if (landing == null) return player.sendMessage("The ${boat.name} is left anchored where you last sailed it. Your world map shows where.")
+        if (stepping) player.addWalkStep(landing.x, landing.y, player.x, player.y, false) else player.tele(landing)
+        player.sendMessage("You step ashore. The ${boat.name} stays anchored here for you alone; board it to sail on.")
+    }
+
+    fun boardAnchored(player: Player, boat: Boat) {
+        if (boat.owner != player.username) return player.sendMessage("That boat is anchored for its owner alone.")
+        if (active.containsKey(player.username) || guests.containsKey(player.username)) return player.sendMessage("You are already aboard a boat.")
+        if (boat.state != BoatState.ANCHORED) return
+        if (player.skills.getLevelForXp(Constants.SAILING) < boat.type.sailingLevel) {
+            return player.sendMessage("You need Sailing level ${boat.type.sailingLevel} to sail a ${boat.type.name.lowercase()}.")
+        }
+        val x = sectorLocalX(boat.globalX)
+        val y = sectorLocalY(boat.globalY)
+        if (!sailable(x, y)) return player.sendMessage("The ${boat.name} has run aground. Ask a Shipwright to move it to a port.")
+        AnchoredBoats.remove(boat.id)
+        begin(player, boat, x, y, boat.heading)
+        player.sendMessage(if (boat.type == BoatType.RAFT) "You climb back onto the ${boat.name}." else "You are back aboard the ${boat.name}.")
+    }
+
+    private fun shore(voyage: Voyage): Tile? {
+        for (ring in 1..DISEMBARK_REACH) {
+            for (dx in -ring..ring) for (dy in -ring..ring) {
+                if (maxOf(abs(dx), abs(dy)) != ring) continue
+                val x = voyage.tileX + dx
+                val y = voyage.tileY + dy
+                if (PortSites.generatedAt(x, y) && GeneratedWorld.generator.liquidTileAt(x, y) == null && World.floorFree(GROUND_LEVEL, x, y)) return Tile.of(x, y, GROUND_LEVEL)
+            }
+        }
+        return null
     }
 
     fun leave(player: Player, landing: Tile? = null) {
         if (guests.containsKey(player.username)) return leaveGuest(player)
         val voyage = active[player.username] ?: return player.sendMessage("You are not aboard a boat.")
-        val site = PortSites.nearest(voyage.tileX, voyage.tileY, LEAVE_RANGE) ?: return player.sendMessage("You can only leave your boat at a port.")
+        val site = PortSites.nearest(voyage.tileX, voyage.tileY, LEAVE_RANGE)
+            ?: return shore(voyage)?.let { anchor(player, voyage, it) } ?: player.sendMessage("Bring your boat within $DISEMBARK_REACH tiles of land to step off.")
         val boat = voyage.boat
         val others = BoatStore.dockedAt(site.name).count { it.id != boat.id }
         val berth = (others until others + BERTH_TRIES).map { site.berth(boat.type, it) }.firstOrNull { (x, y, heading) -> BoatVisuals.fits(boat, x, y, heading) }
@@ -223,11 +262,11 @@ object Voyages {
         player.sendMessage("You moor the ${boat.name} at ${site.name}.")
     }
 
-    private fun end(voyage: Voyage) {
+    private fun end(voyage: Voyage, ashore: Tile? = null) {
         active.remove(voyage.username, voyage)
         voyage.trial?.let { Barracuda.cleanup(it) }
         voyage.trial = null
-        releaseGuests(voyage)
+        releaseGuests(voyage, ashore)
         voyage.deck.clear()
         World.getPlayerByUsername(voyage.username)?.let { if (voyage.raft) RaftSailing.stand(it) else SailingPanel.close(it) }
         voyage.landing = null
@@ -273,7 +312,7 @@ object Voyages {
         if (boat.state != BoatState.SAILING) return
         if (voyage.raft) {
             RaftSailing.tick(voyage, player)
-            if (voyage.ashore || active[voyage.username] !== voyage) return
+            if (active[voyage.username] !== voyage) return
         } else {
             val wasMoving = movement.speed > 0.0
             movement.tick(::sailable)
@@ -451,7 +490,7 @@ object Voyages {
         val voyage = active[player.username] ?: return player.sendMessage("You need to be aboard a boat with a salvaging hook.")
         val site = spot.wreck ?: return
         if (voyage.boat.hook == null) return player.sendMessage("Your boat has no salvaging hook. Ask a Shipwright to fit one.")
-        if (maxOf(kotlin.math.abs(site.x - voyage.tileX), kotlin.math.abs(site.y - voyage.tileY)) > SalvageRolls.RANGE_TILES) {
+        if (maxOf(abs(site.x - voyage.tileX), abs(site.y - voyage.tileY)) > SalvageRolls.RANGE_TILES) {
             return player.sendMessage("The wreck is too far from your boat. Sail within ${SalvageRolls.RANGE_TILES} tiles.")
         }
         if (player.skills.getLevel(Constants.SAILING) < site.wreck.sailingLevel) {
@@ -465,7 +504,7 @@ object Voyages {
         val job = voyage.salvage ?: return
         val boat = voyage.boat
         val site = job.site
-        if (maxOf(kotlin.math.abs(site.x - voyage.tileX), kotlin.math.abs(site.y - voyage.tileY)) > SalvageRolls.RANGE_TILES) {
+        if (maxOf(abs(site.x - voyage.tileX), abs(site.y - voyage.tileY)) > SalvageRolls.RANGE_TILES) {
             voyage.salvage = null
             return player.sendMessage("You sail out of range and haul in the hook.")
         }
@@ -524,5 +563,5 @@ object Voyages {
     }
 
     fun nearestTo(x: Int, y: Int, range: Int): Voyage? =
-        active.values.filter { maxOf(kotlin.math.abs(it.tileX - x), kotlin.math.abs(it.tileY - y)) <= range }.minByOrNull { maxOf(kotlin.math.abs(it.tileX - x), kotlin.math.abs(it.tileY - y)) }
+        active.values.filter { maxOf(abs(it.tileX - x), abs(it.tileY - y)) <= range }.minByOrNull { maxOf(abs(it.tileX - x), abs(it.tileY - y)) }
 }

@@ -10,20 +10,11 @@ private const val GROUND_LEVEL = 0
 private const val ROUTE_REACH = 64
 private const val STEP_XP = 1.0
 private const val MAX_STEP = 2
-private const val ABANDON_DISTANCE = 48
 private val NEIGHBOURS = listOf(0 to 1, 1 to 0, 0 to -1, -1 to 0, 1 to 1, 1 to -1, -1 to -1, -1 to 1)
 
 object RaftSailing {
 
     fun click(player: Player, voyage: Voyage, tile: Tile): Boolean {
-        val raft = Tile.of(voyage.tileX, voyage.tileY, GROUND_LEVEL)
-        if (voyage.ashore) {
-            voyage.boarding = distance(tile, raft) <= 1
-            if (!voyage.boarding) return false
-            if (distance(player.tile, raft) > 1) return false
-            board(player, voyage)
-            return true
-        }
         val water = Voyages.sailable(tile.x, tile.y)
         val boat = voyage.visual
         player.resetWalkSteps()
@@ -44,13 +35,9 @@ object RaftSailing {
 
     fun tick(voyage: Voyage, player: Player) {
         val raft = voyage.visual
-        if (voyage.ashore) {
-            if (player.plane != GROUND_LEVEL || distance(player.tile, raft.tile) > ABANDON_DISTANCE) return Voyages.driftHome(voyage, player)
-            if (voyage.boarding && !player.hasWalkSteps() && distance(player.tile, raft.tile) <= 1) board(player, voyage)
-            return
-        }
         if (player.run) player.run = false
         val sailed = maxOf(abs(player.x - voyage.tileX), abs(player.y - voyage.tileY))
+        if (player.plane != GROUND_LEVEL || sailed > MAX_STEP && !Voyages.sailable(player.x, player.y)) return Voyages.anchor(player, voyage, null)
         if (sailed > 0) {
             if (sailed <= MAX_STEP) SailingXp.grant(player, voyage.boat, STEP_XP * sailed)
             voyage.movement.place(player.x.toDouble(), player.y.toDouble(), voyage.movement.heading)
@@ -65,11 +52,7 @@ object RaftSailing {
         voyage.landing = null
         if (distance(player.tile, tile) != 1) return
         if (PortSites.nearest(tile.x, tile.y, PortSites.ZONE_RADIUS)?.plan?.decked(tile.x, tile.y) == true) return Voyages.leave(player, tile)
-        voyage.ashore = true
-        voyage.boarding = false
-        stand(player)
-        player.addWalkStep(tile.x, tile.y, player.x, player.y, false)
-        player.sendMessage("You step ashore. Your raft waits at the water's edge; click it to board again.")
+        Voyages.anchor(player, voyage, tile)
     }
 
     fun seat(player: Player) {
@@ -78,16 +61,6 @@ object RaftSailing {
 
     fun stand(player: Player) {
         player.appearance.setBAS(NO_BAS)
-    }
-
-    private fun board(player: Player, voyage: Voyage) {
-        val raft = voyage.visual
-        voyage.ashore = false
-        voyage.boarding = false
-        player.stopAll()
-        seat(player)
-        if (distance(player.tile, raft.tile) == 1) player.addWalkStep(raft.x, raft.y, player.x, player.y, false) else player.tele(Tile.of(raft.x, raft.y, GROUND_LEVEL))
-        player.sendMessage("You climb back onto your raft.")
     }
 
     private fun distance(a: Tile, b: Tile): Int = maxOf(abs(a.x - b.x), abs(a.y - b.y))

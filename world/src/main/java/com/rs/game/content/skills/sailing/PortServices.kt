@@ -15,6 +15,7 @@ import kotlin.math.abs
 private const val TALK = "Talk-to"
 private const val BOARD = "Board"
 private const val MOOR_REACH = 3
+private const val BOARD_REACH = 14
 
 @ServerStartupEvent
 fun mapPortServices() {
@@ -51,9 +52,12 @@ fun mapPortServices() {
         val spot = SeaContent.wreckAt(obj.tile.x, obj.tile.y) ?: return@onObjectClick
         Voyages.startSalvage(player, spot)
     }
-    onNpcClick(Npc.sailing_raft, checkDistance = false, options = arrayOf(BOARD)) { (player, npc) ->
-        val voyage = Voyages.of(player)?.takeIf { it.visual === npc } ?: return@onNpcClick player.sendMessage("Use a gangplank or mooring post to board a moored boat.")
-        RaftSailing.click(player, voyage, npc.tile)
+    onNpcClick(Npc.sailing_raft, Npc.sailing_skiff, Npc.sailing_sloop, checkDistance = false, options = arrayOf(BOARD)) { (player, npc) ->
+        if (Voyages.of(player)?.visual === npc) return@onNpcClick
+        val boat = AnchoredBoats.boatOf(npc) ?: return@onNpcClick player.sendMessage("Use a gangplank or mooring post to board a moored boat.")
+        if (boat.type == BoatType.RAFT) return@onNpcClick player.setRouteEvent(RouteEvent(npc) { Voyages.boardAnchored(player, boat) })
+        if (maxOf(abs(player.x - npc.x), abs(player.y - npc.y)) > BOARD_REACH) return@onNpcClick player.sendMessage("Walk to the shore beside the ${boat.name} first.")
+        Voyages.boardAnchored(player, boat)
     }
     mapBoatObjects()
 }

@@ -21,6 +21,7 @@ import com.rs.game.content.world.generated.DungeoneeringCaves
 import com.rs.game.content.world.generated.GodwarsDungeons
 import com.rs.game.content.world.generated.RoadMenu
 import com.rs.game.content.world.generated.CarpetRiders
+import com.rs.game.content.world.generated.Bridges
 
 private const val REGION_SIZE = 64
 private const val REGION_CACHE_LIMIT = 64
@@ -44,7 +45,7 @@ object GeneratedScenery {
             val x = baseX + scenery.x
             val y = baseY + scenery.y
             if (scenery.level != chunk.plane || x shr 3 != chunk.x || y shr 3 != chunk.y) continue
-            if (Cities.covers(x, y) || DungeoneeringCaves.covers(x, y) || GodwarsDungeons.covers(x, y) || CarpetRiders.covers(x, y) || Ports.covers(x, y)) continue
+            if (Cities.covers(x, y) || DungeoneeringCaves.covers(x, y) || GodwarsDungeons.covers(x, y) || CarpetRiders.covers(x, y) || Ports.covers(x, y) || Bridges.covers(x, y)) continue
             val shape = ObjectShape.forId(scenery.shape) ?: continue
             chunk.addGeneratedObject(GameObject(scenery.id, shape, scenery.rotation, x, y, scenery.level))
         }
@@ -57,6 +58,7 @@ object GeneratedScenery {
         RoadMenu.spawn(chunk)
         CarpetRiders.spawn(chunk)
         Ports.spawn(chunk)
+        Bridges.spawn(chunk)
     }
 
     private fun scenery(generator: WorldGenerator, regionX: Int, regionY: Int): List<MapObject> {
