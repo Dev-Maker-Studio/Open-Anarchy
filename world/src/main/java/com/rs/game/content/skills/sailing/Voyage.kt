@@ -34,8 +34,6 @@ class Voyage(
     val monsters: MutableSet<SeaMonster> = ConcurrentHashMap.newKeySet()
 
     var landing: Tile? = null
-    var ashore = false
-    var boarding = false
 
     val raft: Boolean get() = boat.type == BoatType.RAFT
 

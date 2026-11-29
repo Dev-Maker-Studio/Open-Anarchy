@@ -129,7 +129,7 @@ public class Fishing extends PlayerAction {
             return false;
         }
         if (spot.getBait() != null && !player.getInventory().containsOneItem(spot.getBait())) {
-            player.sendMessage("You don't have bait to fish here.");
+            player.sendMessage("You need " + new Item(spot.getBait()[0]).getDefinitions().getName().toLowerCase() + " to fish here.");
             return false;
         }
         if (!player.getInventory().hasFreeSlots()) {

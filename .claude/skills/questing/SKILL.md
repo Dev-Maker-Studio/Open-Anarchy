@@ -44,7 +44,7 @@ Run from the server root: `python3 -I .claude/skills/questing/scripts/quests.py 
 
 ## Ports
 
-Every ocean has one port (`GeneratedWorld.ports`, planned by `PortPlanner`), and a port is a quest area too: its area id is the port id (`port_<name>`, listed in `world.json` with the cities) and its only giver is `port_master`. `PortQuestPlanner` writes `data/quests/<port id>/generated.json` when the file is missing: four short gathering quests for what the islands of the oceans produce (grimy ranarr, grimy kwuarm, raw shark, raw rocktail, maple logs), handed in to the port master. Tier and so coins come from the port's distance to the centre, by the same formula as a city. Hand written port quests go in their own file beside it, with `"giver": "port_master"`.
+Every ocean has one port (`GeneratedWorld.ports`, planned by `PortPlanner`), and a port is a quest area too: its area id is the port id (`port_<name>`, listed in `world.json` with the cities) and its only giver is `port_master`. `PortQuestPlanner` writes `data/quests/<port id>/generated.json` when the file is missing: four short gathering quests for what the islands of the oceans produce (grimy ranarr on every island, grimy kwuarm on one island in four, raw shark and raw rocktail on half the islands, living minerals from the Mysterious Rock on half the islands, maple logs), handed in to the port master. Rocktail take only living minerals as bait, and the quest text says so. Tier and so coins come from the port's distance to the centre, by the same formula as a city. Hand written port quests go in their own file beside it, with `"giver": "port_master"`.
 
 ## Difficulty and rewards
 

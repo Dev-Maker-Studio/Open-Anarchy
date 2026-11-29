@@ -18,9 +18,16 @@ private class Cargo(val item: String, val skill: String, val base: Int, val slug
 
 private val CARGO = listOf(
     Cargo("unidentified_ranarr", "herblore", 6, "ranarr", "Ranarr for the Apothecaries", "The apothecaries inland pay well for grimy ranarr, and it only grows wild on the islands out there."),
-    Cargo("unidentified_kwuarm", "herblore", 3, "kwuarm", "The Kwuarm Order", "A herbalist has a standing order for grimy kwuarm. Only some of the islands grow it, so you will have to look."),
-    Cargo("raw_shark", "fishing", 5, "shark", "Shark off the Islands", "The cooks want raw shark, and the sharks keep to the island shores."),
-    Cargo("lrc_rocktail_raw", "fishing", 3, "rocktail", "Rocktail on the Line", "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get."),
+    Cargo("unidentified_kwuarm", "herblore", 3, "kwuarm", "The Kwuarm Order", "A herbalist has a standing order for grimy kwuarm. Only one island in four grows it, two plants to an island, so you will have to look."),
+    Cargo("raw_shark", "fishing", 5, "shark", "Shark off the Islands", "The cooks want raw shark. The sharks keep to the shores of about half the islands, two spots to an island."),
+    Cargo(
+        "lrc_rocktail_raw", "fishing", 3, "rocktail", "Rocktail on the Line",
+        "Half the islands have a pair of rocktail holes. Rocktail only bite on living minerals, so mine some from a Mysterious Rock on the islands first. The kitchens will take all I can get."
+    ),
+    Cargo(
+        "lrc_living_minerals", "mining", 9, "minerals", "Minerals from the Mysterious Rock",
+        "Half the islands hold a Mysterious Rock. Every load you mine from one is three living minerals, the only bait a rocktail will take, and the fishermen here are always short."
+    ),
     Cargo("maple_logs", "woodcutting", 8, "maple", "Island Maple", "The shipwright swears by island maple. Cut some out there and bring the logs back."),
 )
 

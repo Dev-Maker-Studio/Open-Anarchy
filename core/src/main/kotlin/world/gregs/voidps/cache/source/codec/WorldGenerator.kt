@@ -10,6 +10,8 @@ import org.darkan.core.gameval.gen.Overlay
 import org.darkan.core.gameval.gen.Underlay
 import org.darkan.core.map.WorldWindow
 import org.darkan.core.port.PortPlan
+import org.darkan.core.river.BridgeLayout
+import org.darkan.core.river.RiverSystem
 import world.gregs.voidps.cache.MapSquare
 import world.gregs.voidps.cache.definition.data.MapDefinition
 import world.gregs.voidps.cache.definition.data.MapObject
@@ -29,7 +31,8 @@ class WorldGenerator(
     private val originY: Int = 0,
     private val areaTiles: Int = 0,
     private val cities: List<City> = emptyList(),
-    private val ports: List<PortPlan> = emptyList()
+    private val ports: List<PortPlan> = emptyList(),
+    private val rivers: RiverSystem = RiverSystem.NONE
 ) : MapGenerator {
 
     fun inArea(regionX: Int, regionY: Int): Boolean {
@@ -235,7 +238,7 @@ class WorldGenerator(
         val square = MapSquare.Square(MapSquare.Shape.TERRAIN, regionX, regionY)
         val grid = grid(originX / SIZE + regionX, originY / SIZE + regionY)
         val void = rows { _ -> row { _ -> VOID_TILE } }
-        val floors = buildingFloors(regionX, regionY)
+        val floors = buildingFloors(regionX, regionY) + bridgeFloors(regionX, regionY)
         val surface = rows { localX -> row { localY -> floors[floorKey(localX, localY, GROUND_LEVEL)]?.let { groundFloorTile(grid, localX, localY, it) } ?: tile(grid, localX, localY) } }
         val upper = (1 until UPPER_LEVELS + 1).map { level ->
             if (floors.keys.none { it shr FLOOR_LEVEL_SHIFT == level }) void
@@ -274,6 +277,33 @@ class WorldGenerator(
             }
         }
         return result
+    }
+
+    private fun bridgeFloors(regionX: Int, regionY: Int): Map<Int, String> {
+        val baseX = regionX * SIZE
+        val baseY = regionY * SIZE
+        val result = HashMap<Int, String>()
+        for (bridge in rivers.bridges) {
+            for (along in -BridgeLayout.TERRAIN_HALF..BridgeLayout.TERRAIN_HALF) for (across in BridgeLayout.TERRAIN_SIDE_MIN..BridgeLayout.TERRAIN_SIDE_MAX) {
+                val x = bridge.tileX(along, across)
+                val y = bridge.tileY(along, across)
+                if (x !in baseX until baseX + SIZE || y !in baseY until baseY + SIZE) continue
+                val deck = abs(along) <= BridgeLayout.DECK_HALF
+                val floor = when {
+                    deck && across in BridgeLayout.LANES -> "o$BRIDGE_OVERLAY/0/0,"
+                    deck && BridgeLayout.flank(across) -> "s1,"
+                    else -> ""
+                }
+                result[floorKey(x - baseX, y - baseY, BridgeLayout.DECK_LEVEL)] = "${floor}h${deckLift(bridge.cornerAlong(x, y), x, y)}"
+            }
+        }
+        return result
+    }
+
+    private fun deckLift(cornerAlong: Int, x: Int, y: Int): Int {
+        val deck = BridgeLayout.deckHeight(cornerAlong) ?: return LEVEL_GROUND_HEIGHT
+        val ground = if (liquidTileAt(x, y) != null) 0 else heightAt(x, y)
+        return (deck - ground).coerceAtLeast(MIN_DECK_LIFT)
     }
 
     private fun groundFloorTile(grid: Grid, localX: Int, localY: Int, floor: String) =
@@ -460,6 +490,7 @@ class WorldGenerator(
         val pond = Array(SIZE + 1) { dx -> DoubleArray(SIZE + 1) { dy -> pond(baseX + dx, baseY + dy) } }
         val island = Array(SIZE + 1) { dx -> DoubleArray(SIZE + 1) { dy -> if (biomes[dx][dy] == Biome.OCEAN) islandLift(baseX + dx, baseY + dy, nearest[dx][dy]) else 0.0 } }
         val crater = Array(SIZE + 1) { dx -> DoubleArray(SIZE + 1) { dy -> craterField(baseX + dx, baseY + dy, nearest[dx][dy]) } }
+        val river = Array(SIZE + 1) { dx -> DoubleArray(SIZE + 1) { dy -> riverGap(baseX + dx, baseY + dy) } }
         val masses = Array(SIZE) { DoubleArray(SIZE) }
         val gaps = Array(SIZE) { DoubleArray(SIZE) { Double.MAX_VALUE } }
         val walkable = Array(SIZE) { BooleanArray(SIZE) }
@@ -476,23 +507,23 @@ class WorldGenerator(
         }
         val points = Array(SIZE + 1) { dx ->
             Array(SIZE + 1) { dy ->
-                liquid(biomes[dx][dy], lake[dx][dy], pond[dx][dy], island[dx][dy] > 0, crater[dx][dy])
+                liquid(biomes[dx][dy], lake[dx][dy], pond[dx][dy], island[dx][dy] > 0, crater[dx][dy], river[dx][dy] <= 0)
             }
         }
         val decks = decks(baseX, baseY)
         val liquids = Array(SIZE) { dx -> Array(SIZE) { dy -> if (decks[dx][dy]) null else tileLiquid(points, dx, dy) } }
         val heights = Array(SIZE) { dx ->
-            IntArray(SIZE) { dy -> height(baseX + dx, baseY + dy, nearest[dx][dy], lake[dx][dy], pond[dx][dy], island[dx][dy], crater[dx][dy], masses[dx][dy], gaps[dx][dy]) }
+            IntArray(SIZE) { dy -> height(baseX + dx, baseY + dy, nearest[dx][dy], lake[dx][dy], pond[dx][dy], island[dx][dy], crater[dx][dy], masses[dx][dy], gaps[dx][dy], river[dx][dy]) }
         }
         flatten(heights, baseX, baseY)
         dock(heights, liquids, decks, baseX, baseY)
         val underlays = Array(SIZE) { dx ->
             IntArray(SIZE) { dy -> underlay(baseX + dx, baseY + dy, nearest[dx][dy], heights[dx][dy], crater[dx][dy], gaps[dx][dy]) }
         }
-        val roads = Array(SIZE) { dx -> BooleanArray(SIZE) { dy -> !decks[dx][dy] && roadAt(baseX + dx, baseY + dy) } }
+        val roads = Array(SIZE) { dx -> BooleanArray(SIZE) { dy -> !decks[dx][dy] && (liquids[dx][dy] == null || river[dx][dy] > 0) && roadAt(baseX + dx, baseY + dy) } }
         val depths = if (!withDepth) null else Array(SIZE) { dx ->
             IntArray(SIZE) { dy ->
-                if (liquids[dx][dy] == Liquid.WATER) depth(baseX + dx, baseY + dy, nearest[dx][dy], lake[dx][dy], pond[dx][dy]) else 0
+                if (liquids[dx][dy] == Liquid.WATER) depth(baseX + dx, baseY + dy, nearest[dx][dy], lake[dx][dy], pond[dx][dy], river[dx][dy]) else 0
             }
         }
         val blocked = Array(SIZE) { dx ->
@@ -542,7 +573,7 @@ class WorldGenerator(
         }
     }
 
-    private fun height(x: Int, y: Int, site: Site, lake: Double, pond: Double, island: Double, crater: Double, mass: Double, pathGap: Double): Int {
+    private fun height(x: Int, y: Int, site: Site, lake: Double, pond: Double, island: Double, crater: Double, mass: Double, pathGap: Double, river: Double): Int {
         val biome = site.biome
         val distances = distances(x, y)
         var terrain = land(x, y)
@@ -566,6 +597,7 @@ class WorldGenerator(
         )
         terrain = lerp(terrain, WATER_HEIGHT.toDouble(), basin)
         terrain = lerp(terrain, WATER_HEIGHT.toDouble(), ramp(fieldOf(distances, Biome.OCEAN) + SHORE_BLEND, SHORE_BLEND))
+        if (biome != Biome.OCEAN) terrain = riverBed(terrain, river, x, y)
         if (island > 0) {
             val peak = ISLAND_PEAK + (noise(x / ISLAND_BUMP_WAVELENGTH, y / ISLAND_BUMP_WAVELENGTH, HEIGHT_SALT) - 0.5) * 2 * ISLAND_BUMP
             terrain = lerp(WATER_HEIGHT.toDouble(), peak, smooth((island / ISLAND_SLOPE).coerceIn(0.0, 1.0)))
@@ -637,9 +669,10 @@ class WorldGenerator(
         return false
     }
 
-    private fun depth(x: Int, y: Int, site: Site, lake: Double, pond: Double): Int {
+    private fun depth(x: Int, y: Int, site: Site, lake: Double, pond: Double, river: Double): Int {
         val bed = 1 + (noise(x / BED_WAVELENGTH, y / BED_WAVELENGTH, BED_SALT) - 0.5) * BED_VARIATION
         val body = when {
+            site.biome != Biome.OCEAN && river <= 0 -> RIVER_DEPTH * smooth((-river / RiverSystem.BRIDGE_HALF).coerceIn(0.0, 1.0))
             site.biome == Biome.OCEAN -> {
                 val slope = smooth((fieldOf(distances(x, y), Biome.OCEAN) / OCEAN_SLOPE).coerceIn(0.0, 1.0))
                 OCEAN_DEPTH * slope * smooth((islandGap(x, y, site) / ISLAND_SHELF).coerceIn(0.0, 1.0))
@@ -666,8 +699,9 @@ class WorldGenerator(
         return gap
     }
 
-    private fun liquid(biome: Biome, lake: Double, pond: Double, island: Boolean, crater: Double): Liquid? = when {
+    private fun liquid(biome: Biome, lake: Double, pond: Double, island: Boolean, crater: Double, river: Boolean = false): Liquid? = when {
         biome == Biome.OCEAN -> if (island) null else Liquid.WATER
+        river -> Liquid.WATER
         biome == Biome.MOUNTAIN || biome == Biome.RUNE_ESSENCE -> null
         biome == Biome.VOLCANO -> if (crater > 0) Liquid.LAVA else null
         biome == Biome.DESERT && pond >= POND_LEVEL -> Liquid.WATER
@@ -677,7 +711,22 @@ class WorldGenerator(
 
     private fun liquidAtGlobal(x: Int, y: Int): Liquid? {
         val site = nearestSite(x, y)
-        return liquid(site.biome, lake(x, y), pond(x, y), site.biome == Biome.OCEAN && islandLift(x, y, site) > 0, craterField(x, y, site))
+        return liquid(site.biome, lake(x, y), pond(x, y), site.biome == Biome.OCEAN && islandLift(x, y, site) > 0, craterField(x, y, site), riverGap(x, y) <= 0)
+    }
+
+    private fun riverGap(x: Int, y: Int): Double = if (rivers.empty) RiverSystem.FAR else rivers.gap((x - originX).toDouble(), (y - originY).toDouble())
+
+    fun riverAt(x: Int, y: Int): Boolean = riverGap(x + originX, y + originY) <= 0 && biomeAtGlobal(x + originX, y + originY) != Biome.OCEAN
+
+    private fun riverBed(height: Double, gap: Double, x: Int, y: Int): Double {
+        var carved = if (gap >= RIVER_BANK) height else lerp(WATER_HEIGHT.toDouble(), height, smooth((gap / RIVER_BANK).coerceIn(0.0, 1.0)))
+        val localX = x - originX
+        val localY = y - originY
+        for (bridge in rivers.bridges) {
+            if (abs(bridge.x - localX) > BRIDGE_REACH || abs(bridge.y - localY) > BRIDGE_REACH) continue
+            carved = BridgeLayout.ground(bridge.cornerAlong(localX, localY), bridge.cornerAcross(localX, localY), carved)
+        }
+        return carved
     }
 
     private fun tileLiquid(points: Array<Array<Liquid?>>, x: Int, y: Int): Liquid? {
@@ -1271,8 +1320,10 @@ class WorldGenerator(
                 val spot = plantSpot(site, island, base + number * 2 * Math.PI / PLANTS_PER_ISLAND, planted) ?: continue
                 planted.add(Fixture(RANARR_PLANT, spot.first, spot.second, 1, 1, 0))
             }
-            if (roll shr KWUARM_SHIFT and 1L == 0L) {
-                plantSpot(site, island, base + Math.PI / PLANTS_PER_ISLAND, planted)?.let { planted.add(Fixture(KWUARM_PLANT, it.first, it.second, 1, 1, 0)) }
+            if (roll shr KWUARM_SHIFT and KWUARM_MASK == 0L) {
+                for (number in 0 until KWUARMS_PER_ISLAND) {
+                    plantSpot(site, island, base + Math.PI / PLANTS_PER_ISLAND + number * Math.PI, planted)?.let { planted.add(Fixture(KWUARM_PLANT, it.first, it.second, 1, 1, 0)) }
+                }
             }
             found.addAll(planted)
         }
@@ -1304,12 +1355,15 @@ class WorldGenerator(
         val found = mutableListOf<FishingSite>()
         for (island in islandsOf(cellX, cellY)) {
             val roll = hash(island.x, island.y, SHARK_SALT)
+            if (roll shr ISLAND_FISHING_SHIFT and 1L == 0L) continue
             val base = fraction(roll, 0) * 2 * Math.PI
             for (number in 0 until SHARKS_PER_ISLAND) {
                 val spot = sharkSpot(island, base + number * Math.PI + (fraction(roll, 1 + number) - 0.5) * SHARK_SPREAD, found) ?: continue
                 found.add(FishingSite(spot.first, spot.second, FishingKind.SHARK))
             }
-            sharkSpot(island, base + ROCKTAIL_ANGLE, found)?.let { found.add(FishingSite(it.first, it.second, FishingKind.ROCKTAIL)) }
+            for (number in 0 until ROCKTAILS_PER_ISLAND) {
+                sharkSpot(island, base + ROCKTAIL_ANGLE + number * Math.PI, found)?.let { found.add(FishingSite(it.first, it.second, FishingKind.ROCKTAIL)) }
+            }
         }
         return found
     }
@@ -1538,6 +1592,9 @@ class WorldGenerator(
             trees.add(Fixture(MAPLE_TREE, x + 2, y + 2, MAPLE_SIZE, MAPLE_SIZE, rotation))
         }
         trees.add(Fixture(Loc.boulder1, x - 3, y + 1, ISLAND_ROCK_SIZE, ISLAND_ROCK_SIZE, rotation))
+        if (roll shr MYSTERIOUS_ROCK_SHIFT and 1L == 1L) {
+            trees.add(Fixture(Loc.mysterious_rock, x + 2, y - 3, 1, 1, rotation))
+        }
         return trees
     }
 
@@ -1750,6 +1807,12 @@ class WorldGenerator(
         const val DEFAULT_SEED = 727L
         const val BIOME_SPACING = 340
         private const val CITY_BLEND = 12
+        private const val RIVER_BANK = 12.0
+        private const val RIVER_DEPTH = 40.0
+        private const val BRIDGE_REACH = 40
+        private const val BRIDGE_OVERLAY = Overlay.overlay_55
+        private const val LEVEL_GROUND_HEIGHT = 1
+        private const val MIN_DECK_LIFT = 2
         private const val DOCK_HEIGHT = 5
         private const val PORT_BLEND = 8
         private const val PORT_SCENERY_MARGIN = 2
@@ -1969,6 +2032,11 @@ class WorldGenerator(
         private const val PLANT_SPREAD = 6.0
         private const val PLANT_SALT = 0x504C41L
         private const val KWUARM_SHIFT = 12
+        private const val KWUARM_MASK = 3L
+        private const val KWUARMS_PER_ISLAND = 2
+        private const val ROCKTAILS_PER_ISLAND = 2
+        private const val ISLAND_FISHING_SHIFT = 36
+        private const val MYSTERIOUS_ROCK_SHIFT = 46
         private const val SHARKS_PER_ISLAND = 2
         private const val SHARK_START = 0.5
         private const val SHARK_STEP = 0.25

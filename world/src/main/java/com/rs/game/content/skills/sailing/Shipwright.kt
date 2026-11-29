@@ -276,7 +276,7 @@ object Shipwright {
 
     private fun relocate(player: Player, site: PortSite) {
         val sailing = Voyages.of(player)
-        chooseBoat(player, "Move which boat?", { it.state == BoatState.DOCKED && it !== sailing?.boat && it.dockPort != site.name }) { boat ->
+        chooseBoat(player, "Move which boat?", { it !== sailing?.boat && (it.state == BoatState.ANCHORED || it.state == BoatState.DOCKED && it.dockPort != site.name) }) { boat ->
             val fee = boat.type.recoveryFee
             if (!player.inventory.hasCoins(fee)) return@chooseBoat player.sendMessage("The fee is ${"%,d".format(fee)} coins; cargo in the hold is lost.")
             player.inventory.removeCoins(fee)
@@ -290,6 +290,7 @@ object Shipwright {
         boat.hold.clearLost()
         val previous = boat.dockPort
         boat.state = BoatState.DOCKED
+        AnchoredBoats.remove(boat.id)
         moor(boat, site)
         PortSites.byName(previous)?.let { Ports.refreshBoats(it) }
         if (lost) SailorStore.save(SailorStore.of(player.username))

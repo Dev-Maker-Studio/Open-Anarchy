@@ -1,6 +1,7 @@
 package com.rs.game.content.world
 
 import com.rs.game.World
+import com.rs.game.content.skills.sailing.AnchoredBoats
 import com.rs.game.map.WorldDelta
 import com.rs.game.model.entity.player.Player
 import com.rs.game.tasks.WorldTasks
@@ -15,6 +16,7 @@ import world.gregs.voidps.cache.source.codec.WorldGenerator
 import world.gregs.voidps.type.Tile
 
 private const val SLOTS = 24
+private const val BOAT_SLOTS = 5
 private const val REFRESH_TICKS = 3
 private const val GROUND_PLANE = 0
 private const val GREEN_GROUND = 0
@@ -43,9 +45,10 @@ private fun visibleChanges(): List<WorldDelta.MapChange> =
     WorldDelta.mapChanges().filter { it.x in MAP_RANGE && it.y in MAP_RANGE && ObjectDefinitions.getDefs(it.id).mapscene != NO_MAP_SCENE }
 
 private fun pushMapObjects(player: Player, changes: List<WorldDelta.MapChange>) {
-    val nearest = changes.sortedBy { distance(it, player) }.take(SLOTS)
+    val boats = AnchoredBoats.markers(player).take(BOAT_SLOTS)
+    val nearest = changes.sortedBy { distance(it, player) }.take(SLOTS - BOAT_SLOTS)
     for (slot in 0 until SLOTS) {
-        val value = nearest.getOrNull(slot)?.let { Tile.of(it.x, it.y, state(it)).id } ?: 0
+        val value = if (slot < BOAT_SLOTS) boats.getOrNull(slot)?.id ?: 0 else nearest.getOrNull(slot - BOAT_SLOTS)?.let { Tile.of(it.x, it.y, state(it)).id } ?: 0
         if (player.vars.getVar(OBJECT_VARPS[slot]) != value) player.vars.setVar(OBJECT_VARPS[slot], value)
     }
 }

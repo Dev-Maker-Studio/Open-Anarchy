@@ -60,7 +60,7 @@ fi
 echo "Removed $(wc -l < "$BACKUP/saved-squares.txt") saved squares"
 
 for state in "data/world-delta/sector-$WORLD_ID.json" "data/world-delta/sector-$WORLD_ID-claims.json" "data/city-homes/sector-$WORLD_ID.json" \
-  "data/roads/sector-$WORLD_ID.json" "data/city-shops/sector-$WORLD_ID" \
+  "data/roads/sector-$WORLD_ID.json" "data/rivers/sector-$WORLD_ID.json" "data/city-shops/sector-$WORLD_ID" \
   "data/generated-scenery/sector-$WORLD_ID" data/worldmap-squares-v1 data/worldmap-visited.txt data/quests/world.json; do
   if [ -e "$state" ]; then
     mkdir -p "$BACKUP/$(dirname "$state")"

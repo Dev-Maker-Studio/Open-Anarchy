@@ -1,5 +1,6 @@
 package com.rs.game.content.skills.mining;
 
+import org.darkan.core.gameval.gen.Obj;
 import com.rs.game.content.Effect;
 import com.rs.game.model.entity.player.Equipment;
 import com.rs.game.model.entity.player.Player;
@@ -73,6 +74,18 @@ public enum Ore {
 			Item item = new Item(getId(), Utils.random(5, 21));
 			player.sendMessage("You successfully mine some " + item.getDefinitions().getName().toLowerCase() + ".", true);
 			player.getSkills().addXp(Constants.MINING, totalXp);
+			player.getInventory().addItem(item);
+			player.incrementCount(item.getDefinitions().getName()+" mined", item.getAmount());
+		}
+	},
+	MYSTERIOUS_MINERALS(Obj.lrc_living_minerals, 20, 40, 26, 201, 0) {
+		private static final int MINERALS_PER_ROCK = 3;
+
+		@Override
+		public void giveOre(Player player) {
+			Item item = new Item(getId(), MINERALS_PER_ROCK);
+			player.sendMessage("You successfully mine some " + item.getDefinitions().getName().toLowerCase() + ".", true);
+			player.getSkills().addXp(Constants.MINING, getXp() * Mining.getXPMultiplier(player));
 			player.getInventory().addItem(item);
 			player.incrementCount(item.getDefinitions().getName()+" mined", item.getAmount());
 		}

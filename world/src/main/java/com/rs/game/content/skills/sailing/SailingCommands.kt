@@ -24,6 +24,7 @@ fun startSailing() {
         SailorStore.forget(player.username)
         SailingScreens.forget(player.username)
         Voyages.restore(player)
+        AnchoredBoats.refresh(player.username)
         if (Voyages.of(player) == null && player.bas == Bas.human_raft_sit) RaftSailing.stand(player)
     }
     Commands.add(Rights.PLAYER, "boat [status|helm|panel|sails|heading|speed|anchor|trim|repair|leave|fire|hook|hold|log|tasks|crew|dock|mote|net|harvest|sort|keg|wind|trial|bounty|summon|teleport|kit|board|guest|job]", "Sailing: steer and manage your boat.") { player, args ->
@@ -39,6 +40,7 @@ fun startSailing() {
     WorldTasks.scheduleTimer(CACHE_PRUNE_TICKS, CACHE_PRUNE_TICKS) {
         val online = World.players.map { it.username }.toSet()
         BoatStore.prune(online)
+        AnchoredBoats.prune(online)
         SailorStore.prune(online)
         true
     }

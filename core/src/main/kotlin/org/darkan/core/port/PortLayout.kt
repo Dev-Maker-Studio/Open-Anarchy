@@ -21,6 +21,7 @@ object PortLayout {
     private const val EDGE = PortPlan.QUAY_HALF
     private const val BOARD_FORWARD = -6
     private const val BOARD_SIDE = 5
+    private const val BOARD_WALL_HALF = 1
     private const val LEDGER_FORWARD = -5
     private const val LEDGER_SIDE = -5
     private const val STATION_FORWARD = -6
@@ -50,6 +51,9 @@ object PortLayout {
                 add(Loc.sailing_mooring_post, ObjectShape.SCENERY_INTERACT, seaward, forward, pier - PortPlan.PIER_HALF)
                 add(Loc.sailing_mooring_post, ObjectShape.SCENERY_INTERACT, seaward, forward, pier + PortPlan.PIER_HALF)
             }
+        }
+        for (side in BOARD_SIDE - BOARD_WALL_HALF..BOARD_SIDE + BOARD_WALL_HALF) {
+            add(Loc.rellekka_update_2011_wooden_plank_wall, ObjectShape.WALL_STRAIGHT, landward, BOARD_FORWARD, side)
         }
         add(Loc.sailing_notice_board, ObjectShape.STRAIGHT_INSIDE_WALL_DEC, landward, BOARD_FORWARD, BOARD_SIDE)
         add(Loc.sailing_ledger_table, ObjectShape.SCENERY_INTERACT, landward, LEDGER_FORWARD, LEDGER_SIDE)
