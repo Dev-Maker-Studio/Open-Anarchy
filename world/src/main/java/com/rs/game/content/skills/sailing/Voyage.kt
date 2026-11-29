@@ -33,7 +33,6 @@ class Voyage(
     val guests: MutableSet<String> = ConcurrentHashMap.newKeySet()
     val monsters: MutableSet<SeaMonster> = ConcurrentHashMap.newKeySet()
 
-    val route = ArrayDeque<Tile>()
     var landing: Tile? = null
     var ashore = false
     var boarding = false

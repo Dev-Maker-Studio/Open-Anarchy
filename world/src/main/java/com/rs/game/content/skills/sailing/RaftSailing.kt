@@ -9,6 +9,7 @@ import kotlin.math.abs
 private const val GROUND_LEVEL = 0
 private const val ROUTE_REACH = 64
 private const val STEP_XP = 1.0
+private const val MAX_STEP = 2
 private const val ABANDON_DISTANCE = 48
 private val NEIGHBOURS = listOf(0 to 1, 1 to 0, 0 to -1, -1 to 0, 1 to 1, 1 to -1, -1 to -1, -1 to 1)
 
@@ -24,11 +25,19 @@ object RaftSailing {
             return true
         }
         val water = Voyages.sailable(tile.x, tile.y)
-        val route = route(raft, tile)
-        voyage.route.clear()
-        voyage.route.addAll(route)
-        val end = route.lastOrNull() ?: raft
-        voyage.landing = tile.takeIf { !water && distance(end, tile) == 1 && World.floorFree(GROUND_LEVEL, tile.x, tile.y) }
+        val boat = voyage.visual
+        player.resetWalkSteps()
+        boat.resetWalkSteps()
+        val from = Tile.of(player.x, player.y, GROUND_LEVEL)
+        if (boat.x != from.x || boat.y != from.y) boat.tele(from)
+        val route = route(from, tile)
+        var last = from
+        for (step in route) {
+            player.addWalkStep(step.x, step.y, last.x, last.y, false)
+            boat.addWalkStep(step.x, step.y, last.x, last.y, false)
+            last = step
+        }
+        voyage.landing = tile.takeIf { !water && distance(last, tile) == 1 && World.floorFree(GROUND_LEVEL, tile.x, tile.y) }
         if (!water && voyage.landing == null && route.isEmpty()) player.sendMessage("Your raft cannot reach that.")
         return true
     }
@@ -40,22 +49,16 @@ object RaftSailing {
             if (voyage.boarding && !player.hasWalkSteps() && distance(player.tile, raft.tile) <= 1) board(player, voyage)
             return
         }
-        if (player.hasWalkSteps() || raft.hasWalkSteps()) return
-        if (raft.x != player.x || raft.y != player.y) raft.tele(Tile.of(player.x, player.y, GROUND_LEVEL))
-        voyage.movement.place(player.x.toDouble(), player.y.toDouble(), voyage.movement.heading)
-        val next = voyage.route.removeFirstOrNull()
-        if (next == null) {
-            voyage.landing?.let { land(player, voyage, it) }
-            return
+        if (player.run) player.run = false
+        val sailed = maxOf(abs(player.x - voyage.tileX), abs(player.y - voyage.tileY))
+        if (sailed > 0) {
+            if (sailed <= MAX_STEP) SailingXp.grant(player, voyage.boat, STEP_XP * sailed)
+            voyage.movement.place(player.x.toDouble(), player.y.toDouble(), voyage.movement.heading)
         }
-        if (distance(player.tile, next) != 1 || !Voyages.sailable(next.x, next.y)) {
-            voyage.route.clear()
-            voyage.landing = null
-            return
-        }
-        player.addWalkStep(next.x, next.y, player.x, player.y, false)
-        raft.addWalkStep(next.x, next.y, player.x, player.y, false)
-        SailingXp.grant(player, voyage.boat, STEP_XP)
+        if (player.hasWalkSteps()) return
+        if (raft.hasWalkSteps() && distance(player.tile, raft.tile) > 1) raft.resetWalkSteps()
+        if (!raft.hasWalkSteps() && (raft.x != player.x || raft.y != player.y)) raft.tele(Tile.of(player.x, player.y, GROUND_LEVEL))
+        voyage.landing?.let { land(player, voyage, it) }
     }
 
     private fun land(player: Player, voyage: Voyage, tile: Tile) {
@@ -81,7 +84,6 @@ object RaftSailing {
         val raft = voyage.visual
         voyage.ashore = false
         voyage.boarding = false
-        voyage.route.clear()
         player.stopAll()
         seat(player)
         if (distance(player.tile, raft.tile) == 1) player.addWalkStep(raft.x, raft.y, player.x, player.y, false) else player.tele(Tile.of(raft.x, raft.y, GROUND_LEVEL))
