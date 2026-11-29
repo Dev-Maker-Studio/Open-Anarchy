@@ -1,0 +1,10 @@
+{
+  "id": "loranmere",
+  "name": "Loranmere Sewers",
+  "theme": "sewer",
+  "seed": 3172861317470660775,
+  "slot": 103,
+  "entranceX": 11456,
+  "entranceY": 8589,
+  "origin": "city:loranmere"
+}

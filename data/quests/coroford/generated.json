@@ -1,0 +1,1041 @@
+{
+  "area": "coroford",
+  "seed": 5764512,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "coroford_banker_cull",
+      "name": "Trouble with Hill Giants",
+      "area": "coroford",
+      "giver": "banker",
+      "length": "short",
+      "summary": "The banker wants the hill giant near Coroford thinned out.",
+      "intro": [
+        "The hill giant beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 53 of them close to Coroford and I will make it worth your while."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "hill giant",
+          "amount": 53,
+          "where": {
+            "area": "coroford",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "coroford_realtor_stock",
+      "name": "Short on Raw Shark",
+      "area": "coroford",
+      "giver": "realtor",
+      "length": "short",
+      "summary": "The realtor of Coroford has run out of raw shark.",
+      "intro": [
+        "My stores are bare. I need 53 raw shark and nobody in Coroford has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 53,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "coroford_general_store_parcel",
+      "name": "A Parcel for the Rare Ingredients Keeper",
+      "area": "coroford",
+      "giver": "general_store",
+      "length": "short",
+      "summary": "Carry a parcel across Coroford to the rare ingredients keeper.",
+      "intro": [
+        "This should have gone to the rare ingredients keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "coroford",
+            "giver": "rare_ingredients"
+          },
+          "lines": [
+            "player: A delivery from the general store keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coroford_potion_ingredients_word",
+      "name": "Word to the Sword Shop Keeper",
+      "area": "coroford",
+      "giver": "potion_ingredients",
+      "length": "short",
+      "summary": "Call on the sword shop keeper of Coroford and bring back their answer.",
+      "intro": [
+        "I need an answer from the sword shop keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "coroford",
+            "giver": "sword_shop"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "coroford",
+            "giver": "sword_shop"
+          },
+          "lines": [
+            "player: The potion ingredients keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coroford_rare_ingredients_scout",
+      "name": "Eyes on the Coroford Sewers",
+      "area": "coroford",
+      "giver": "rare_ingredients",
+      "length": "short",
+      "summary": "Climb down into Coroford Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Coroford Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "coroford"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coroford_exotic_ingredients_cull",
+      "name": "Trouble with Snakes",
+      "area": "coroford",
+      "giver": "exotic_ingredients",
+      "length": "short",
+      "summary": "The exotic ingredients keeper wants the snake near Coroford thinned out.",
+      "intro": [
+        "The snake beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 53 of them close to Coroford and I will make it worth your while."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "snake",
+          "amount": 53,
+          "where": {
+            "area": "coroford",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "coroford_master_farmer_seeds_stock",
+      "name": "Short on Runite Ore",
+      "area": "coroford",
+      "giver": "master_farmer_seeds",
+      "length": "short",
+      "summary": "The master farmer seeds keeper of Coroford has run out of runite ore.",
+      "intro": [
+        "My stores are bare. I need 42 runite ore and nobody in Coroford has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 42,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "coroford_master_farmer_herb_seeds_parcel",
+      "name": "A Parcel for the General Store Keeper",
+      "area": "coroford",
+      "giver": "master_farmer_herb_seeds",
+      "length": "short",
+      "summary": "Carry a parcel across Coroford to the general store keeper.",
+      "intro": [
+        "This should have gone to the general store keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "coroford",
+            "giver": "general_store"
+          },
+          "lines": [
+            "player: A delivery from the master farmer herb seeds keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coroford_banker_sweep",
+      "name": "Sweeping the Coroford Sewers",
+      "area": "coroford",
+      "giver": "banker",
+      "length": "medium",
+      "summary": "Clear moss giant out of Coroford Sewers and tell the clothes shop keeper.",
+      "intro": [
+        "Coroford Sewers is crawling with moss giant, and they come up through the drains.",
+        "Go down, kill 85 of them, then let the clothes shop keeper know their cellar is safe."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Both done? Coroford owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "coroford"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "moss giant",
+          "amount": 85,
+          "where": {
+            "dungeon": "coroford"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "coroford",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: Coroford Sewers is clearer than it was. 85 moss giant fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coroford_realtor_supply",
+      "name": "Supply Run to Draelhaven",
+      "area": "coroford",
+      "giver": "realtor",
+      "length": "medium",
+      "summary": "Gather raw shark for the realtor, then carry a shipment to Draelhaven.",
+      "intro": [
+        "I have an order from Draelhaven and nothing to fill it with.",
+        "Bring me 53 raw shark, then take the packed shipment to the realtor there and do some business while you are in town."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 53,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "draelhaven",
+            "giver": "realtor"
+          },
+          "lines": [
+            "player: Goods from the realtor in Coroford.",
+            "From Coroford? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "draelhaven",
+            "giver": "realtor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coroford_general_store_hunt",
+      "name": "The Long Hunt",
+      "area": "coroford",
+      "giver": "general_store",
+      "length": "medium",
+      "summary": "Hunt the creatures around Coroford and bring back runite ore.",
+      "intro": [
+        "The wilds around Coroford need a firm hand. Start with 53 hill giant outside the walls, then 85 giant rat down in Coroford Sewers.",
+        "When that is done, bring me 42 runite ore to show for it."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "hill giant",
+          "amount": 53,
+          "where": {
+            "area": "coroford",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant rat",
+          "amount": 85,
+          "where": {
+            "dungeon": "coroford"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 42,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "coroford_potion_ingredients_council",
+      "name": "Votes for the Council",
+      "area": "coroford",
+      "giver": "potion_ingredients",
+      "length": "medium",
+      "summary": "Gather support around Coroford for the potion ingredients keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the armour shop keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "coroford",
+            "giver": "armour_shop"
+          },
+          "lines": [
+            "player: The potion ingredients keeper asks whether you will stand with them at the next council.",
+            "I will, if the magic shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "coroford",
+            "giver": "magic_shop"
+          },
+          "lines": [
+            "player: A sealed note, from the armour shop keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "coroford",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coroford_rare_ingredients_sweep",
+      "name": "Sweeping the Coroford Sewers (Rare Ingredients Keeper)",
+      "area": "coroford",
+      "giver": "rare_ingredients",
+      "length": "medium",
+      "summary": "Clear moss giant out of Coroford Sewers and tell the clothes shop keeper.",
+      "intro": [
+        "Coroford Sewers is crawling with moss giant, and they come up through the drains.",
+        "Go down, kill 85 of them, then let the clothes shop keeper know their cellar is safe."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Both done? Coroford owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "coroford"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "moss giant",
+          "amount": 85,
+          "where": {
+            "dungeon": "coroford"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "coroford",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: Coroford Sewers is clearer than it was. 85 moss giant fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coroford_exotic_ingredients_supply",
+      "name": "Supply Run to Draelhaven (Exotic Ingredients Keeper)",
+      "area": "coroford",
+      "giver": "exotic_ingredients",
+      "length": "medium",
+      "summary": "Gather runite ore for the exotic ingredients keeper, then carry a shipment to Draelhaven.",
+      "intro": [
+        "I have an order from Draelhaven and nothing to fill it with.",
+        "Bring me 42 runite ore, then take the packed shipment to the banker there and do some business while you are in town."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "mining",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 42,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "draelhaven",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Goods from the exotic ingredients keeper in Coroford.",
+            "From Coroford? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "draelhaven",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coroford_master_farmer_seeds_hunt",
+      "name": "The Long Hunt (Master Farmer Seeds Keeper)",
+      "area": "coroford",
+      "giver": "master_farmer_seeds",
+      "length": "medium",
+      "summary": "Hunt the creatures around Coroford and bring back raw shark.",
+      "intro": [
+        "The wilds around Coroford need a firm hand. Start with 53 hill giant outside the walls, then 85 giant rat down in Coroford Sewers.",
+        "When that is done, bring me 53 raw shark to show for it."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "hill giant",
+          "amount": 53,
+          "where": {
+            "area": "coroford",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant rat",
+          "amount": 85,
+          "where": {
+            "dungeon": "coroford"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 53,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "coroford_master_farmer_herb_seeds_council",
+      "name": "Votes for the Council (Master Farmer Herb Seeds Keeper)",
+      "area": "coroford",
+      "giver": "master_farmer_herb_seeds",
+      "length": "medium",
+      "summary": "Gather support around Coroford for the master farmer herb seeds keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the archery shop keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "coroford",
+            "giver": "archery_shop"
+          },
+          "lines": [
+            "player: The master farmer herb seeds keeper asks whether you will stand with them at the next council.",
+            "I will, if the sword shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "coroford",
+            "giver": "sword_shop"
+          },
+          "lines": [
+            "player: A sealed note, from the archery shop keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "coroford",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coroford_banker_expedition",
+      "name": "The Fall of the Pyre Baron",
+      "area": "coroford",
+      "giver": "banker",
+      "length": "long",
+      "summary": "March on Sunken Bastion, break its creatures and bring down The Pyre Baron.",
+      "intro": [
+        "Sunken Bastion has stood against Coroford for too long. The Pyre Baron sits at the bottom of it.",
+        "Learn what you can from the armour shop keeper, fight your way through 127 ghost and end The Pyre Baron.",
+        "Bring 42 runite ore back so the town can rebuild."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "coroford_banker_cull"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "coroford",
+            "giver": "armour_shop"
+          },
+          "lines": [
+            "player: What do you know of Sunken Bastion?",
+            "Only that those who go in come back thin and quiet. The Pyre Baron rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "desert"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "ghost",
+          "amount": 127,
+          "where": {
+            "dungeon": "desert"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "desert"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 42,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "draelhaven",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Word from Coroford: The Pyre Baron is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coroford_potion_ingredients_route",
+      "name": "The Coroford Trade Route",
+      "area": "coroford",
+      "giver": "potion_ingredients",
+      "length": "long",
+      "summary": "Open a trade route between Coroford and Draelhaven.",
+      "intro": [
+        "I mean to open a trade route to Draelhaven. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 127 hill giant near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the banker underwrite the venture."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "coroford_potion_ingredients_word"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "draelhaven",
+            "giver": "potion_ingredients"
+          },
+          "lines": [
+            "player: A contract from the potion ingredients keeper in Coroford.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "draelhaven",
+            "giver": "potion_ingredients"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "hill giant",
+          "amount": 127,
+          "where": {
+            "area": "coroford",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 13
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "coroford",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The route to Draelhaven is open and the contract is signed.",
+            "Then I will underwrite it. Coroford has not had news this good in years."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coroford_master_farmer_seeds_nest",
+      "name": "The Thing Beneath Coroford",
+      "area": "coroford",
+      "giver": "master_farmer_seeds",
+      "length": "long",
+      "summary": "Find what rules Coroford Sewers, weaken its nest and destroy The Ooze Mother.",
+      "intro": [
+        "Something rules Coroford Sewers and it is getting stronger. I want it gone.",
+        "Ask the barber what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "I felt the ground go still. Coroford is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "coroford_master_farmer_seeds_stock"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "fishing",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "coroford",
+            "giver": "barber"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Ooze Mother."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "coroford"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "giant spider",
+          "amount": 127,
+          "where": {
+            "dungeon": "coroford"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 53,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "coroford"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "coroford",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Ooze Mother is dead. Coroford Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coroford_realtor_expedition",
+      "name": "The Fall of the Pyre Baron (Realtor)",
+      "area": "coroford",
+      "giver": "realtor",
+      "length": "long",
+      "summary": "March on Sunken Bastion, break its creatures and bring down The Pyre Baron.",
+      "intro": [
+        "Sunken Bastion has stood against Coroford for too long. The Pyre Baron sits at the bottom of it.",
+        "Learn what you can from the master farmer seeds keeper, fight your way through 127 skeleton and end The Pyre Baron.",
+        "Bring 64 magic logs back so the town can rebuild."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "coroford_realtor_stock"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "coroford",
+            "giver": "master_farmer_seeds"
+          },
+          "lines": [
+            "player: What do you know of Sunken Bastion?",
+            "Only that those who go in come back thin and quiet. The Pyre Baron rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "desert"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "skeleton",
+          "amount": 127,
+          "where": {
+            "dungeon": "desert"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "desert"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 64,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "draelhaven",
+            "giver": "realtor"
+          },
+          "lines": [
+            "player: Word from Coroford: The Pyre Baron is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "halahollow",
+  "name": "Halahollow Sewers",
+  "theme": "sewer",
+  "seed": -8711928207534939164,
+  "slot": 199,
+  "entranceX": 11257,
+  "entranceY": 14459,
+  "origin": "city:halahollow"
+}

@@ -1,0 +1,127 @@
+{
+  "area": "port_istelmere",
+  "seed": 3955534632947500417,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_istelmere_port_master_shark",
+      "name": "Shark off the Islands (Port Istelmere)",
+      "area": "port_istelmere",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Istelmere wants 71 raw shark from the islands.",
+      "intro": [
+        "The cooks want raw shark, and the sharks keep to the island shores.",
+        "Sail out, gather 71 raw shark and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 71,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "port_istelmere_port_master_ranarr",
+      "name": "Ranarr for the Apothecaries (Port Istelmere)",
+      "area": "port_istelmere",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Istelmere wants 85 grimy ranarr from the islands.",
+      "intro": [
+        "The apothecaries inland pay well for grimy ranarr, and it only grows wild on the islands out there.",
+        "Sail out, gather 85 grimy ranarr and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 85,
+          "item": "unidentified_ranarr"
+        }
+      ]
+    },
+    {
+      "id": "port_istelmere_port_master_kwuarm",
+      "name": "The Kwuarm Order (Port Istelmere)",
+      "area": "port_istelmere",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Istelmere wants 43 grimy kwuarm from the islands.",
+      "intro": [
+        "A herbalist has a standing order for grimy kwuarm. Only some of the islands grow it, so you will have to look.",
+        "Sail out, gather 43 grimy kwuarm and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 43,
+          "item": "unidentified_kwuarm"
+        }
+      ]
+    },
+    {
+      "id": "port_istelmere_port_master_maple",
+      "name": "Island Maple (Port Istelmere)",
+      "area": "port_istelmere",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Istelmere wants 114 maple logs from the islands.",
+      "intro": [
+        "The shipwright swears by island maple. Cut some out there and bring the logs back.",
+        "Sail out, gather 114 maple logs and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 114,
+          "item": "maple_logs"
+        }
+      ]
+    }
+  ]
+}

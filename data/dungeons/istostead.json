@@ -1,0 +1,10 @@
+{
+  "id": "istostead",
+  "name": "Istostead Sewers",
+  "theme": "sewer",
+  "seed": 7146357278968136790,
+  "slot": 205,
+  "entranceX": 13236,
+  "entranceY": 10857,
+  "origin": "city:istostead"
+}

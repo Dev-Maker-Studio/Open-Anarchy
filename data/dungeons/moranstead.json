@@ -1,0 +1,10 @@
+{
+  "id": "moranstead",
+  "name": "Moranstead Sewers",
+  "theme": "sewer",
+  "seed": -938688621814155302,
+  "slot": 133,
+  "entranceX": 2567,
+  "entranceY": 3740,
+  "origin": "city:moranstead"
+}

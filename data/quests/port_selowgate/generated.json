@@ -1,0 +1,127 @@
+{
+  "area": "port_selowgate",
+  "seed": 8980536649899287770,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_selowgate_port_master_shark",
+      "name": "Shark off the Islands (Port Selowgate)",
+      "area": "port_selowgate",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Selowgate wants 44 raw shark from the islands.",
+      "intro": [
+        "The cooks want raw shark, and the sharks keep to the island shores.",
+        "Sail out, gather 44 raw shark and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 44,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "port_selowgate_port_master_ranarr",
+      "name": "Ranarr for the Apothecaries (Port Selowgate)",
+      "area": "port_selowgate",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Selowgate wants 53 grimy ranarr from the islands.",
+      "intro": [
+        "The apothecaries inland pay well for grimy ranarr, and it only grows wild on the islands out there.",
+        "Sail out, gather 53 grimy ranarr and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 53,
+          "item": "unidentified_ranarr"
+        }
+      ]
+    },
+    {
+      "id": "port_selowgate_port_master_kwuarm",
+      "name": "The Kwuarm Order (Port Selowgate)",
+      "area": "port_selowgate",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Selowgate wants 26 grimy kwuarm from the islands.",
+      "intro": [
+        "A herbalist has a standing order for grimy kwuarm. Only some of the islands grow it, so you will have to look.",
+        "Sail out, gather 26 grimy kwuarm and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 26,
+          "item": "unidentified_kwuarm"
+        }
+      ]
+    },
+    {
+      "id": "port_selowgate_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Selowgate)",
+      "area": "port_selowgate",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Selowgate wants 26 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 26 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 26,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    }
+  ]
+}

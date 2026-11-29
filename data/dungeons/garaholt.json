@@ -1,0 +1,10 @@
+{
+  "id": "garaholt",
+  "name": "Garaholt Sewers",
+  "theme": "sewer",
+  "seed": 1539274533496190626,
+  "slot": 70,
+  "entranceX": 7410,
+  "entranceY": 3486,
+  "origin": "city:garaholt"
+}

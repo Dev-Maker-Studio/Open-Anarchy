@@ -1,0 +1,1041 @@
+{
+  "area": "garewick",
+  "seed": 5764499,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "garewick_banker_cull",
+      "name": "Trouble with White Wolfs",
+      "area": "garewick",
+      "giver": "banker",
+      "length": "short",
+      "summary": "The banker wants the white wolf near Garewick thinned out.",
+      "intro": [
+        "The white wolf beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 48 of them close to Garewick and I will make it worth your while."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "white wolf",
+          "amount": 48,
+          "where": {
+            "area": "garewick",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "garewick_realtor_stock",
+      "name": "Short on Raw Shark",
+      "area": "garewick",
+      "giver": "realtor",
+      "length": "short",
+      "summary": "The realtor of Garewick has run out of raw shark.",
+      "intro": [
+        "My stores are bare. I need 48 raw shark and nobody in Garewick has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 48,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "garewick_general_store_parcel",
+      "name": "A Parcel for the Master Farmer Seeds Keeper",
+      "area": "garewick",
+      "giver": "general_store",
+      "length": "short",
+      "summary": "Carry a parcel across Garewick to the master farmer seeds keeper.",
+      "intro": [
+        "This should have gone to the master farmer seeds keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "garewick",
+            "giver": "master_farmer_seeds"
+          },
+          "lines": [
+            "player: A delivery from the general store keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garewick_potion_ingredients_word",
+      "name": "Word to the Banker",
+      "area": "garewick",
+      "giver": "potion_ingredients",
+      "length": "short",
+      "summary": "Call on the banker of Garewick and bring back their answer.",
+      "intro": [
+        "I need an answer from the banker and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "garewick",
+            "giver": "banker"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "garewick",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The potion ingredients keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garewick_rare_ingredients_scout",
+      "name": "Eyes on the Garewick Sewers",
+      "area": "garewick",
+      "giver": "rare_ingredients",
+      "length": "short",
+      "summary": "Climb down into Garewick Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Garewick Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "garewick"
+          }
+        }
+      ]
+    },
+    {
+      "id": "garewick_exotic_ingredients_cull",
+      "name": "Trouble with White Wolfs (Exotic Ingredients Keeper)",
+      "area": "garewick",
+      "giver": "exotic_ingredients",
+      "length": "short",
+      "summary": "The exotic ingredients keeper wants the white wolf near Garewick thinned out.",
+      "intro": [
+        "The white wolf beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 48 of them close to Garewick and I will make it worth your while."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "white wolf",
+          "amount": 48,
+          "where": {
+            "area": "garewick",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "garewick_master_farmer_seeds_stock",
+      "name": "Short on Raw Shark (Master Farmer Seeds Keeper)",
+      "area": "garewick",
+      "giver": "master_farmer_seeds",
+      "length": "short",
+      "summary": "The master farmer seeds keeper of Garewick has run out of raw shark.",
+      "intro": [
+        "My stores are bare. I need 48 raw shark and nobody in Garewick has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 48,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "garewick_master_farmer_herb_seeds_parcel",
+      "name": "A Parcel for the Archery Shop Keeper",
+      "area": "garewick",
+      "giver": "master_farmer_herb_seeds",
+      "length": "short",
+      "summary": "Carry a parcel across Garewick to the archery shop keeper.",
+      "intro": [
+        "This should have gone to the archery shop keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "garewick",
+            "giver": "archery_shop"
+          },
+          "lines": [
+            "player: A delivery from the master farmer herb seeds keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garewick_banker_sweep",
+      "name": "Sweeping the Garewick Sewers",
+      "area": "garewick",
+      "giver": "banker",
+      "length": "medium",
+      "summary": "Clear rat out of Garewick Sewers and tell the fishing shop keeper.",
+      "intro": [
+        "Garewick Sewers is crawling with rat, and they come up through the drains.",
+        "Go down, kill 77 of them, then let the fishing shop keeper know their cellar is safe."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Both done? Garewick owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "garewick"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "rat",
+          "amount": 77,
+          "where": {
+            "dungeon": "garewick"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "garewick",
+            "giver": "fishing_shop"
+          },
+          "lines": [
+            "player: Garewick Sewers is clearer than it was. 77 rat fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garewick_realtor_supply",
+      "name": "Supply Run to Fenareach",
+      "area": "garewick",
+      "giver": "realtor",
+      "length": "medium",
+      "summary": "Gather raw shark for the realtor, then carry a shipment to Fenareach.",
+      "intro": [
+        "I have an order from Fenareach and nothing to fill it with.",
+        "Bring me 48 raw shark, then take the packed shipment to the realtor there and do some business while you are in town."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 48,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "fenareach",
+            "giver": "realtor"
+          },
+          "lines": [
+            "player: Goods from the realtor in Garewick.",
+            "From Garewick? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "fenareach",
+            "giver": "realtor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "garewick_general_store_hunt",
+      "name": "The Long Hunt",
+      "area": "garewick",
+      "giver": "general_store",
+      "length": "medium",
+      "summary": "Hunt the creatures around Garewick and bring back runite ore.",
+      "intro": [
+        "The wilds around Garewick need a firm hand. Start with 48 white wolf outside the walls, then 77 zombie down in Garewick Sewers.",
+        "When that is done, bring me 38 runite ore to show for it."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "white wolf",
+          "amount": 48,
+          "where": {
+            "area": "garewick",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "zombie",
+          "amount": 77,
+          "where": {
+            "dungeon": "garewick"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 38,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "garewick_potion_ingredients_council",
+      "name": "Votes for the Council",
+      "area": "garewick",
+      "giver": "potion_ingredients",
+      "length": "medium",
+      "summary": "Gather support around Garewick for the potion ingredients keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the sword shop keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "garewick",
+            "giver": "sword_shop"
+          },
+          "lines": [
+            "player: The potion ingredients keeper asks whether you will stand with them at the next council.",
+            "I will, if the food shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "garewick",
+            "giver": "food_shop"
+          },
+          "lines": [
+            "player: A sealed note, from the sword shop keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "garewick",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "garewick_rare_ingredients_sweep",
+      "name": "Sweeping the Garewick Sewers (Rare Ingredients Keeper)",
+      "area": "garewick",
+      "giver": "rare_ingredients",
+      "length": "medium",
+      "summary": "Clear rat out of Garewick Sewers and tell the exotic ingredients keeper.",
+      "intro": [
+        "Garewick Sewers is crawling with rat, and they come up through the drains.",
+        "Go down, kill 77 of them, then let the exotic ingredients keeper know their cellar is safe."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Both done? Garewick owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "garewick"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "rat",
+          "amount": 77,
+          "where": {
+            "dungeon": "garewick"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "garewick",
+            "giver": "exotic_ingredients"
+          },
+          "lines": [
+            "player: Garewick Sewers is clearer than it was. 77 rat fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garewick_exotic_ingredients_supply",
+      "name": "Supply Run to Fenareach (Exotic Ingredients Keeper)",
+      "area": "garewick",
+      "giver": "exotic_ingredients",
+      "length": "medium",
+      "summary": "Gather magic logs for the exotic ingredients keeper, then carry a shipment to Fenareach.",
+      "intro": [
+        "I have an order from Fenareach and nothing to fill it with.",
+        "Bring me 58 magic logs, then take the packed shipment to the exotic ingredients keeper there and do some business while you are in town."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 58,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "fenareach",
+            "giver": "exotic_ingredients"
+          },
+          "lines": [
+            "player: Goods from the exotic ingredients keeper in Garewick.",
+            "From Garewick? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "fenareach",
+            "giver": "exotic_ingredients"
+          }
+        }
+      ]
+    },
+    {
+      "id": "garewick_master_farmer_seeds_hunt",
+      "name": "The Long Hunt (Master Farmer Seeds Keeper)",
+      "area": "garewick",
+      "giver": "master_farmer_seeds",
+      "length": "medium",
+      "summary": "Hunt the creatures around Garewick and bring back magic logs.",
+      "intro": [
+        "The wilds around Garewick need a firm hand. Start with 48 white wolf outside the walls, then 77 bat down in Garewick Sewers.",
+        "When that is done, bring me 58 magic logs to show for it."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "white wolf",
+          "amount": 48,
+          "where": {
+            "area": "garewick",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "bat",
+          "amount": 77,
+          "where": {
+            "dungeon": "garewick"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 58,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "garewick_master_farmer_herb_seeds_council",
+      "name": "Votes for the Council (Master Farmer Herb Seeds Keeper)",
+      "area": "garewick",
+      "giver": "master_farmer_herb_seeds",
+      "length": "medium",
+      "summary": "Gather support around Garewick for the master farmer herb seeds keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the banker, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "garewick",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The master farmer herb seeds keeper asks whether you will stand with them at the next council.",
+            "I will, if the archery shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "garewick",
+            "giver": "archery_shop"
+          },
+          "lines": [
+            "player: A sealed note, from the banker.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "garewick",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "garewick_banker_expedition",
+      "name": "The Fall of the Broodmother",
+      "area": "garewick",
+      "giver": "banker",
+      "length": "long",
+      "summary": "March on Cinder Maw, break its creatures and bring down The Broodmother.",
+      "intro": [
+        "Cinder Maw has stood against Garewick for too long. The Broodmother sits at the bottom of it.",
+        "Learn what you can from the rare ingredients keeper, fight your way through 115 baby blue dragon and end The Broodmother.",
+        "Bring 48 raw shark back so the town can rebuild."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "garewick_banker_cull"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "garewick",
+            "giver": "rare_ingredients"
+          },
+          "lines": [
+            "player: What do you know of Cinder Maw?",
+            "Only that those who go in come back thin and quiet. The Broodmother rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "volcano"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "baby blue dragon",
+          "amount": 115,
+          "where": {
+            "dungeon": "volcano"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "volcano"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 48,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "fenareach",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Word from Garewick: The Broodmother is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garewick_potion_ingredients_route",
+      "name": "The Garewick Trade Route",
+      "area": "garewick",
+      "giver": "potion_ingredients",
+      "length": "long",
+      "summary": "Open a trade route between Garewick and Fenareach.",
+      "intro": [
+        "I mean to open a trade route to Fenareach. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 115 black bear near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the banker underwrite the venture."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "garewick_potion_ingredients_word"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "fenareach",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: A contract from the potion ingredients keeper in Garewick.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "fenareach",
+            "giver": "banker"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "black bear",
+          "amount": 115,
+          "where": {
+            "area": "garewick",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 12
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "garewick",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The route to Fenareach is open and the contract is signed.",
+            "Then I will underwrite it. Garewick has not had news this good in years."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garewick_master_farmer_seeds_nest",
+      "name": "The Thing Beneath Garewick",
+      "area": "garewick",
+      "giver": "master_farmer_seeds",
+      "length": "long",
+      "summary": "Find what rules Garewick Sewers, weaken its nest and destroy The Ooze Mother.",
+      "intro": [
+        "Something rules Garewick Sewers and it is getting stronger. I want it gone.",
+        "Ask the general store keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "I felt the ground go still. Garewick is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "garewick_master_farmer_seeds_stock"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "mining",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "garewick",
+            "giver": "general_store"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Ooze Mother."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "garewick"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "zombie",
+          "amount": 115,
+          "where": {
+            "dungeon": "garewick"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 38,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "garewick"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "garewick",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Ooze Mother is dead. Garewick Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garewick_realtor_expedition",
+      "name": "The Fall of the Broodmother (Realtor)",
+      "area": "garewick",
+      "giver": "realtor",
+      "length": "long",
+      "summary": "March on Cinder Maw, break its creatures and bring down The Broodmother.",
+      "intro": [
+        "Cinder Maw has stood against Garewick for too long. The Broodmother sits at the bottom of it.",
+        "Learn what you can from the master farmer herb seeds keeper, fight your way through 115 baby blue dragon and end The Broodmother.",
+        "Bring 48 raw shark back so the town can rebuild."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "garewick_realtor_stock"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "garewick",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: What do you know of Cinder Maw?",
+            "Only that those who go in come back thin and quiet. The Broodmother rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "volcano"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "baby blue dragon",
+          "amount": 115,
+          "where": {
+            "dungeon": "volcano"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "volcano"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 48,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "fenareach",
+            "giver": "realtor"
+          },
+          "lines": [
+            "player: Word from Garewick: The Broodmother is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    }
+  ]
+}

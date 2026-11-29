@@ -1,0 +1,10 @@
+{
+  "id": "naruhaven",
+  "name": "Naruhaven Sewers",
+  "theme": "sewer",
+  "seed": -4979011656001678760,
+  "slot": 147,
+  "entranceX": 5527,
+  "entranceY": 1685,
+  "origin": "city:naruhaven"
+}

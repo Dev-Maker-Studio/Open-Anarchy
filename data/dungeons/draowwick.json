@@ -1,0 +1,10 @@
+{
+  "id": "draowwick",
+  "name": "Draowwick Sewers",
+  "theme": "sewer",
+  "seed": -5446265809398627179,
+  "slot": 119,
+  "entranceX": 11991,
+  "entranceY": 5046,
+  "origin": "city:draowwick"
+}

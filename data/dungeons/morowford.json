@@ -1,0 +1,10 @@
+{
+  "id": "morowford",
+  "name": "Morowford Sewers",
+  "theme": "sewer",
+  "seed": -5474339429559078674,
+  "slot": 91,
+  "entranceX": 4039,
+  "entranceY": 5132,
+  "origin": "city:morowford"
+}

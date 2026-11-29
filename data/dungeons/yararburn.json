@@ -1,0 +1,10 @@
+{
+  "id": "yararburn",
+  "name": "Yararburn Sewers",
+  "theme": "sewer",
+  "seed": -816598286264929107,
+  "slot": 65,
+  "entranceX": 9137,
+  "entranceY": 4591,
+  "origin": "city:yararburn"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "istanstead",
+  "name": "Istanstead Sewers",
+  "theme": "sewer",
+  "seed": -4890689617397006178,
+  "slot": 113,
+  "entranceX": 6948,
+  "entranceY": 13657,
+  "origin": "city:istanstead"
+}

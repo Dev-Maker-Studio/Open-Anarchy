@@ -1,0 +1,127 @@
+{
+  "area": "port_lorowmere",
+  "seed": -69141017368019239,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_lorowmere_port_master_ranarr",
+      "name": "Ranarr for the Apothecaries (Port Lorowmere)",
+      "area": "port_lorowmere",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Lorowmere wants 65 grimy ranarr from the islands.",
+      "intro": [
+        "The apothecaries inland pay well for grimy ranarr, and it only grows wild on the islands out there.",
+        "Sail out, gather 65 grimy ranarr and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 65,
+          "item": "unidentified_ranarr"
+        }
+      ]
+    },
+    {
+      "id": "port_lorowmere_port_master_kwuarm",
+      "name": "The Kwuarm Order (Port Lorowmere)",
+      "area": "port_lorowmere",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Lorowmere wants 32 grimy kwuarm from the islands.",
+      "intro": [
+        "A herbalist has a standing order for grimy kwuarm. Only some of the islands grow it, so you will have to look.",
+        "Sail out, gather 32 grimy kwuarm and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 32,
+          "item": "unidentified_kwuarm"
+        }
+      ]
+    },
+    {
+      "id": "port_lorowmere_port_master_maple",
+      "name": "Island Maple (Port Lorowmere)",
+      "area": "port_lorowmere",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Lorowmere wants 86 maple logs from the islands.",
+      "intro": [
+        "The shipwright swears by island maple. Cut some out there and bring the logs back.",
+        "Sail out, gather 86 maple logs and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 86,
+          "item": "maple_logs"
+        }
+      ]
+    },
+    {
+      "id": "port_lorowmere_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Lorowmere)",
+      "area": "port_lorowmere",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Lorowmere wants 32 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 32 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 32,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    }
+  ]
+}

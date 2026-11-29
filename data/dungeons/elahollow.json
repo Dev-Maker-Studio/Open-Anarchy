@@ -1,0 +1,10 @@
+{
+  "id": "elahollow",
+  "name": "Elahollow Sewers",
+  "theme": "sewer",
+  "seed": 8515023946109452904,
+  "slot": 179,
+  "entranceX": 332,
+  "entranceY": 6133,
+  "origin": "city:elahollow"
+}

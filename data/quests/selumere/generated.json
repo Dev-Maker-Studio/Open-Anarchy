@@ -1,0 +1,1042 @@
+{
+  "area": "selumere",
+  "seed": 5764535,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "selumere_banker_stock",
+      "name": "Short on Runite Ore",
+      "area": "selumere",
+      "giver": "banker",
+      "length": "short",
+      "summary": "The banker of Selumere has run out of runite ore.",
+      "intro": [
+        "My stores are bare. I need 62 runite ore and nobody in Selumere has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 62,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "selumere_realtor_parcel",
+      "name": "A Parcel for the Staff Shop Keeper",
+      "area": "selumere",
+      "giver": "realtor",
+      "length": "short",
+      "summary": "Carry a parcel across Selumere to the staff shop keeper.",
+      "intro": [
+        "This should have gone to the staff shop keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "selumere",
+            "giver": "staff_shop"
+          },
+          "lines": [
+            "player: A delivery from the realtor.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selumere_general_store_word",
+      "name": "Word to the Staff Shop Keeper",
+      "area": "selumere",
+      "giver": "general_store",
+      "length": "short",
+      "summary": "Call on the staff shop keeper of Selumere and bring back their answer.",
+      "intro": [
+        "I need an answer from the staff shop keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "selumere",
+            "giver": "staff_shop"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "selumere",
+            "giver": "staff_shop"
+          },
+          "lines": [
+            "player: The general store keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selumere_potion_ingredients_scout",
+      "name": "Eyes on the Selumere Sewers",
+      "area": "selumere",
+      "giver": "potion_ingredients",
+      "length": "short",
+      "summary": "Climb down into Selumere Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Selumere Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "selumere"
+          }
+        }
+      ]
+    },
+    {
+      "id": "selumere_rare_ingredients_cull",
+      "name": "Trouble with Black Bears",
+      "area": "selumere",
+      "giver": "rare_ingredients",
+      "length": "short",
+      "summary": "The rare ingredients keeper wants the black bear near Selumere thinned out.",
+      "intro": [
+        "The black bear beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 78 of them close to Selumere and I will make it worth your while."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "black bear",
+          "amount": 78,
+          "where": {
+            "area": "selumere",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "selumere_exotic_ingredients_stock",
+      "name": "Short on Raw Shark",
+      "area": "selumere",
+      "giver": "exotic_ingredients",
+      "length": "short",
+      "summary": "The exotic ingredients keeper of Selumere has run out of raw shark.",
+      "intro": [
+        "My stores are bare. I need 78 raw shark and nobody in Selumere has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 78,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "selumere_master_farmer_seeds_parcel",
+      "name": "A Parcel for the Magic Shop Keeper",
+      "area": "selumere",
+      "giver": "master_farmer_seeds",
+      "length": "short",
+      "summary": "Carry a parcel across Selumere to the magic shop keeper.",
+      "intro": [
+        "This should have gone to the magic shop keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "selumere",
+            "giver": "magic_shop"
+          },
+          "lines": [
+            "player: A delivery from the master farmer seeds keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selumere_master_farmer_herb_seeds_word",
+      "name": "Word to the Fishing Shop Keeper",
+      "area": "selumere",
+      "giver": "master_farmer_herb_seeds",
+      "length": "short",
+      "summary": "Call on the fishing shop keeper of Selumere and bring back their answer.",
+      "intro": [
+        "I need an answer from the fishing shop keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "selumere",
+            "giver": "fishing_shop"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "selumere",
+            "giver": "fishing_shop"
+          },
+          "lines": [
+            "player: The master farmer herb seeds keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selumere_banker_supply",
+      "name": "Supply Run to Keluhaven",
+      "area": "selumere",
+      "giver": "banker",
+      "length": "medium",
+      "summary": "Gather magic logs for the banker, then carry a shipment to Keluhaven.",
+      "intro": [
+        "I have an order from Keluhaven and nothing to fill it with.",
+        "Bring me 94 magic logs, then take the packed shipment to the banker there and do some business while you are in town."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 94,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "keluhaven",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Goods from the banker in Selumere.",
+            "From Selumere? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "keluhaven",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "selumere_realtor_hunt",
+      "name": "The Long Hunt",
+      "area": "selumere",
+      "giver": "realtor",
+      "length": "medium",
+      "summary": "Hunt the creatures around Selumere and bring back magic logs.",
+      "intro": [
+        "The wilds around Selumere need a firm hand. Start with 78 spider outside the walls, then 125 giant spider down in Selumere Sewers.",
+        "When that is done, bring me 94 magic logs to show for it."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "spider",
+          "amount": 78,
+          "where": {
+            "area": "selumere",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 125,
+          "where": {
+            "dungeon": "selumere"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 94,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "selumere_general_store_council",
+      "name": "Votes for the Council",
+      "area": "selumere",
+      "giver": "general_store",
+      "length": "medium",
+      "summary": "Gather support around Selumere for the general store keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the magic shop keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "selumere",
+            "giver": "magic_shop"
+          },
+          "lines": [
+            "player: The general store keeper asks whether you will stand with them at the next council.",
+            "I will, if the potion ingredients keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "selumere",
+            "giver": "potion_ingredients"
+          },
+          "lines": [
+            "player: A sealed note, from the magic shop keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "selumere",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "selumere_potion_ingredients_sweep",
+      "name": "Sweeping the Selumere Sewers",
+      "area": "selumere",
+      "giver": "potion_ingredients",
+      "length": "medium",
+      "summary": "Clear giant spider out of Selumere Sewers and tell the food shop keeper.",
+      "intro": [
+        "Selumere Sewers is crawling with giant spider, and they come up through the drains.",
+        "Go down, kill 125 of them, then let the food shop keeper know their cellar is safe."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Both done? Selumere owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "selumere"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 125,
+          "where": {
+            "dungeon": "selumere"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "selumere",
+            "giver": "food_shop"
+          },
+          "lines": [
+            "player: Selumere Sewers is clearer than it was. 125 giant spider fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selumere_rare_ingredients_supply",
+      "name": "Supply Run to Keluhaven (Rare Ingredients Keeper)",
+      "area": "selumere",
+      "giver": "rare_ingredients",
+      "length": "medium",
+      "summary": "Gather magic logs for the rare ingredients keeper, then carry a shipment to Keluhaven.",
+      "intro": [
+        "I have an order from Keluhaven and nothing to fill it with.",
+        "Bring me 94 magic logs, then take the packed shipment to the rare ingredients keeper there and do some business while you are in town."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 94,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "keluhaven",
+            "giver": "rare_ingredients"
+          },
+          "lines": [
+            "player: Goods from the rare ingredients keeper in Selumere.",
+            "From Selumere? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "keluhaven",
+            "giver": "rare_ingredients"
+          }
+        }
+      ]
+    },
+    {
+      "id": "selumere_exotic_ingredients_hunt",
+      "name": "The Long Hunt (Exotic Ingredients Keeper)",
+      "area": "selumere",
+      "giver": "exotic_ingredients",
+      "length": "medium",
+      "summary": "Hunt the creatures around Selumere and bring back magic logs.",
+      "intro": [
+        "The wilds around Selumere need a firm hand. Start with 78 black bear outside the walls, then 125 pyrefiend down in Selumere Sewers.",
+        "When that is done, bring me 94 magic logs to show for it."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "black bear",
+          "amount": 78,
+          "where": {
+            "area": "selumere",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "pyrefiend",
+          "amount": 125,
+          "where": {
+            "dungeon": "selumere"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 94,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "selumere_master_farmer_seeds_council",
+      "name": "Votes for the Council (Master Farmer Seeds Keeper)",
+      "area": "selumere",
+      "giver": "master_farmer_seeds",
+      "length": "medium",
+      "summary": "Gather support around Selumere for the master farmer seeds keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the fishing shop keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "selumere",
+            "giver": "fishing_shop"
+          },
+          "lines": [
+            "player: The master farmer seeds keeper asks whether you will stand with them at the next council.",
+            "I will, if the barber does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "selumere",
+            "giver": "barber"
+          },
+          "lines": [
+            "player: A sealed note, from the fishing shop keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "selumere",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "selumere_master_farmer_herb_seeds_sweep",
+      "name": "Sweeping the Selumere Sewers (Master Farmer Herb Seeds Keeper)",
+      "area": "selumere",
+      "giver": "master_farmer_herb_seeds",
+      "length": "medium",
+      "summary": "Clear giant rat out of Selumere Sewers and tell the rare ingredients keeper.",
+      "intro": [
+        "Selumere Sewers is crawling with giant rat, and they come up through the drains.",
+        "Go down, kill 125 of them, then let the rare ingredients keeper know their cellar is safe."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Both done? Selumere owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "selumere"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant rat",
+          "amount": 125,
+          "where": {
+            "dungeon": "selumere"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "selumere",
+            "giver": "rare_ingredients"
+          },
+          "lines": [
+            "player: Selumere Sewers is clearer than it was. 125 giant rat fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selumere_realtor_route",
+      "name": "The Selumere Trade Route",
+      "area": "selumere",
+      "giver": "realtor",
+      "length": "long",
+      "summary": "Open a trade route between Selumere and Keluhaven.",
+      "intro": [
+        "I mean to open a trade route to Keluhaven. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 187 giant spider near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the banker underwrite the venture."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "selumere_realtor_parcel"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "keluhaven",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: A contract from the realtor in Selumere.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "keluhaven",
+            "giver": "banker"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 187,
+          "where": {
+            "area": "selumere",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 19
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "selumere",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The route to Keluhaven is open and the contract is signed.",
+            "Then I will underwrite it. Selumere has not had news this good in years."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selumere_rare_ingredients_nest",
+      "name": "The Thing Beneath Selumere",
+      "area": "selumere",
+      "giver": "rare_ingredients",
+      "length": "long",
+      "summary": "Find what rules Selumere Sewers, weaken its nest and destroy The Rat King.",
+      "intro": [
+        "Something rules Selumere Sewers and it is getting stronger. I want it gone.",
+        "Ask the sword shop keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "I felt the ground go still. Selumere is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "selumere_rare_ingredients_cull"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "woodcutting",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "selumere",
+            "giver": "sword_shop"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Rat King."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "selumere"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "giant rat",
+          "amount": 187,
+          "where": {
+            "dungeon": "selumere"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 94,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "selumere"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "selumere",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Rat King is dead. Selumere Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selumere_master_farmer_herb_seeds_expedition",
+      "name": "The Fall of the Broodmother",
+      "area": "selumere",
+      "giver": "master_farmer_herb_seeds",
+      "length": "long",
+      "summary": "March on Frostbite Cavern, break its creatures and bring down The Broodmother.",
+      "intro": [
+        "Frostbite Cavern has stood against Selumere for too long. The Broodmother sits at the bottom of it.",
+        "Learn what you can from the magic shop keeper, fight your way through 187 cave goblin and end The Broodmother.",
+        "Bring 62 runite ore back so the town can rebuild."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "selumere_master_farmer_herb_seeds_word"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "selumere",
+            "giver": "magic_shop"
+          },
+          "lines": [
+            "player: What do you know of Frostbite Cavern?",
+            "Only that those who go in come back thin and quiet. The Broodmother rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "winter"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "cave goblin",
+          "amount": 187,
+          "where": {
+            "dungeon": "winter"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "winter"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 62,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "keluhaven",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Word from Selumere: The Broodmother is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selumere_general_store_route",
+      "name": "The Selumere Trade Route (General Store Keeper)",
+      "area": "selumere",
+      "giver": "general_store",
+      "length": "long",
+      "summary": "Open a trade route between Selumere and Keluhaven.",
+      "intro": [
+        "I mean to open a trade route to Keluhaven. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 187 giant spider near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the banker underwrite the venture."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "selumere_general_store_word"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "keluhaven",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: A contract from the general store keeper in Selumere.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "keluhaven",
+            "giver": "banker"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 187,
+          "where": {
+            "area": "selumere",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 19
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "selumere",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The route to Keluhaven is open and the contract is signed.",
+            "Then I will underwrite it. Selumere has not had news this good in years."
+          ]
+        }
+      ]
+    }
+  ]
+}

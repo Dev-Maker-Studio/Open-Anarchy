@@ -1,0 +1,10 @@
+{
+  "id": "moredale",
+  "name": "Moredale Sewers",
+  "theme": "sewer",
+  "seed": -7729878153508979104,
+  "slot": 124,
+  "entranceX": 14009,
+  "entranceY": 6215,
+  "origin": "city:moredale"
+}

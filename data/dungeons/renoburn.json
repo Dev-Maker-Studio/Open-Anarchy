@@ -1,0 +1,10 @@
+{
+  "id": "renoburn",
+  "name": "Renoburn Sewers",
+  "theme": "sewer",
+  "seed": 5276924490333480059,
+  "slot": 204,
+  "entranceX": 13975,
+  "entranceY": 12905,
+  "origin": "city:renoburn"
+}

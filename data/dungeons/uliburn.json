@@ -1,0 +1,10 @@
+{
+  "id": "uliburn",
+  "name": "Uliburn Sewers",
+  "theme": "sewer",
+  "seed": -7428651660880390012,
+  "slot": 127,
+  "entranceX": 1705,
+  "entranceY": 5488,
+  "origin": "city:uliburn"
+}

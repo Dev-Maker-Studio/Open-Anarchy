@@ -1,0 +1,10 @@
+{
+  "id": "taruholt",
+  "name": "Taruholt Sewers",
+  "theme": "sewer",
+  "seed": 4908988274441384507,
+  "slot": 52,
+  "entranceX": 7186,
+  "entranceY": 11709,
+  "origin": "city:taruholt"
+}

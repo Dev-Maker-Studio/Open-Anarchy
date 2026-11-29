@@ -1,0 +1,127 @@
+{
+  "area": "port_varewick",
+  "seed": 8748999766435124991,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_varewick_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Varewick)",
+      "area": "port_varewick",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Varewick wants 34 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 34 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 34,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    },
+    {
+      "id": "port_varewick_port_master_maple",
+      "name": "Island Maple (Port Varewick)",
+      "area": "port_varewick",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Varewick wants 91 maple logs from the islands.",
+      "intro": [
+        "The shipwright swears by island maple. Cut some out there and bring the logs back.",
+        "Sail out, gather 91 maple logs and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 91,
+          "item": "maple_logs"
+        }
+      ]
+    },
+    {
+      "id": "port_varewick_port_master_ranarr",
+      "name": "Ranarr for the Apothecaries (Port Varewick)",
+      "area": "port_varewick",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Varewick wants 68 grimy ranarr from the islands.",
+      "intro": [
+        "The apothecaries inland pay well for grimy ranarr, and it only grows wild on the islands out there.",
+        "Sail out, gather 68 grimy ranarr and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 68,
+          "item": "unidentified_ranarr"
+        }
+      ]
+    },
+    {
+      "id": "port_varewick_port_master_shark",
+      "name": "Shark off the Islands (Port Varewick)",
+      "area": "port_varewick",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Varewick wants 57 raw shark from the islands.",
+      "intro": [
+        "The cooks want raw shark, and the sharks keep to the island shores.",
+        "Sail out, gather 57 raw shark and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 57,
+          "item": "raw_shark"
+        }
+      ]
+    }
+  ]
+}

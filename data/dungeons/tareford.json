@@ -1,0 +1,10 @@
+{
+  "id": "tareford",
+  "name": "Tareford Sewers",
+  "theme": "sewer",
+  "seed": -2145098123973959979,
+  "slot": 82,
+  "entranceX": 10921,
+  "entranceY": 10984,
+  "origin": "city:tareford"
+}

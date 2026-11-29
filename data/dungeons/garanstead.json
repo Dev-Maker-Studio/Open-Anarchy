@@ -1,0 +1,10 @@
+{
+  "id": "garanstead",
+  "name": "Garanstead Sewers",
+  "theme": "sewer",
+  "seed": -857862472803519851,
+  "slot": 27,
+  "entranceX": 6445,
+  "entranceY": 5339,
+  "origin": "city:garanstead"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "corarhollow",
+  "name": "Corarhollow Sewers",
+  "theme": "sewer",
+  "seed": 267072971178101428,
+  "slot": 85,
+  "entranceX": 10792,
+  "entranceY": 5827,
+  "origin": "city:corarhollow"
+}

@@ -1,0 +1,1041 @@
+{
+  "area": "istureach",
+  "seed": 5764511,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "istureach_banker_cull",
+      "name": "Trouble with Snakes",
+      "area": "istureach",
+      "giver": "banker",
+      "length": "short",
+      "summary": "The banker wants the snake near Istureach thinned out.",
+      "intro": [
+        "The snake beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 59 of them close to Istureach and I will make it worth your while."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "snake",
+          "amount": 59,
+          "where": {
+            "area": "istureach",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "istureach_realtor_stock",
+      "name": "Short on Magic Logs",
+      "area": "istureach",
+      "giver": "realtor",
+      "length": "short",
+      "summary": "The realtor of Istureach has run out of magic logs.",
+      "intro": [
+        "My stores are bare. I need 71 magic logs and nobody in Istureach has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 71,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "istureach_general_store_parcel",
+      "name": "A Parcel for the Rare Ingredients Keeper",
+      "area": "istureach",
+      "giver": "general_store",
+      "length": "short",
+      "summary": "Carry a parcel across Istureach to the rare ingredients keeper.",
+      "intro": [
+        "This should have gone to the rare ingredients keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "istureach",
+            "giver": "rare_ingredients"
+          },
+          "lines": [
+            "player: A delivery from the general store keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istureach_potion_ingredients_word",
+      "name": "Word to the Barber",
+      "area": "istureach",
+      "giver": "potion_ingredients",
+      "length": "short",
+      "summary": "Call on the barber of Istureach and bring back their answer.",
+      "intro": [
+        "I need an answer from the barber and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "istureach",
+            "giver": "barber"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "istureach",
+            "giver": "barber"
+          },
+          "lines": [
+            "player: The potion ingredients keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istureach_rare_ingredients_scout",
+      "name": "Eyes on the Istureach Sewers",
+      "area": "istureach",
+      "giver": "rare_ingredients",
+      "length": "short",
+      "summary": "Climb down into Istureach Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Istureach Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "istureach"
+          }
+        }
+      ]
+    },
+    {
+      "id": "istureach_exotic_ingredients_cull",
+      "name": "Trouble with Spiders",
+      "area": "istureach",
+      "giver": "exotic_ingredients",
+      "length": "short",
+      "summary": "The exotic ingredients keeper wants the spider near Istureach thinned out.",
+      "intro": [
+        "The spider beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 59 of them close to Istureach and I will make it worth your while."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "spider",
+          "amount": 59,
+          "where": {
+            "area": "istureach",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "istureach_master_farmer_seeds_stock",
+      "name": "Short on Raw Shark",
+      "area": "istureach",
+      "giver": "master_farmer_seeds",
+      "length": "short",
+      "summary": "The master farmer seeds keeper of Istureach has run out of raw shark.",
+      "intro": [
+        "My stores are bare. I need 59 raw shark and nobody in Istureach has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 59,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "istureach_master_farmer_herb_seeds_parcel",
+      "name": "A Parcel for the Fishing Shop Keeper",
+      "area": "istureach",
+      "giver": "master_farmer_herb_seeds",
+      "length": "short",
+      "summary": "Carry a parcel across Istureach to the fishing shop keeper.",
+      "intro": [
+        "This should have gone to the fishing shop keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "istureach",
+            "giver": "fishing_shop"
+          },
+          "lines": [
+            "player: A delivery from the master farmer herb seeds keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istureach_banker_sweep",
+      "name": "Sweeping the Istureach Sewers",
+      "area": "istureach",
+      "giver": "banker",
+      "length": "medium",
+      "summary": "Clear giant rat out of Istureach Sewers and tell the master farmer seeds keeper.",
+      "intro": [
+        "Istureach Sewers is crawling with giant rat, and they come up through the drains.",
+        "Go down, kill 94 of them, then let the master farmer seeds keeper know their cellar is safe."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Both done? Istureach owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "istureach"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant rat",
+          "amount": 94,
+          "where": {
+            "dungeon": "istureach"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "istureach",
+            "giver": "master_farmer_seeds"
+          },
+          "lines": [
+            "player: Istureach Sewers is clearer than it was. 94 giant rat fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istureach_realtor_supply",
+      "name": "Supply Run to Lorustead",
+      "area": "istureach",
+      "giver": "realtor",
+      "length": "medium",
+      "summary": "Gather raw shark for the realtor, then carry a shipment to Lorustead.",
+      "intro": [
+        "I have an order from Lorustead and nothing to fill it with.",
+        "Bring me 59 raw shark, then take the packed shipment to the banker there and do some business while you are in town."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 59,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "lorustead",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Goods from the realtor in Istureach.",
+            "From Istureach? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "lorustead",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "istureach_general_store_hunt",
+      "name": "The Long Hunt",
+      "area": "istureach",
+      "giver": "general_store",
+      "length": "medium",
+      "summary": "Hunt the creatures around Istureach and bring back runite ore.",
+      "intro": [
+        "The wilds around Istureach need a firm hand. Start with 59 spider outside the walls, then 94 giant spider down in Istureach Sewers.",
+        "When that is done, bring me 47 runite ore to show for it."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "spider",
+          "amount": 59,
+          "where": {
+            "area": "istureach",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 94,
+          "where": {
+            "dungeon": "istureach"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 47,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "istureach_potion_ingredients_council",
+      "name": "Votes for the Council",
+      "area": "istureach",
+      "giver": "potion_ingredients",
+      "length": "medium",
+      "summary": "Gather support around Istureach for the potion ingredients keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the clothes shop keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "istureach",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: The potion ingredients keeper asks whether you will stand with them at the next council.",
+            "I will, if the staff shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "istureach",
+            "giver": "staff_shop"
+          },
+          "lines": [
+            "player: A sealed note, from the clothes shop keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "istureach",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "istureach_rare_ingredients_sweep",
+      "name": "Sweeping the Istureach Sewers (Rare Ingredients Keeper)",
+      "area": "istureach",
+      "giver": "rare_ingredients",
+      "length": "medium",
+      "summary": "Clear giant spider out of Istureach Sewers and tell the clothes shop keeper.",
+      "intro": [
+        "Istureach Sewers is crawling with giant spider, and they come up through the drains.",
+        "Go down, kill 94 of them, then let the clothes shop keeper know their cellar is safe."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Both done? Istureach owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "istureach"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 94,
+          "where": {
+            "dungeon": "istureach"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "istureach",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: Istureach Sewers is clearer than it was. 94 giant spider fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istureach_exotic_ingredients_supply",
+      "name": "Supply Run to Lorustead (Exotic Ingredients Keeper)",
+      "area": "istureach",
+      "giver": "exotic_ingredients",
+      "length": "medium",
+      "summary": "Gather raw shark for the exotic ingredients keeper, then carry a shipment to Lorustead.",
+      "intro": [
+        "I have an order from Lorustead and nothing to fill it with.",
+        "Bring me 59 raw shark, then take the packed shipment to the banker there and do some business while you are in town."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 59,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "lorustead",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Goods from the exotic ingredients keeper in Istureach.",
+            "From Istureach? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "lorustead",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "istureach_master_farmer_seeds_hunt",
+      "name": "The Long Hunt (Master Farmer Seeds Keeper)",
+      "area": "istureach",
+      "giver": "master_farmer_seeds",
+      "length": "medium",
+      "summary": "Hunt the creatures around Istureach and bring back runite ore.",
+      "intro": [
+        "The wilds around Istureach need a firm hand. Start with 59 snake outside the walls, then 94 rogue down in Istureach Sewers.",
+        "When that is done, bring me 47 runite ore to show for it."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "snake",
+          "amount": 59,
+          "where": {
+            "area": "istureach",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "rogue",
+          "amount": 94,
+          "where": {
+            "dungeon": "istureach"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 47,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "istureach_master_farmer_herb_seeds_council",
+      "name": "Votes for the Council (Master Farmer Herb Seeds Keeper)",
+      "area": "istureach",
+      "giver": "master_farmer_herb_seeds",
+      "length": "medium",
+      "summary": "Gather support around Istureach for the master farmer herb seeds keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the rare ingredients keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "istureach",
+            "giver": "rare_ingredients"
+          },
+          "lines": [
+            "player: The master farmer herb seeds keeper asks whether you will stand with them at the next council.",
+            "I will, if the banker does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "istureach",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: A sealed note, from the rare ingredients keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "istureach",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "istureach_banker_expedition",
+      "name": "The Fall of the Pyre Baron",
+      "area": "istureach",
+      "giver": "banker",
+      "length": "long",
+      "summary": "March on Sunken Bastion, break its creatures and bring down The Pyre Baron.",
+      "intro": [
+        "Sunken Bastion has stood against Istureach for too long. The Pyre Baron sits at the bottom of it.",
+        "Learn what you can from the staff shop keeper, fight your way through 142 skeleton and end The Pyre Baron.",
+        "Bring 47 runite ore back so the town can rebuild."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "istureach_banker_cull"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "istureach",
+            "giver": "staff_shop"
+          },
+          "lines": [
+            "player: What do you know of Sunken Bastion?",
+            "Only that those who go in come back thin and quiet. The Pyre Baron rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "desert"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "skeleton",
+          "amount": 142,
+          "where": {
+            "dungeon": "desert"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "desert"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 47,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "lorustead",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Word from Istureach: The Pyre Baron is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istureach_potion_ingredients_route",
+      "name": "The Istureach Trade Route",
+      "area": "istureach",
+      "giver": "potion_ingredients",
+      "length": "long",
+      "summary": "Open a trade route between Istureach and Lorustead.",
+      "intro": [
+        "I mean to open a trade route to Lorustead. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 142 spider near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the banker underwrite the venture."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "istureach_potion_ingredients_word"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "lorustead",
+            "giver": "potion_ingredients"
+          },
+          "lines": [
+            "player: A contract from the potion ingredients keeper in Istureach.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "lorustead",
+            "giver": "potion_ingredients"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "spider",
+          "amount": 142,
+          "where": {
+            "area": "istureach",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 14
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "istureach",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The route to Lorustead is open and the contract is signed.",
+            "Then I will underwrite it. Istureach has not had news this good in years."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istureach_master_farmer_seeds_nest",
+      "name": "The Thing Beneath Istureach",
+      "area": "istureach",
+      "giver": "master_farmer_seeds",
+      "length": "long",
+      "summary": "Find what rules Istureach Sewers, weaken its nest and destroy The Ooze Mother.",
+      "intro": [
+        "Something rules Istureach Sewers and it is getting stronger. I want it gone.",
+        "Ask the rare ingredients keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "I felt the ground go still. Istureach is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "istureach_master_farmer_seeds_stock"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "mining",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "istureach",
+            "giver": "rare_ingredients"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Ooze Mother."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "istureach"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "giant rat",
+          "amount": 142,
+          "where": {
+            "dungeon": "istureach"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 47,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "istureach"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "istureach",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Ooze Mother is dead. Istureach Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istureach_realtor_expedition",
+      "name": "The Fall of the Pyre Baron (Realtor)",
+      "area": "istureach",
+      "giver": "realtor",
+      "length": "long",
+      "summary": "March on Sunken Bastion, break its creatures and bring down The Pyre Baron.",
+      "intro": [
+        "Sunken Bastion has stood against Istureach for too long. The Pyre Baron sits at the bottom of it.",
+        "Learn what you can from the exotic ingredients keeper, fight your way through 142 skeleton and end The Pyre Baron.",
+        "Bring 47 runite ore back so the town can rebuild."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "istureach_realtor_stock"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "istureach",
+            "giver": "exotic_ingredients"
+          },
+          "lines": [
+            "player: What do you know of Sunken Bastion?",
+            "Only that those who go in come back thin and quiet. The Pyre Baron rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "desert"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "skeleton",
+          "amount": 142,
+          "where": {
+            "dungeon": "desert"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "desert"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 47,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "lorustead",
+            "giver": "realtor"
+          },
+          "lines": [
+            "player: Word from Istureach: The Pyre Baron is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    }
+  ]
+}

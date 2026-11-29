@@ -1,0 +1,10 @@
+{
+  "id": "garelgate",
+  "name": "Garelgate Sewers",
+  "theme": "sewer",
+  "seed": 7916902956350157524,
+  "slot": 206,
+  "entranceX": 13603,
+  "entranceY": 14487,
+  "origin": "city:garelgate"
+}

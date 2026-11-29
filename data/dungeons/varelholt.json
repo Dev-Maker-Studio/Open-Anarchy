@@ -1,0 +1,10 @@
+{
+  "id": "varelholt",
+  "name": "Varelholt Sewers",
+  "theme": "sewer",
+  "seed": 2752535190748285207,
+  "slot": 101,
+  "entranceX": 12017,
+  "entranceY": 9645,
+  "origin": "city:varelholt"
+}

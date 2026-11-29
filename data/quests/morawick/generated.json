@@ -1,0 +1,1066 @@
+{
+  "area": "morawick",
+  "seed": 5764548,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "morawick_banker_parcel",
+      "name": "A Parcel for the Clothes Shop Keeper",
+      "area": "morawick",
+      "giver": "banker",
+      "length": "short",
+      "summary": "Carry a parcel across Morawick to the clothes shop keeper.",
+      "intro": [
+        "This should have gone to the clothes shop keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "morawick",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: A delivery from the banker.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morawick_realtor_word",
+      "name": "Word to the Magic Shop Keeper",
+      "area": "morawick",
+      "giver": "realtor",
+      "length": "short",
+      "summary": "Call on the magic shop keeper of Morawick and bring back their answer.",
+      "intro": [
+        "I need an answer from the magic shop keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "morawick",
+            "giver": "magic_shop"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "morawick",
+            "giver": "magic_shop"
+          },
+          "lines": [
+            "player: The realtor sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morawick_general_store_scout",
+      "name": "Eyes on the Morawick Sewers",
+      "area": "morawick",
+      "giver": "general_store",
+      "length": "short",
+      "summary": "Climb down into Morawick Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Morawick Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "morawick"
+          }
+        }
+      ]
+    },
+    {
+      "id": "morawick_potion_ingredients_cull",
+      "name": "Trouble with Wolfs",
+      "area": "morawick",
+      "giver": "potion_ingredients",
+      "length": "short",
+      "summary": "The potion ingredients keeper wants the wolf near Morawick thinned out.",
+      "intro": [
+        "The wolf beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 82 of them close to Morawick and I will make it worth your while."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "wolf",
+          "amount": 82,
+          "where": {
+            "area": "morawick",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "morawick_rare_ingredients_stock",
+      "name": "Short on Magic Logs",
+      "area": "morawick",
+      "giver": "rare_ingredients",
+      "length": "short",
+      "summary": "The rare ingredients keeper of Morawick has run out of magic logs.",
+      "intro": [
+        "My stores are bare. I need 98 magic logs and nobody in Morawick has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 98,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "morawick_exotic_ingredients_parcel",
+      "name": "A Parcel for the Potion Ingredients Keeper",
+      "area": "morawick",
+      "giver": "exotic_ingredients",
+      "length": "short",
+      "summary": "Carry a parcel across Morawick to the potion ingredients keeper.",
+      "intro": [
+        "This should have gone to the potion ingredients keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "morawick",
+            "giver": "potion_ingredients"
+          },
+          "lines": [
+            "player: A delivery from the exotic ingredients keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morawick_master_farmer_seeds_word",
+      "name": "Word to the Master Farmer Herb Seeds Keeper",
+      "area": "morawick",
+      "giver": "master_farmer_seeds",
+      "length": "short",
+      "summary": "Call on the master farmer herb seeds keeper of Morawick and bring back their answer.",
+      "intro": [
+        "I need an answer from the master farmer herb seeds keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "morawick",
+            "giver": "master_farmer_herb_seeds"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "morawick",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: The master farmer seeds keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morawick_master_farmer_herb_seeds_scout",
+      "name": "Eyes on the Morawick Sewers (Master Farmer Herb Seeds Keeper)",
+      "area": "morawick",
+      "giver": "master_farmer_herb_seeds",
+      "length": "short",
+      "summary": "Climb down into Morawick Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Morawick Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "morawick"
+          }
+        }
+      ]
+    },
+    {
+      "id": "morawick_banker_hunt",
+      "name": "The Long Hunt",
+      "area": "morawick",
+      "giver": "banker",
+      "length": "medium",
+      "summary": "Hunt the creatures around Morawick and bring back raw shark.",
+      "intro": [
+        "The wilds around Morawick need a firm hand. Start with 82 wolf outside the walls, then 131 moss giant down in Morawick Sewers.",
+        "When that is done, bring me 82 raw shark to show for it."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "wolf",
+          "amount": 82,
+          "where": {
+            "area": "morawick",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "moss giant",
+          "amount": 131,
+          "where": {
+            "dungeon": "morawick"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 82,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "morawick_realtor_council",
+      "name": "Votes for the Council",
+      "area": "morawick",
+      "giver": "realtor",
+      "length": "medium",
+      "summary": "Gather support around Morawick for the realtor.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the banker, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "morawick",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The realtor asks whether you will stand with them at the next council.",
+            "I will, if the barber does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "morawick",
+            "giver": "barber"
+          },
+          "lines": [
+            "player: A sealed note, from the banker.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "morawick",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "morawick_general_store_sweep",
+      "name": "Sweeping the Morawick Sewers",
+      "area": "morawick",
+      "giver": "general_store",
+      "length": "medium",
+      "summary": "Clear giant spider out of Morawick Sewers and tell the exotic ingredients keeper.",
+      "intro": [
+        "Morawick Sewers is crawling with giant spider, and they come up through the drains.",
+        "Go down, kill 131 of them, then let the exotic ingredients keeper know their cellar is safe."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Both done? Morawick owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "morawick"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 131,
+          "where": {
+            "dungeon": "morawick"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "morawick",
+            "giver": "exotic_ingredients"
+          },
+          "lines": [
+            "player: Morawick Sewers is clearer than it was. 131 giant spider fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morawick_potion_ingredients_supply",
+      "name": "Supply Run to Moredale",
+      "area": "morawick",
+      "giver": "potion_ingredients",
+      "length": "medium",
+      "summary": "Gather raw shark for the potion ingredients keeper, then carry a shipment to Moredale.",
+      "intro": [
+        "I have an order from Moredale and nothing to fill it with.",
+        "Bring me 82 raw shark, then take the packed shipment to the potion ingredients keeper there and do some business while you are in town."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 82,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "moredale",
+            "giver": "potion_ingredients"
+          },
+          "lines": [
+            "player: Goods from the potion ingredients keeper in Morawick.",
+            "From Morawick? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "moredale",
+            "giver": "potion_ingredients"
+          }
+        }
+      ]
+    },
+    {
+      "id": "morawick_rare_ingredients_hunt",
+      "name": "The Long Hunt (Rare Ingredients Keeper)",
+      "area": "morawick",
+      "giver": "rare_ingredients",
+      "length": "medium",
+      "summary": "Hunt the creatures around Morawick and bring back raw shark.",
+      "intro": [
+        "The wilds around Morawick need a firm hand. Start with 82 wolf outside the walls, then 131 giant rat down in Morawick Sewers.",
+        "When that is done, bring me 82 raw shark to show for it."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "wolf",
+          "amount": 82,
+          "where": {
+            "area": "morawick",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant rat",
+          "amount": 131,
+          "where": {
+            "dungeon": "morawick"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 82,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "morawick_exotic_ingredients_council",
+      "name": "Votes for the Council (Exotic Ingredients Keeper)",
+      "area": "morawick",
+      "giver": "exotic_ingredients",
+      "length": "medium",
+      "summary": "Gather support around Morawick for the exotic ingredients keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the potion ingredients keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "morawick",
+            "giver": "potion_ingredients"
+          },
+          "lines": [
+            "player: The exotic ingredients keeper asks whether you will stand with them at the next council.",
+            "I will, if the staff shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "morawick",
+            "giver": "staff_shop"
+          },
+          "lines": [
+            "player: A sealed note, from the potion ingredients keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "morawick",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "morawick_master_farmer_seeds_sweep",
+      "name": "Sweeping the Morawick Sewers (Master Farmer Seeds Keeper)",
+      "area": "morawick",
+      "giver": "master_farmer_seeds",
+      "length": "medium",
+      "summary": "Clear giant rat out of Morawick Sewers and tell the rare ingredients keeper.",
+      "intro": [
+        "Morawick Sewers is crawling with giant rat, and they come up through the drains.",
+        "Go down, kill 131 of them, then let the rare ingredients keeper know their cellar is safe."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Both done? Morawick owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "morawick"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant rat",
+          "amount": 131,
+          "where": {
+            "dungeon": "morawick"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "morawick",
+            "giver": "rare_ingredients"
+          },
+          "lines": [
+            "player: Morawick Sewers is clearer than it was. 131 giant rat fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morawick_master_farmer_herb_seeds_supply",
+      "name": "Supply Run to Moredale (Master Farmer Herb Seeds Keeper)",
+      "area": "morawick",
+      "giver": "master_farmer_herb_seeds",
+      "length": "medium",
+      "summary": "Gather magic logs for the master farmer herb seeds keeper, then carry a shipment to Moredale.",
+      "intro": [
+        "I have an order from Moredale and nothing to fill it with.",
+        "Bring me 98 magic logs, then take the packed shipment to the master farmer herb seeds keeper there and do some business while you are in town."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 98,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "moredale",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: Goods from the master farmer herb seeds keeper in Morawick.",
+            "From Morawick? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "moredale",
+            "giver": "master_farmer_herb_seeds"
+          }
+        }
+      ]
+    },
+    {
+      "id": "morawick_general_store_nest",
+      "name": "The Thing Beneath Morawick",
+      "area": "morawick",
+      "giver": "general_store",
+      "length": "long",
+      "summary": "Find what rules Morawick Sewers, weaken its nest and destroy The Ooze Mother.",
+      "intro": [
+        "Something rules Morawick Sewers and it is getting stronger. I want it gone.",
+        "Ask the master farmer seeds keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "I felt the ground go still. Morawick is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "morawick_general_store_scout"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "fishing",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "morawick",
+            "giver": "master_farmer_seeds"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Ooze Mother."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "morawick"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "moss giant",
+          "amount": 197,
+          "where": {
+            "dungeon": "morawick"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 82,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "morawick"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "morawick",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Ooze Mother is dead. Morawick Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morawick_exotic_ingredients_expedition",
+      "name": "The Fall of the Broodmother",
+      "area": "morawick",
+      "giver": "exotic_ingredients",
+      "length": "long",
+      "summary": "March on Rootbound Hollow, break its creatures and bring down The Broodmother.",
+      "intro": [
+        "Rootbound Hollow has stood against Morawick for too long. The Broodmother sits at the bottom of it.",
+        "Learn what you can from the archery shop keeper, fight your way through 197 giant spider and end The Broodmother.",
+        "Bring 98 magic logs back so the town can rebuild."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "morawick_exotic_ingredients_parcel"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "morawick",
+            "giver": "archery_shop"
+          },
+          "lines": [
+            "player: What do you know of Rootbound Hollow?",
+            "Only that those who go in come back thin and quiet. The Broodmother rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "forest"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 197,
+          "where": {
+            "dungeon": "forest"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "forest"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 98,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "moredale",
+            "giver": "exotic_ingredients"
+          },
+          "lines": [
+            "player: Word from Morawick: The Broodmother is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morawick_banker_route",
+      "name": "The Morawick Trade Route",
+      "area": "morawick",
+      "giver": "banker",
+      "length": "long",
+      "summary": "Open a trade route between Morawick and Moredale.",
+      "intro": [
+        "I mean to open a trade route to Moredale. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 197 wolf near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the barber underwrite the venture."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "morawick_banker_parcel"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "moredale",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: A contract from the banker in Morawick.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "moredale",
+            "giver": "banker"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "wolf",
+          "amount": 197,
+          "where": {
+            "area": "morawick",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 20
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "morawick",
+            "giver": "barber"
+          },
+          "lines": [
+            "player: The route to Moredale is open and the contract is signed.",
+            "Then I will underwrite it. Morawick has not had news this good in years."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morawick_potion_ingredients_nest",
+      "name": "The Thing Beneath Morawick (Potion Ingredients Keeper)",
+      "area": "morawick",
+      "giver": "potion_ingredients",
+      "length": "long",
+      "summary": "Find what rules Morawick Sewers, weaken its nest and destroy The Ooze Mother.",
+      "intro": [
+        "Something rules Morawick Sewers and it is getting stronger. I want it gone.",
+        "Ask the staff shop keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "I felt the ground go still. Morawick is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "morawick_potion_ingredients_cull"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "mining",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "morawick",
+            "giver": "staff_shop"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Ooze Mother."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "morawick"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "giant rat",
+          "amount": 197,
+          "where": {
+            "dungeon": "morawick"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 66,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "morawick"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "morawick",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Ooze Mother is dead. Morawick Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    }
+  ]
+}

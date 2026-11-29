@@ -1,0 +1,1066 @@
+{
+  "area": "istanburn",
+  "seed": 5764431,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "istanburn_banker_parcel",
+      "name": "A Parcel for the Sword Shop Keeper",
+      "area": "istanburn",
+      "giver": "banker",
+      "length": "short",
+      "summary": "Carry a parcel across Istanburn to the sword shop keeper.",
+      "intro": [
+        "This should have gone to the sword shop keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "istanburn",
+            "giver": "sword_shop"
+          },
+          "lines": [
+            "player: A delivery from the banker.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istanburn_realtor_word",
+      "name": "Word to the Food Shop Keeper",
+      "area": "istanburn",
+      "giver": "realtor",
+      "length": "short",
+      "summary": "Call on the food shop keeper of Istanburn and bring back their answer.",
+      "intro": [
+        "I need an answer from the food shop keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "istanburn",
+            "giver": "food_shop"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "istanburn",
+            "giver": "food_shop"
+          },
+          "lines": [
+            "player: The realtor sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istanburn_general_store_scout",
+      "name": "Eyes on the Istanburn Sewers",
+      "area": "istanburn",
+      "giver": "general_store",
+      "length": "short",
+      "summary": "Climb down into Istanburn Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Istanburn Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "istanburn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "istanburn_potion_ingredients_cull",
+      "name": "Trouble with Skeletons",
+      "area": "istanburn",
+      "giver": "potion_ingredients",
+      "length": "short",
+      "summary": "The potion ingredients keeper wants the skeleton near Istanburn thinned out.",
+      "intro": [
+        "The skeleton beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 37 of them close to Istanburn and I will make it worth your while."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "skeleton",
+          "amount": 37,
+          "where": {
+            "area": "istanburn",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "istanburn_rare_ingredients_stock",
+      "name": "Short on Runite Ore",
+      "area": "istanburn",
+      "giver": "rare_ingredients",
+      "length": "short",
+      "summary": "The rare ingredients keeper of Istanburn has run out of runite ore.",
+      "intro": [
+        "My stores are bare. I need 30 runite ore and nobody in Istanburn has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 30,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "istanburn_exotic_ingredients_parcel",
+      "name": "A Parcel for the Sword Shop Keeper (Exotic Ingredients Keeper)",
+      "area": "istanburn",
+      "giver": "exotic_ingredients",
+      "length": "short",
+      "summary": "Carry a parcel across Istanburn to the sword shop keeper.",
+      "intro": [
+        "This should have gone to the sword shop keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "istanburn",
+            "giver": "sword_shop"
+          },
+          "lines": [
+            "player: A delivery from the exotic ingredients keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istanburn_master_farmer_seeds_word",
+      "name": "Word to the Potion Ingredients Keeper",
+      "area": "istanburn",
+      "giver": "master_farmer_seeds",
+      "length": "short",
+      "summary": "Call on the potion ingredients keeper of Istanburn and bring back their answer.",
+      "intro": [
+        "I need an answer from the potion ingredients keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "istanburn",
+            "giver": "potion_ingredients"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "istanburn",
+            "giver": "potion_ingredients"
+          },
+          "lines": [
+            "player: The master farmer seeds keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istanburn_master_farmer_herb_seeds_scout",
+      "name": "Eyes on the Istanburn Sewers (Master Farmer Herb Seeds Keeper)",
+      "area": "istanburn",
+      "giver": "master_farmer_herb_seeds",
+      "length": "short",
+      "summary": "Climb down into Istanburn Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Istanburn Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "istanburn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "istanburn_banker_hunt",
+      "name": "The Long Hunt",
+      "area": "istanburn",
+      "giver": "banker",
+      "length": "medium",
+      "summary": "Hunt the creatures around Istanburn and bring back magic logs.",
+      "intro": [
+        "The wilds around Istanburn need a firm hand. Start with 37 zombie outside the walls, then 59 bat down in Istanburn Sewers.",
+        "When that is done, bring me 44 magic logs to show for it."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "zombie",
+          "amount": 37,
+          "where": {
+            "area": "istanburn",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "bat",
+          "amount": 59,
+          "where": {
+            "dungeon": "istanburn"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 44,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "istanburn_realtor_council",
+      "name": "Votes for the Council",
+      "area": "istanburn",
+      "giver": "realtor",
+      "length": "medium",
+      "summary": "Gather support around Istanburn for the realtor.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the barber, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "istanburn",
+            "giver": "barber"
+          },
+          "lines": [
+            "player: The realtor asks whether you will stand with them at the next council.",
+            "I will, if the magic shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "istanburn",
+            "giver": "magic_shop"
+          },
+          "lines": [
+            "player: A sealed note, from the barber.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "istanburn",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "istanburn_general_store_sweep",
+      "name": "Sweeping the Istanburn Sewers",
+      "area": "istanburn",
+      "giver": "general_store",
+      "length": "medium",
+      "summary": "Clear bat out of Istanburn Sewers and tell the armour shop keeper.",
+      "intro": [
+        "Istanburn Sewers is crawling with bat, and they come up through the drains.",
+        "Go down, kill 59 of them, then let the armour shop keeper know their cellar is safe."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Both done? Istanburn owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "istanburn"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "bat",
+          "amount": 59,
+          "where": {
+            "dungeon": "istanburn"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "istanburn",
+            "giver": "armour_shop"
+          },
+          "lines": [
+            "player: Istanburn Sewers is clearer than it was. 59 bat fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istanburn_potion_ingredients_supply",
+      "name": "Supply Run to Renedale",
+      "area": "istanburn",
+      "giver": "potion_ingredients",
+      "length": "medium",
+      "summary": "Gather runite ore for the potion ingredients keeper, then carry a shipment to Renedale.",
+      "intro": [
+        "I have an order from Renedale and nothing to fill it with.",
+        "Bring me 30 runite ore, then take the packed shipment to the banker there and do some business while you are in town."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "mining",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 30,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "renedale",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Goods from the potion ingredients keeper in Istanburn.",
+            "From Istanburn? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "renedale",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "istanburn_rare_ingredients_hunt",
+      "name": "The Long Hunt (Rare Ingredients Keeper)",
+      "area": "istanburn",
+      "giver": "rare_ingredients",
+      "length": "medium",
+      "summary": "Hunt the creatures around Istanburn and bring back runite ore.",
+      "intro": [
+        "The wilds around Istanburn need a firm hand. Start with 37 ghost outside the walls, then 59 giant rat down in Istanburn Sewers.",
+        "When that is done, bring me 30 runite ore to show for it."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "ghost",
+          "amount": 37,
+          "where": {
+            "area": "istanburn",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant rat",
+          "amount": 59,
+          "where": {
+            "dungeon": "istanburn"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 30,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "istanburn_exotic_ingredients_council",
+      "name": "Votes for the Council (Exotic Ingredients Keeper)",
+      "area": "istanburn",
+      "giver": "exotic_ingredients",
+      "length": "medium",
+      "summary": "Gather support around Istanburn for the exotic ingredients keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the archery shop keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "istanburn",
+            "giver": "archery_shop"
+          },
+          "lines": [
+            "player: The exotic ingredients keeper asks whether you will stand with them at the next council.",
+            "I will, if the sword shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "istanburn",
+            "giver": "sword_shop"
+          },
+          "lines": [
+            "player: A sealed note, from the archery shop keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "istanburn",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "istanburn_master_farmer_seeds_sweep",
+      "name": "Sweeping the Istanburn Sewers (Master Farmer Seeds Keeper)",
+      "area": "istanburn",
+      "giver": "master_farmer_seeds",
+      "length": "medium",
+      "summary": "Clear bat out of Istanburn Sewers and tell the master farmer herb seeds keeper.",
+      "intro": [
+        "Istanburn Sewers is crawling with bat, and they come up through the drains.",
+        "Go down, kill 59 of them, then let the master farmer herb seeds keeper know their cellar is safe."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Both done? Istanburn owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "istanburn"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "bat",
+          "amount": 59,
+          "where": {
+            "dungeon": "istanburn"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "istanburn",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: Istanburn Sewers is clearer than it was. 59 bat fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istanburn_master_farmer_herb_seeds_supply",
+      "name": "Supply Run to Renedale (Master Farmer Herb Seeds Keeper)",
+      "area": "istanburn",
+      "giver": "master_farmer_herb_seeds",
+      "length": "medium",
+      "summary": "Gather raw shark for the master farmer herb seeds keeper, then carry a shipment to Renedale.",
+      "intro": [
+        "I have an order from Renedale and nothing to fill it with.",
+        "Bring me 37 raw shark, then take the packed shipment to the master farmer herb seeds keeper there and do some business while you are in town."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 37,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "renedale",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: Goods from the master farmer herb seeds keeper in Istanburn.",
+            "From Istanburn? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "renedale",
+            "giver": "master_farmer_herb_seeds"
+          }
+        }
+      ]
+    },
+    {
+      "id": "istanburn_general_store_nest",
+      "name": "The Thing Beneath Istanburn",
+      "area": "istanburn",
+      "giver": "general_store",
+      "length": "long",
+      "summary": "Find what rules Istanburn Sewers, weaken its nest and destroy The Plague Warden.",
+      "intro": [
+        "Something rules Istanburn Sewers and it is getting stronger. I want it gone.",
+        "Ask the clothes shop keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "I felt the ground go still. Istanburn is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "istanburn_general_store_scout"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "mining",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "istanburn",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Plague Warden."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "istanburn"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "giant spider",
+          "amount": 89,
+          "where": {
+            "dungeon": "istanburn"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 30,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "istanburn"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "istanburn",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Plague Warden is dead. Istanburn Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istanburn_exotic_ingredients_expedition",
+      "name": "The Fall of the Broodmother",
+      "area": "istanburn",
+      "giver": "exotic_ingredients",
+      "length": "long",
+      "summary": "March on Rootbound Hollow, break its creatures and bring down The Broodmother.",
+      "intro": [
+        "Rootbound Hollow has stood against Istanburn for too long. The Broodmother sits at the bottom of it.",
+        "Learn what you can from the magic shop keeper, fight your way through 89 bat and end The Broodmother.",
+        "Bring 37 raw shark back so the town can rebuild."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "istanburn_exotic_ingredients_parcel"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "istanburn",
+            "giver": "magic_shop"
+          },
+          "lines": [
+            "player: What do you know of Rootbound Hollow?",
+            "Only that those who go in come back thin and quiet. The Broodmother rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "forest"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "bat",
+          "amount": 89,
+          "where": {
+            "dungeon": "forest"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "forest"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 37,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "renedale",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Word from Istanburn: The Broodmother is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istanburn_banker_route",
+      "name": "The Istanburn Trade Route",
+      "area": "istanburn",
+      "giver": "banker",
+      "length": "long",
+      "summary": "Open a trade route between Istanburn and Renedale.",
+      "intro": [
+        "I mean to open a trade route to Renedale. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 89 ghost near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the master farmer seeds keeper underwrite the venture."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "istanburn_banker_parcel"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "renedale",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: A contract from the banker in Istanburn.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "renedale",
+            "giver": "banker"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "ghost",
+          "amount": 89,
+          "where": {
+            "area": "istanburn",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 9
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "istanburn",
+            "giver": "master_farmer_seeds"
+          },
+          "lines": [
+            "player: The route to Renedale is open and the contract is signed.",
+            "Then I will underwrite it. Istanburn has not had news this good in years."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istanburn_potion_ingredients_nest",
+      "name": "The Thing Beneath Istanburn (Potion Ingredients Keeper)",
+      "area": "istanburn",
+      "giver": "potion_ingredients",
+      "length": "long",
+      "summary": "Find what rules Istanburn Sewers, weaken its nest and destroy The Plague Warden.",
+      "intro": [
+        "Something rules Istanburn Sewers and it is getting stronger. I want it gone.",
+        "Ask the master farmer herb seeds keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "I felt the ground go still. Istanburn is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "istanburn_potion_ingredients_cull"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "fishing",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "istanburn",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Plague Warden."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "istanburn"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "giant rat",
+          "amount": 89,
+          "where": {
+            "dungeon": "istanburn"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 37,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "istanburn"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "istanburn",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Plague Warden is dead. Istanburn Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "area": "port_corarford",
+  "seed": -7493509975573118002,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_corarford_port_master_maple",
+      "name": "Island Maple (Port Corarford)",
+      "area": "port_corarford",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Corarford wants 64 maple logs from the islands.",
+      "intro": [
+        "The shipwright swears by island maple. Cut some out there and bring the logs back.",
+        "Sail out, gather 64 maple logs and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 64,
+          "item": "maple_logs"
+        }
+      ]
+    },
+    {
+      "id": "port_corarford_port_master_shark",
+      "name": "Shark off the Islands (Port Corarford)",
+      "area": "port_corarford",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Corarford wants 40 raw shark from the islands.",
+      "intro": [
+        "The cooks want raw shark, and the sharks keep to the island shores.",
+        "Sail out, gather 40 raw shark and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 40,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "port_corarford_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Corarford)",
+      "area": "port_corarford",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Corarford wants 24 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 24 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 24,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    },
+    {
+      "id": "port_corarford_port_master_kwuarm",
+      "name": "The Kwuarm Order (Port Corarford)",
+      "area": "port_corarford",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Corarford wants 24 grimy kwuarm from the islands.",
+      "intro": [
+        "A herbalist has a standing order for grimy kwuarm. Only some of the islands grow it, so you will have to look.",
+        "Sail out, gather 24 grimy kwuarm and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 24,
+          "item": "unidentified_kwuarm"
+        }
+      ]
+    }
+  ]
+}

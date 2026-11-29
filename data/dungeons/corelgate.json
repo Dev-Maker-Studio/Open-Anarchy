@@ -1,0 +1,10 @@
+{
+  "id": "corelgate",
+  "name": "Corelgate Sewers",
+  "theme": "sewer",
+  "seed": 1661289806675060304,
+  "slot": 55,
+  "entranceX": 11372,
+  "entranceY": 6551,
+  "origin": "city:corelgate"
+}

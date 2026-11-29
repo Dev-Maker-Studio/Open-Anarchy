@@ -1,0 +1,10 @@
+{
+  "id": "coroford",
+  "name": "Coroford Sewers",
+  "theme": "sewer",
+  "seed": -1804368276915416073,
+  "slot": 135,
+  "entranceX": 9473,
+  "entranceY": 2959,
+  "origin": "city:coroford"
+}

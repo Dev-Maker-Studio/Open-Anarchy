@@ -1,0 +1,10 @@
+{
+  "id": "halaford",
+  "name": "Halaford Sewers",
+  "theme": "sewer",
+  "seed": -4549974958705366179,
+  "slot": 190,
+  "entranceX": 11320,
+  "entranceY": 2232,
+  "origin": "city:halaford"
+}

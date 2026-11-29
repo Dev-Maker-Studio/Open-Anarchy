@@ -1,0 +1,10 @@
+{
+  "id": "lorustead",
+  "name": "Lorustead Sewers",
+  "theme": "sewer",
+  "seed": -3120769103170262478,
+  "slot": 148,
+  "entranceX": 7700,
+  "entranceY": 1878,
+  "origin": "city:lorustead"
+}

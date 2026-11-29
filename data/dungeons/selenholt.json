@@ -1,0 +1,10 @@
+{
+  "id": "selenholt",
+  "name": "Selenholt Sewers",
+  "theme": "sewer",
+  "seed": 7587026529001977013,
+  "slot": 143,
+  "entranceX": 10318,
+  "entranceY": 2772,
+  "origin": "city:selenholt"
+}

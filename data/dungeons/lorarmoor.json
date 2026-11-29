@@ -1,0 +1,10 @@
+{
+  "id": "lorarmoor",
+  "name": "Lorarmoor Sewers",
+  "theme": "sewer",
+  "seed": 2584780994522849270,
+  "slot": 118,
+  "entranceX": 10921,
+  "entranceY": 12758,
+  "origin": "city:lorarmoor"
+}

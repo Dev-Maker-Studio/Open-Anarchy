@@ -1,0 +1,10 @@
+{
+  "id": "belarburn",
+  "name": "Belarburn Sewers",
+  "theme": "sewer",
+  "seed": 1699114570210548819,
+  "slot": 191,
+  "entranceX": 6220,
+  "entranceY": 2340,
+  "origin": "city:belarburn"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "kelowreach",
+  "name": "Kelowreach Sewers",
+  "theme": "sewer",
+  "seed": 7595516420538215909,
+  "slot": 69,
+  "entranceX": 6449,
+  "entranceY": 3480,
+  "origin": "city:kelowreach"
+}

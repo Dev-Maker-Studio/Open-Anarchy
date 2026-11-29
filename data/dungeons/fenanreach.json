@@ -1,0 +1,10 @@
+{
+  "id": "fenanreach",
+  "name": "Fenanreach Sewers",
+  "theme": "sewer",
+  "seed": 7641047267235237504,
+  "slot": 163,
+  "entranceX": 13055,
+  "entranceY": 12960,
+  "origin": "city:fenanreach"
+}

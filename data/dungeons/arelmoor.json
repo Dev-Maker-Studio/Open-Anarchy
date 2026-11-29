@@ -1,0 +1,10 @@
+{
+  "id": "arelmoor",
+  "name": "Arelmoor Sewers",
+  "theme": "sewer",
+  "seed": -1710769764322093145,
+  "slot": 62,
+  "entranceX": 4720,
+  "entranceY": 10517,
+  "origin": "city:arelmoor"
+}

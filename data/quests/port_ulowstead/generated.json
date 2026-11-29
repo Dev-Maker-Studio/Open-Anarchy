@@ -1,0 +1,127 @@
+{
+  "area": "port_ulowstead",
+  "seed": -3245722685237027085,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_ulowstead_port_master_shark",
+      "name": "Shark off the Islands (Port Ulowstead)",
+      "area": "port_ulowstead",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Ulowstead wants 75 raw shark from the islands.",
+      "intro": [
+        "The cooks want raw shark, and the sharks keep to the island shores.",
+        "Sail out, gather 75 raw shark and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 75,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "port_ulowstead_port_master_ranarr",
+      "name": "Ranarr for the Apothecaries (Port Ulowstead)",
+      "area": "port_ulowstead",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Ulowstead wants 90 grimy ranarr from the islands.",
+      "intro": [
+        "The apothecaries inland pay well for grimy ranarr, and it only grows wild on the islands out there.",
+        "Sail out, gather 90 grimy ranarr and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 90,
+          "item": "unidentified_ranarr"
+        }
+      ]
+    },
+    {
+      "id": "port_ulowstead_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Ulowstead)",
+      "area": "port_ulowstead",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Ulowstead wants 45 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 45 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 45,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    },
+    {
+      "id": "port_ulowstead_port_master_kwuarm",
+      "name": "The Kwuarm Order (Port Ulowstead)",
+      "area": "port_ulowstead",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Ulowstead wants 45 grimy kwuarm from the islands.",
+      "intro": [
+        "A herbalist has a standing order for grimy kwuarm. Only some of the islands grow it, so you will have to look.",
+        "Sail out, gather 45 grimy kwuarm and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 45,
+          "item": "unidentified_kwuarm"
+        }
+      ]
+    }
+  ]
+}

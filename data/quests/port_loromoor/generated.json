@@ -1,0 +1,127 @@
+{
+  "area": "port_loromoor",
+  "seed": 2384898706245368992,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_loromoor_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Loromoor)",
+      "area": "port_loromoor",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Loromoor wants 43 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 43 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 43,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    },
+    {
+      "id": "port_loromoor_port_master_ranarr",
+      "name": "Ranarr for the Apothecaries (Port Loromoor)",
+      "area": "port_loromoor",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Loromoor wants 86 grimy ranarr from the islands.",
+      "intro": [
+        "The apothecaries inland pay well for grimy ranarr, and it only grows wild on the islands out there.",
+        "Sail out, gather 86 grimy ranarr and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 86,
+          "item": "unidentified_ranarr"
+        }
+      ]
+    },
+    {
+      "id": "port_loromoor_port_master_kwuarm",
+      "name": "The Kwuarm Order (Port Loromoor)",
+      "area": "port_loromoor",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Loromoor wants 43 grimy kwuarm from the islands.",
+      "intro": [
+        "A herbalist has a standing order for grimy kwuarm. Only some of the islands grow it, so you will have to look.",
+        "Sail out, gather 43 grimy kwuarm and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 43,
+          "item": "unidentified_kwuarm"
+        }
+      ]
+    },
+    {
+      "id": "port_loromoor_port_master_shark",
+      "name": "Shark off the Islands (Port Loromoor)",
+      "area": "port_loromoor",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Loromoor wants 72 raw shark from the islands.",
+      "intro": [
+        "The cooks want raw shark, and the sharks keep to the island shores.",
+        "Sail out, gather 72 raw shark and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 72,
+          "item": "raw_shark"
+        }
+      ]
+    }
+  ]
+}

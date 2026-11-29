@@ -1,0 +1,10 @@
+{
+  "id": "weneldale",
+  "name": "Weneldale Sewers",
+  "theme": "sewer",
+  "seed": 5564444026569309083,
+  "slot": 139,
+  "entranceX": 2759,
+  "entranceY": 11231,
+  "origin": "city:weneldale"
+}

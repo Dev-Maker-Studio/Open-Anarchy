@@ -1,0 +1,1041 @@
+{
+  "area": "garagate",
+  "seed": 5764570,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "garagate_banker_cull",
+      "name": "Trouble with Skeletons",
+      "area": "garagate",
+      "giver": "banker",
+      "length": "short",
+      "summary": "The banker wants the skeleton near Garagate thinned out.",
+      "intro": [
+        "The skeleton beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 81 of them close to Garagate and I will make it worth your while."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "skeleton",
+          "amount": 81,
+          "where": {
+            "area": "garagate",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "garagate_realtor_stock",
+      "name": "Short on Magic Logs",
+      "area": "garagate",
+      "giver": "realtor",
+      "length": "short",
+      "summary": "The realtor of Garagate has run out of magic logs.",
+      "intro": [
+        "My stores are bare. I need 97 magic logs and nobody in Garagate has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 97,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "garagate_general_store_parcel",
+      "name": "A Parcel for the Master Farmer Seeds Keeper",
+      "area": "garagate",
+      "giver": "general_store",
+      "length": "short",
+      "summary": "Carry a parcel across Garagate to the master farmer seeds keeper.",
+      "intro": [
+        "This should have gone to the master farmer seeds keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "garagate",
+            "giver": "master_farmer_seeds"
+          },
+          "lines": [
+            "player: A delivery from the general store keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garagate_potion_ingredients_word",
+      "name": "Word to the Magic Shop Keeper",
+      "area": "garagate",
+      "giver": "potion_ingredients",
+      "length": "short",
+      "summary": "Call on the magic shop keeper of Garagate and bring back their answer.",
+      "intro": [
+        "I need an answer from the magic shop keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "garagate",
+            "giver": "magic_shop"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "garagate",
+            "giver": "magic_shop"
+          },
+          "lines": [
+            "player: The potion ingredients keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garagate_rare_ingredients_scout",
+      "name": "Eyes on the Garagate Sewers",
+      "area": "garagate",
+      "giver": "rare_ingredients",
+      "length": "short",
+      "summary": "Climb down into Garagate Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Garagate Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "garagate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "garagate_exotic_ingredients_cull",
+      "name": "Trouble with Skeletons (Exotic Ingredients Keeper)",
+      "area": "garagate",
+      "giver": "exotic_ingredients",
+      "length": "short",
+      "summary": "The exotic ingredients keeper wants the skeleton near Garagate thinned out.",
+      "intro": [
+        "The skeleton beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 81 of them close to Garagate and I will make it worth your while."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "skeleton",
+          "amount": 81,
+          "where": {
+            "area": "garagate",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "garagate_master_farmer_seeds_stock",
+      "name": "Short on Magic Logs (Master Farmer Seeds Keeper)",
+      "area": "garagate",
+      "giver": "master_farmer_seeds",
+      "length": "short",
+      "summary": "The master farmer seeds keeper of Garagate has run out of magic logs.",
+      "intro": [
+        "My stores are bare. I need 97 magic logs and nobody in Garagate has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 97,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "garagate_master_farmer_herb_seeds_parcel",
+      "name": "A Parcel for the Potion Ingredients Keeper",
+      "area": "garagate",
+      "giver": "master_farmer_herb_seeds",
+      "length": "short",
+      "summary": "Carry a parcel across Garagate to the potion ingredients keeper.",
+      "intro": [
+        "This should have gone to the potion ingredients keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "garagate",
+            "giver": "potion_ingredients"
+          },
+          "lines": [
+            "player: A delivery from the master farmer herb seeds keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garagate_banker_sweep",
+      "name": "Sweeping the Garagate Sewers",
+      "area": "garagate",
+      "giver": "banker",
+      "length": "medium",
+      "summary": "Clear giant rat out of Garagate Sewers and tell the potion ingredients keeper.",
+      "intro": [
+        "Garagate Sewers is crawling with giant rat, and they come up through the drains.",
+        "Go down, kill 130 of them, then let the potion ingredients keeper know their cellar is safe."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Both done? Garagate owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "garagate"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant rat",
+          "amount": 130,
+          "where": {
+            "dungeon": "garagate"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "garagate",
+            "giver": "potion_ingredients"
+          },
+          "lines": [
+            "player: Garagate Sewers is clearer than it was. 130 giant rat fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garagate_realtor_supply",
+      "name": "Supply Run to Naremere",
+      "area": "garagate",
+      "giver": "realtor",
+      "length": "medium",
+      "summary": "Gather magic logs for the realtor, then carry a shipment to Naremere.",
+      "intro": [
+        "I have an order from Naremere and nothing to fill it with.",
+        "Bring me 97 magic logs, then take the packed shipment to the realtor there and do some business while you are in town."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 97,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "naremere",
+            "giver": "realtor"
+          },
+          "lines": [
+            "player: Goods from the realtor in Garagate.",
+            "From Garagate? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "naremere",
+            "giver": "realtor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "garagate_general_store_hunt",
+      "name": "The Long Hunt",
+      "area": "garagate",
+      "giver": "general_store",
+      "length": "medium",
+      "summary": "Hunt the creatures around Garagate and bring back raw shark.",
+      "intro": [
+        "The wilds around Garagate need a firm hand. Start with 81 zombie outside the walls, then 130 giant spider down in Garagate Sewers.",
+        "When that is done, bring me 81 raw shark to show for it."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "zombie",
+          "amount": 81,
+          "where": {
+            "area": "garagate",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 130,
+          "where": {
+            "dungeon": "garagate"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 81,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "garagate_potion_ingredients_council",
+      "name": "Votes for the Council",
+      "area": "garagate",
+      "giver": "potion_ingredients",
+      "length": "medium",
+      "summary": "Gather support around Garagate for the potion ingredients keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the staff shop keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "garagate",
+            "giver": "staff_shop"
+          },
+          "lines": [
+            "player: The potion ingredients keeper asks whether you will stand with them at the next council.",
+            "I will, if the master farmer herb seeds keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "garagate",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: A sealed note, from the staff shop keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "garagate",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "garagate_rare_ingredients_sweep",
+      "name": "Sweeping the Garagate Sewers (Rare Ingredients Keeper)",
+      "area": "garagate",
+      "giver": "rare_ingredients",
+      "length": "medium",
+      "summary": "Clear giant rat out of Garagate Sewers and tell the exotic ingredients keeper.",
+      "intro": [
+        "Garagate Sewers is crawling with giant rat, and they come up through the drains.",
+        "Go down, kill 130 of them, then let the exotic ingredients keeper know their cellar is safe."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Both done? Garagate owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "garagate"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant rat",
+          "amount": 130,
+          "where": {
+            "dungeon": "garagate"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "garagate",
+            "giver": "exotic_ingredients"
+          },
+          "lines": [
+            "player: Garagate Sewers is clearer than it was. 130 giant rat fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garagate_exotic_ingredients_supply",
+      "name": "Supply Run to Naremere (Exotic Ingredients Keeper)",
+      "area": "garagate",
+      "giver": "exotic_ingredients",
+      "length": "medium",
+      "summary": "Gather magic logs for the exotic ingredients keeper, then carry a shipment to Naremere.",
+      "intro": [
+        "I have an order from Naremere and nothing to fill it with.",
+        "Bring me 97 magic logs, then take the packed shipment to the exotic ingredients keeper there and do some business while you are in town."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 97,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "naremere",
+            "giver": "exotic_ingredients"
+          },
+          "lines": [
+            "player: Goods from the exotic ingredients keeper in Garagate.",
+            "From Garagate? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "naremere",
+            "giver": "exotic_ingredients"
+          }
+        }
+      ]
+    },
+    {
+      "id": "garagate_master_farmer_seeds_hunt",
+      "name": "The Long Hunt (Master Farmer Seeds Keeper)",
+      "area": "garagate",
+      "giver": "master_farmer_seeds",
+      "length": "medium",
+      "summary": "Hunt the creatures around Garagate and bring back raw shark.",
+      "intro": [
+        "The wilds around Garagate need a firm hand. Start with 81 zombie outside the walls, then 130 pyrefiend down in Garagate Sewers.",
+        "When that is done, bring me 81 raw shark to show for it."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "zombie",
+          "amount": 81,
+          "where": {
+            "area": "garagate",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "pyrefiend",
+          "amount": 130,
+          "where": {
+            "dungeon": "garagate"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 81,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "garagate_master_farmer_herb_seeds_council",
+      "name": "Votes for the Council (Master Farmer Herb Seeds Keeper)",
+      "area": "garagate",
+      "giver": "master_farmer_herb_seeds",
+      "length": "medium",
+      "summary": "Gather support around Garagate for the master farmer herb seeds keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the exotic ingredients keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "garagate",
+            "giver": "exotic_ingredients"
+          },
+          "lines": [
+            "player: The master farmer herb seeds keeper asks whether you will stand with them at the next council.",
+            "I will, if the general store keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "garagate",
+            "giver": "general_store"
+          },
+          "lines": [
+            "player: A sealed note, from the exotic ingredients keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "garagate",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "garagate_banker_expedition",
+      "name": "The Fall of the Pyre Baron",
+      "area": "garagate",
+      "giver": "banker",
+      "length": "long",
+      "summary": "March on Sunken Bastion, break its creatures and bring down The Pyre Baron.",
+      "intro": [
+        "Sunken Bastion has stood against Garagate for too long. The Pyre Baron sits at the bottom of it.",
+        "Learn what you can from the armour shop keeper, fight your way through 194 skeleton and end The Pyre Baron.",
+        "Bring 81 raw shark back so the town can rebuild."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "garagate_banker_cull"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "garagate",
+            "giver": "armour_shop"
+          },
+          "lines": [
+            "player: What do you know of Sunken Bastion?",
+            "Only that those who go in come back thin and quiet. The Pyre Baron rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "desert"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "skeleton",
+          "amount": 194,
+          "where": {
+            "dungeon": "desert"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "desert"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 81,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "naremere",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Word from Garagate: The Pyre Baron is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garagate_potion_ingredients_route",
+      "name": "The Garagate Trade Route",
+      "area": "garagate",
+      "giver": "potion_ingredients",
+      "length": "long",
+      "summary": "Open a trade route between Garagate and Naremere.",
+      "intro": [
+        "I mean to open a trade route to Naremere. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 194 zombie near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the banker underwrite the venture."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "garagate_potion_ingredients_word"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "naremere",
+            "giver": "potion_ingredients"
+          },
+          "lines": [
+            "player: A contract from the potion ingredients keeper in Garagate.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "naremere",
+            "giver": "potion_ingredients"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "zombie",
+          "amount": 194,
+          "where": {
+            "area": "garagate",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 20
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "garagate",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The route to Naremere is open and the contract is signed.",
+            "Then I will underwrite it. Garagate has not had news this good in years."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garagate_master_farmer_seeds_nest",
+      "name": "The Thing Beneath Garagate",
+      "area": "garagate",
+      "giver": "master_farmer_seeds",
+      "length": "long",
+      "summary": "Find what rules Garagate Sewers, weaken its nest and destroy The Plague Warden.",
+      "intro": [
+        "Something rules Garagate Sewers and it is getting stronger. I want it gone.",
+        "Ask the potion ingredients keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "I felt the ground go still. Garagate is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "garagate_master_farmer_seeds_stock"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "fishing",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "garagate",
+            "giver": "potion_ingredients"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Plague Warden."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "garagate"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "giant rat",
+          "amount": 194,
+          "where": {
+            "dungeon": "garagate"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 81,
+          "item": "raw_shark"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "garagate"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "garagate",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Plague Warden is dead. Garagate Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garagate_realtor_expedition",
+      "name": "The Fall of the Pyre Baron (Realtor)",
+      "area": "garagate",
+      "giver": "realtor",
+      "length": "long",
+      "summary": "March on Sunken Bastion, break its creatures and bring down The Pyre Baron.",
+      "intro": [
+        "Sunken Bastion has stood against Garagate for too long. The Pyre Baron sits at the bottom of it.",
+        "Learn what you can from the potion ingredients keeper, fight your way through 194 ghost and end The Pyre Baron.",
+        "Bring 97 magic logs back so the town can rebuild."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "garagate_realtor_stock"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "garagate",
+            "giver": "potion_ingredients"
+          },
+          "lines": [
+            "player: What do you know of Sunken Bastion?",
+            "Only that those who go in come back thin and quiet. The Pyre Baron rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "desert"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "ghost",
+          "amount": 194,
+          "where": {
+            "dungeon": "desert"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "desert"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 97,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "naremere",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Word from Garagate: The Pyre Baron is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    }
+  ]
+}

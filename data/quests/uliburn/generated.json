@@ -1,0 +1,1042 @@
+{
+  "area": "uliburn",
+  "seed": 5764504,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "uliburn_banker_stock",
+      "name": "Short on Runite Ore",
+      "area": "uliburn",
+      "giver": "banker",
+      "length": "short",
+      "summary": "The banker of Uliburn has run out of runite ore.",
+      "intro": [
+        "My stores are bare. I need 53 runite ore and nobody in Uliburn has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 53,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "uliburn_realtor_parcel",
+      "name": "A Parcel for the Potion Ingredients Keeper",
+      "area": "uliburn",
+      "giver": "realtor",
+      "length": "short",
+      "summary": "Carry a parcel across Uliburn to the potion ingredients keeper.",
+      "intro": [
+        "This should have gone to the potion ingredients keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "ra3_package",
+          "to": {
+            "area": "uliburn",
+            "giver": "potion_ingredients"
+          },
+          "lines": [
+            "player: A delivery from the realtor.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uliburn_general_store_word",
+      "name": "Word to the Sword Shop Keeper",
+      "area": "uliburn",
+      "giver": "general_store",
+      "length": "short",
+      "summary": "Call on the sword shop keeper of Uliburn and bring back their answer.",
+      "intro": [
+        "I need an answer from the sword shop keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "uliburn",
+            "giver": "sword_shop"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "uliburn",
+            "giver": "sword_shop"
+          },
+          "lines": [
+            "player: The general store keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uliburn_potion_ingredients_scout",
+      "name": "Eyes on the Uliburn Sewers",
+      "area": "uliburn",
+      "giver": "potion_ingredients",
+      "length": "short",
+      "summary": "Climb down into Uliburn Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Uliburn Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "uliburn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uliburn_rare_ingredients_cull",
+      "name": "Trouble with Zombies",
+      "area": "uliburn",
+      "giver": "rare_ingredients",
+      "length": "short",
+      "summary": "The rare ingredients keeper wants the zombie near Uliburn thinned out.",
+      "intro": [
+        "The zombie beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 66 of them close to Uliburn and I will make it worth your while."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "zombie",
+          "amount": 66,
+          "where": {
+            "area": "uliburn",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "uliburn_exotic_ingredients_stock",
+      "name": "Short on Raw Shark",
+      "area": "uliburn",
+      "giver": "exotic_ingredients",
+      "length": "short",
+      "summary": "The exotic ingredients keeper of Uliburn has run out of raw shark.",
+      "intro": [
+        "My stores are bare. I need 66 raw shark and nobody in Uliburn has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 66,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "uliburn_master_farmer_seeds_parcel",
+      "name": "A Parcel for the General Store Keeper",
+      "area": "uliburn",
+      "giver": "master_farmer_seeds",
+      "length": "short",
+      "summary": "Carry a parcel across Uliburn to the general store keeper.",
+      "intro": [
+        "This should have gone to the general store keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "uliburn",
+            "giver": "general_store"
+          },
+          "lines": [
+            "player: A delivery from the master farmer seeds keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uliburn_master_farmer_herb_seeds_word",
+      "name": "Word to the Barber",
+      "area": "uliburn",
+      "giver": "master_farmer_herb_seeds",
+      "length": "short",
+      "summary": "Call on the barber of Uliburn and bring back their answer.",
+      "intro": [
+        "I need an answer from the barber and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "uliburn",
+            "giver": "barber"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "uliburn",
+            "giver": "barber"
+          },
+          "lines": [
+            "player: The master farmer herb seeds keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uliburn_banker_supply",
+      "name": "Supply Run to Wenestead",
+      "area": "uliburn",
+      "giver": "banker",
+      "length": "medium",
+      "summary": "Gather runite ore for the banker, then carry a shipment to Wenestead.",
+      "intro": [
+        "I have an order from Wenestead and nothing to fill it with.",
+        "Bring me 53 runite ore, then take the packed shipment to the banker there and do some business while you are in town."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "mining",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 53,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "wenestead",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Goods from the banker in Uliburn.",
+            "From Uliburn? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "wenestead",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uliburn_realtor_hunt",
+      "name": "The Long Hunt",
+      "area": "uliburn",
+      "giver": "realtor",
+      "length": "medium",
+      "summary": "Hunt the creatures around Uliburn and bring back raw shark.",
+      "intro": [
+        "The wilds around Uliburn need a firm hand. Start with 66 ghost outside the walls, then 106 bat down in Uliburn Sewers.",
+        "When that is done, bring me 66 raw shark to show for it."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "ghost",
+          "amount": 66,
+          "where": {
+            "area": "uliburn",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "bat",
+          "amount": 106,
+          "where": {
+            "dungeon": "uliburn"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 66,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "uliburn_general_store_council",
+      "name": "Votes for the Council",
+      "area": "uliburn",
+      "giver": "general_store",
+      "length": "medium",
+      "summary": "Gather support around Uliburn for the general store keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the clothes shop keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "uliburn",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: The general store keeper asks whether you will stand with them at the next council.",
+            "I will, if the banker does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "uliburn",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: A sealed note, from the clothes shop keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "uliburn",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uliburn_potion_ingredients_sweep",
+      "name": "Sweeping the Uliburn Sewers",
+      "area": "uliburn",
+      "giver": "potion_ingredients",
+      "length": "medium",
+      "summary": "Clear pyrefiend out of Uliburn Sewers and tell the archery shop keeper.",
+      "intro": [
+        "Uliburn Sewers is crawling with pyrefiend, and they come up through the drains.",
+        "Go down, kill 106 of them, then let the archery shop keeper know their cellar is safe."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Both done? Uliburn owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "uliburn"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "pyrefiend",
+          "amount": 106,
+          "where": {
+            "dungeon": "uliburn"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "uliburn",
+            "giver": "archery_shop"
+          },
+          "lines": [
+            "player: Uliburn Sewers is clearer than it was. 106 pyrefiend fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uliburn_rare_ingredients_supply",
+      "name": "Supply Run to Wenestead (Rare Ingredients Keeper)",
+      "area": "uliburn",
+      "giver": "rare_ingredients",
+      "length": "medium",
+      "summary": "Gather magic logs for the rare ingredients keeper, then carry a shipment to Wenestead.",
+      "intro": [
+        "I have an order from Wenestead and nothing to fill it with.",
+        "Bring me 79 magic logs, then take the packed shipment to the banker there and do some business while you are in town."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 79,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "wenestead",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Goods from the rare ingredients keeper in Uliburn.",
+            "From Uliburn? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "wenestead",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uliburn_exotic_ingredients_hunt",
+      "name": "The Long Hunt (Exotic Ingredients Keeper)",
+      "area": "uliburn",
+      "giver": "exotic_ingredients",
+      "length": "medium",
+      "summary": "Hunt the creatures around Uliburn and bring back raw shark.",
+      "intro": [
+        "The wilds around Uliburn need a firm hand. Start with 66 zombie outside the walls, then 106 pyrefiend down in Uliburn Sewers.",
+        "When that is done, bring me 66 raw shark to show for it."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "zombie",
+          "amount": 66,
+          "where": {
+            "area": "uliburn",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "pyrefiend",
+          "amount": 106,
+          "where": {
+            "dungeon": "uliburn"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 66,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "uliburn_master_farmer_seeds_council",
+      "name": "Votes for the Council (Master Farmer Seeds Keeper)",
+      "area": "uliburn",
+      "giver": "master_farmer_seeds",
+      "length": "medium",
+      "summary": "Gather support around Uliburn for the master farmer seeds keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the rare ingredients keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "uliburn",
+            "giver": "rare_ingredients"
+          },
+          "lines": [
+            "player: The master farmer seeds keeper asks whether you will stand with them at the next council.",
+            "I will, if the staff shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "uliburn",
+            "giver": "staff_shop"
+          },
+          "lines": [
+            "player: A sealed note, from the rare ingredients keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "uliburn",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uliburn_master_farmer_herb_seeds_sweep",
+      "name": "Sweeping the Uliburn Sewers (Master Farmer Herb Seeds Keeper)",
+      "area": "uliburn",
+      "giver": "master_farmer_herb_seeds",
+      "length": "medium",
+      "summary": "Clear giant spider out of Uliburn Sewers and tell the potion ingredients keeper.",
+      "intro": [
+        "Uliburn Sewers is crawling with giant spider, and they come up through the drains.",
+        "Go down, kill 106 of them, then let the potion ingredients keeper know their cellar is safe."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Both done? Uliburn owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "uliburn"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 106,
+          "where": {
+            "dungeon": "uliburn"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "uliburn",
+            "giver": "potion_ingredients"
+          },
+          "lines": [
+            "player: Uliburn Sewers is clearer than it was. 106 giant spider fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uliburn_realtor_route",
+      "name": "The Uliburn Trade Route",
+      "area": "uliburn",
+      "giver": "realtor",
+      "length": "long",
+      "summary": "Open a trade route between Uliburn and Wenestead.",
+      "intro": [
+        "I mean to open a trade route to Wenestead. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 158 ghost near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the banker underwrite the venture."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "uliburn_realtor_parcel"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "wenestead",
+            "giver": "realtor"
+          },
+          "lines": [
+            "player: A contract from the realtor in Uliburn.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "wenestead",
+            "giver": "realtor"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "ghost",
+          "amount": 158,
+          "where": {
+            "area": "uliburn",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 16
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "uliburn",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The route to Wenestead is open and the contract is signed.",
+            "Then I will underwrite it. Uliburn has not had news this good in years."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uliburn_rare_ingredients_nest",
+      "name": "The Thing Beneath Uliburn",
+      "area": "uliburn",
+      "giver": "rare_ingredients",
+      "length": "long",
+      "summary": "Find what rules Uliburn Sewers, weaken its nest and destroy The Rat King.",
+      "intro": [
+        "Something rules Uliburn Sewers and it is getting stronger. I want it gone.",
+        "Ask the clothes shop keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "I felt the ground go still. Uliburn is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "uliburn_rare_ingredients_cull"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "woodcutting",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "uliburn",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Rat King."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "uliburn"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "pyrefiend",
+          "amount": 158,
+          "where": {
+            "dungeon": "uliburn"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 79,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "uliburn"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "uliburn",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Rat King is dead. Uliburn Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uliburn_master_farmer_herb_seeds_expedition",
+      "name": "The Fall of the Fallen Warden",
+      "area": "uliburn",
+      "giver": "master_farmer_herb_seeds",
+      "length": "long",
+      "summary": "March on Ashen Redoubt, break its creatures and bring down The Fallen Warden.",
+      "intro": [
+        "Ashen Redoubt has stood against Uliburn for too long. The Fallen Warden sits at the bottom of it.",
+        "Learn what you can from the barber, fight your way through 158 zombie and end The Fallen Warden.",
+        "Bring 79 magic logs back so the town can rebuild."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "uliburn_master_farmer_herb_seeds_word"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "uliburn",
+            "giver": "barber"
+          },
+          "lines": [
+            "player: What do you know of Ashen Redoubt?",
+            "Only that those who go in come back thin and quiet. The Fallen Warden rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "wilderness"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "zombie",
+          "amount": 158,
+          "where": {
+            "dungeon": "wilderness"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "wilderness"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 79,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "wenestead",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Word from Uliburn: The Fallen Warden is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uliburn_general_store_route",
+      "name": "The Uliburn Trade Route (General Store Keeper)",
+      "area": "uliburn",
+      "giver": "general_store",
+      "length": "long",
+      "summary": "Open a trade route between Uliburn and Wenestead.",
+      "intro": [
+        "I mean to open a trade route to Wenestead. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 158 zombie near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the banker underwrite the venture."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "uliburn_general_store_word"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "wenestead",
+            "giver": "general_store"
+          },
+          "lines": [
+            "player: A contract from the general store keeper in Uliburn.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "wenestead",
+            "giver": "general_store"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "zombie",
+          "amount": 158,
+          "where": {
+            "area": "uliburn",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 16
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "uliburn",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The route to Wenestead is open and the contract is signed.",
+            "Then I will underwrite it. Uliburn has not had news this good in years."
+          ]
+        }
+      ]
+    }
+  ]
+}

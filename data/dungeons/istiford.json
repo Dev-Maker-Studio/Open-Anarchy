@@ -1,0 +1,10 @@
+{
+  "id": "istiford",
+  "name": "Istiford Sewers",
+  "theme": "sewer",
+  "seed": -8822051051231632508,
+  "slot": 39,
+  "entranceX": 9712,
+  "entranceY": 8922,
+  "origin": "city:istiford"
+}

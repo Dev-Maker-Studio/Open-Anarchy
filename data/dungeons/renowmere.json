@@ -1,0 +1,10 @@
+{
+  "id": "renowmere",
+  "name": "Renowmere Sewers",
+  "theme": "sewer",
+  "seed": 7192583324752787027,
+  "slot": 167,
+  "entranceX": 12629,
+  "entranceY": 5413,
+  "origin": "city:renowmere"
+}

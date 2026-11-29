@@ -1,0 +1,10 @@
+{
+  "id": "draarholt",
+  "name": "Draarholt Sewers",
+  "theme": "sewer",
+  "seed": -9035336249885313188,
+  "slot": 50,
+  "entranceX": 7175,
+  "entranceY": 10884,
+  "origin": "city:draarholt"
+}

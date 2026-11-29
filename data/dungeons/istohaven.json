@@ -1,0 +1,10 @@
+{
+  "id": "istohaven",
+  "name": "Istohaven Sewers",
+  "theme": "sewer",
+  "seed": -8636102058486083024,
+  "slot": 33,
+  "entranceX": 4696,
+  "entranceY": 5877,
+  "origin": "city:istohaven"
+}

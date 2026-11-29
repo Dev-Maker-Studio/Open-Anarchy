@@ -1,0 +1,10 @@
+{
+  "id": "coroburn",
+  "name": "Coroburn Sewers",
+  "theme": "sewer",
+  "seed": -4058358175891117481,
+  "slot": 31,
+  "entranceX": 9914,
+  "entranceY": 6919,
+  "origin": "city:coroburn"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "ulengate",
+  "name": "Ulengate Sewers",
+  "theme": "sewer",
+  "seed": 7716023017619119611,
+  "slot": 28,
+  "entranceX": 5059,
+  "entranceY": 7363,
+  "origin": "city:ulengate"
+}

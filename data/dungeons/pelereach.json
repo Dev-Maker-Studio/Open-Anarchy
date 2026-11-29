@@ -1,0 +1,10 @@
+{
+  "id": "pelereach",
+  "name": "Pelereach Sewers",
+  "theme": "sewer",
+  "seed": -8853670867845095628,
+  "slot": 185,
+  "entranceX": 1469,
+  "entranceY": 12641,
+  "origin": "city:pelereach"
+}

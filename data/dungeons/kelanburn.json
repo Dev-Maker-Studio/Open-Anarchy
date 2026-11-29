@@ -1,0 +1,10 @@
+{
+  "id": "kelanburn",
+  "name": "Kelanburn Sewers",
+  "theme": "sewer",
+  "seed": 1758003152064020546,
+  "slot": 140,
+  "entranceX": 2173,
+  "entranceY": 10447,
+  "origin": "city:kelanburn"
+}

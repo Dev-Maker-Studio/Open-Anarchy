@@ -1,0 +1,10 @@
+{
+  "id": "vararhaven",
+  "name": "Vararhaven Sewers",
+  "theme": "sewer",
+  "seed": -2074976057558615852,
+  "slot": 51,
+  "entranceX": 7904,
+  "entranceY": 11331,
+  "origin": "city:vararhaven"
+}

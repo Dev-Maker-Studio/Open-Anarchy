@@ -1,0 +1,10 @@
+{
+  "id": "renowstead",
+  "name": "Renowstead Sewers",
+  "theme": "sewer",
+  "seed": 5847110058861825503,
+  "slot": 38,
+  "entranceX": 9211,
+  "entranceY": 5270,
+  "origin": "city:renowstead"
+}

@@ -1,0 +1,127 @@
+{
+  "area": "port_aranwick",
+  "seed": -3997945784881708967,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_aranwick_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Aranwick)",
+      "area": "port_aranwick",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Aranwick wants 48 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 48 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 48,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    },
+    {
+      "id": "port_aranwick_port_master_maple",
+      "name": "Island Maple (Port Aranwick)",
+      "area": "port_aranwick",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Aranwick wants 128 maple logs from the islands.",
+      "intro": [
+        "The shipwright swears by island maple. Cut some out there and bring the logs back.",
+        "Sail out, gather 128 maple logs and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 128,
+          "item": "maple_logs"
+        }
+      ]
+    },
+    {
+      "id": "port_aranwick_port_master_shark",
+      "name": "Shark off the Islands (Port Aranwick)",
+      "area": "port_aranwick",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Aranwick wants 80 raw shark from the islands.",
+      "intro": [
+        "The cooks want raw shark, and the sharks keep to the island shores.",
+        "Sail out, gather 80 raw shark and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 80,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "port_aranwick_port_master_ranarr",
+      "name": "Ranarr for the Apothecaries (Port Aranwick)",
+      "area": "port_aranwick",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Aranwick wants 96 grimy ranarr from the islands.",
+      "intro": [
+        "The apothecaries inland pay well for grimy ranarr, and it only grows wild on the islands out there.",
+        "Sail out, gather 96 grimy ranarr and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 96,
+          "item": "unidentified_ranarr"
+        }
+      ]
+    }
+  ]
+}

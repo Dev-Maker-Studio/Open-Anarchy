@@ -1,0 +1,10 @@
+{
+  "id": "ulelford",
+  "name": "Ulelford Sewers",
+  "theme": "sewer",
+  "seed": 5072518428914736972,
+  "slot": 108,
+  "entranceX": 8006,
+  "entranceY": 12855,
+  "origin": "city:ulelford"
+}

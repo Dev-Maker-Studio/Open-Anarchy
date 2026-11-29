@@ -1,0 +1,10 @@
+{
+  "id": "corelreach",
+  "name": "Corelreach Sewers",
+  "theme": "sewer",
+  "seed": 2228610646409274621,
+  "slot": 111,
+  "entranceX": 8920,
+  "entranceY": 13778,
+  "origin": "city:corelreach"
+}

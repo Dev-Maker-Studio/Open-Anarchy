@@ -1,0 +1,10 @@
+{
+  "id": "orustead",
+  "name": "Orustead Sewers",
+  "theme": "sewer",
+  "seed": 7858585038405177586,
+  "slot": 136,
+  "entranceX": 5195,
+  "entranceY": 12292,
+  "origin": "city:orustead"
+}

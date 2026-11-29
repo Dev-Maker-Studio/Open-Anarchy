@@ -1,0 +1,10 @@
+{
+  "id": "halowmere",
+  "name": "Halowmere Sewers",
+  "theme": "sewer",
+  "seed": 5224509365102839191,
+  "slot": 128,
+  "entranceX": 1796,
+  "entranceY": 4697,
+  "origin": "city:halowmere"
+}

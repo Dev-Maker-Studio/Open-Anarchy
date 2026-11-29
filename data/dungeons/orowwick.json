@@ -1,0 +1,10 @@
+{
+  "id": "orowwick",
+  "name": "Orowwick Sewers",
+  "theme": "sewer",
+  "seed": -126086966108918865,
+  "slot": 48,
+  "entranceX": 4296,
+  "entranceY": 6570,
+  "origin": "city:orowwick"
+}

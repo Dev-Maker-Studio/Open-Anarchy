@@ -1,0 +1,10 @@
+{
+  "id": "pelumere",
+  "name": "Pelumere Sewers",
+  "theme": "sewer",
+  "seed": 6023988137035895742,
+  "slot": 32,
+  "entranceX": 10419,
+  "entranceY": 6448,
+  "origin": "city:pelumere"
+}

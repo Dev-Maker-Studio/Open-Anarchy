@@ -1,0 +1,10 @@
+{
+  "id": "ulanford",
+  "name": "Ulanford Sewers",
+  "theme": "sewer",
+  "seed": 1350696484542092240,
+  "slot": 200,
+  "entranceX": 4347,
+  "entranceY": 14316,
+  "origin": "city:ulanford"
+}

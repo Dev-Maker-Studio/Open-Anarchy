@@ -1,0 +1,10 @@
+{
+  "id": "elustead",
+  "name": "Elustead Sewers",
+  "theme": "sewer",
+  "seed": -7362044023602631748,
+  "slot": 80,
+  "entranceX": 7252,
+  "entranceY": 12874,
+  "origin": "city:elustead"
+}

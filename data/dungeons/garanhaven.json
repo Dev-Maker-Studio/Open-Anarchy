@@ -1,0 +1,10 @@
+{
+  "id": "garanhaven",
+  "name": "Garanhaven Sewers",
+  "theme": "sewer",
+  "seed": 6269244946585239221,
+  "slot": 152,
+  "entranceX": 901,
+  "entranceY": 8783,
+  "origin": "city:garanhaven"
+}

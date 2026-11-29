@@ -1,0 +1,10 @@
+{
+  "id": "draihaven",
+  "name": "Draihaven Sewers",
+  "theme": "sewer",
+  "seed": 8958386149806858782,
+  "slot": 74,
+  "entranceX": 4140,
+  "entranceY": 8210,
+  "origin": "city:draihaven"
+}

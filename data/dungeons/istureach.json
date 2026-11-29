@@ -1,0 +1,10 @@
+{
+  "id": "istureach",
+  "name": "Istureach Sewers",
+  "theme": "sewer",
+  "seed": -1376032477115849130,
+  "slot": 134,
+  "entranceX": 8327,
+  "entranceY": 2409,
+  "origin": "city:istureach"
+}

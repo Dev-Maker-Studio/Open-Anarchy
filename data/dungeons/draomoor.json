@@ -1,0 +1,10 @@
+{
+  "id": "draomoor",
+  "name": "Draomoor Sewers",
+  "theme": "sewer",
+  "seed": 8349484847559227739,
+  "slot": 61,
+  "entranceX": 8020,
+  "entranceY": 3886,
+  "origin": "city:draomoor"
+}

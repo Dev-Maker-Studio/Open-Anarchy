@@ -1,0 +1,10 @@
+{
+  "id": "yaromere",
+  "name": "Yaromere Sewers",
+  "theme": "sewer",
+  "seed": -7177905466748280913,
+  "slot": 145,
+  "entranceX": 12563,
+  "entranceY": 10419,
+  "origin": "city:yaromere"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "naranhollow",
+  "name": "Naranhollow Sewers",
+  "theme": "sewer",
+  "seed": 366408425132553948,
+  "slot": 162,
+  "entranceX": 13271,
+  "entranceY": 11583,
+  "origin": "city:naranhollow"
+}

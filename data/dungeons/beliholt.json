@@ -1,0 +1,10 @@
+{
+  "id": "beliholt",
+  "name": "Beliholt Sewers",
+  "theme": "sewer",
+  "seed": -6962319863474013355,
+  "slot": 47,
+  "entranceX": 5732,
+  "entranceY": 5118,
+  "origin": "city:beliholt"
+}

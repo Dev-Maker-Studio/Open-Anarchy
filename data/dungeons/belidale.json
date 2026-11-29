@@ -1,0 +1,10 @@
+{
+  "id": "belidale",
+  "name": "Belidale Sewers",
+  "theme": "sewer",
+  "seed": -7834705805370532404,
+  "slot": 77,
+  "entranceX": 8641,
+  "entranceY": 10933,
+  "origin": "city:belidale"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "fenargate",
+  "name": "Fenargate Sewers",
+  "theme": "sewer",
+  "seed": 1324274740710261746,
+  "slot": 43,
+  "entranceX": 9970,
+  "entranceY": 7909,
+  "origin": "city:fenargate"
+}

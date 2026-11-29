@@ -1,0 +1,10 @@
+{
+  "id": "halanwick",
+  "name": "Halanwick Sewers",
+  "theme": "sewer",
+  "seed": 8689695017857093185,
+  "slot": 57,
+  "entranceX": 11865,
+  "entranceY": 7289,
+  "origin": "city:halanwick"
+}

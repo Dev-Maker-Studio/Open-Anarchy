@@ -1,0 +1,10 @@
+{
+  "id": "feniburn",
+  "name": "Feniburn Sewers",
+  "theme": "sewer",
+  "seed": -2971928666535990197,
+  "slot": 88,
+  "entranceX": 12998,
+  "entranceY": 7434,
+  "origin": "city:feniburn"
+}

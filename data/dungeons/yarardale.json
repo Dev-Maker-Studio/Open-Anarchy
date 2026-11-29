@@ -1,0 +1,10 @@
+{
+  "id": "yarardale",
+  "name": "Yarardale Sewers",
+  "theme": "sewer",
+  "seed": -5553563900524481300,
+  "slot": 78,
+  "entranceX": 9011,
+  "entranceY": 12383,
+  "origin": "city:yarardale"
+}

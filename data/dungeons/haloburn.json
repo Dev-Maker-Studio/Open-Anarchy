@@ -1,0 +1,10 @@
+{
+  "id": "haloburn",
+  "name": "Haloburn Sewers",
+  "theme": "sewer",
+  "seed": 6603977774070478078,
+  "slot": 137,
+  "entranceX": 4365,
+  "entranceY": 12501,
+  "origin": "city:haloburn"
+}

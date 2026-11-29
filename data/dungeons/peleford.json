@@ -1,0 +1,10 @@
+{
+  "id": "peleford",
+  "name": "Peleford Sewers",
+  "theme": "sewer",
+  "seed": -7695422003419516842,
+  "slot": 94,
+  "entranceX": 8944,
+  "entranceY": 3848,
+  "origin": "city:peleford"
+}

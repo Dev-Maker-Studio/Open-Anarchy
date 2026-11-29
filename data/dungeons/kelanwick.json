@@ -1,0 +1,10 @@
+{
+  "id": "kelanwick",
+  "name": "Kelanwick Sewers",
+  "theme": "sewer",
+  "seed": -2729556196770903514,
+  "slot": 110,
+  "entranceX": 10100,
+  "entranceY": 12415,
+  "origin": "city:kelanwick"
+}

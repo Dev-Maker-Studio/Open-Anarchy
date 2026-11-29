@@ -1,0 +1,10 @@
+{
+  "id": "orereach",
+  "name": "Orereach Sewers",
+  "theme": "sewer",
+  "seed": -7829341261743898467,
+  "slot": 198,
+  "entranceX": 9438,
+  "entranceY": 14277,
+  "origin": "city:orereach"
+}

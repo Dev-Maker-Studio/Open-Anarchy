@@ -1,0 +1,10 @@
+{
+  "id": "wenaburn",
+  "name": "Wenaburn Sewers",
+  "theme": "sewer",
+  "seed": 3365800365912010310,
+  "slot": 130,
+  "entranceX": 1017,
+  "entranceY": 7479,
+  "origin": "city:wenaburn"
+}

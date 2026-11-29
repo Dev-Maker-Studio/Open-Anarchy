@@ -1,0 +1,1041 @@
+{
+  "area": "coriholt",
+  "seed": 5764542,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "coriholt_banker_cull",
+      "name": "Trouble with Black Bears",
+      "area": "coriholt",
+      "giver": "banker",
+      "length": "short",
+      "summary": "The banker wants the black bear near Coriholt thinned out.",
+      "intro": [
+        "The black bear beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 70 of them close to Coriholt and I will make it worth your while."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "black bear",
+          "amount": 70,
+          "where": {
+            "area": "coriholt",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "coriholt_realtor_stock",
+      "name": "Short on Magic Logs",
+      "area": "coriholt",
+      "giver": "realtor",
+      "length": "short",
+      "summary": "The realtor of Coriholt has run out of magic logs.",
+      "intro": [
+        "My stores are bare. I need 84 magic logs and nobody in Coriholt has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 84,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "coriholt_general_store_parcel",
+      "name": "A Parcel for the Rare Ingredients Keeper",
+      "area": "coriholt",
+      "giver": "general_store",
+      "length": "short",
+      "summary": "Carry a parcel across Coriholt to the rare ingredients keeper.",
+      "intro": [
+        "This should have gone to the rare ingredients keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "coriholt",
+            "giver": "rare_ingredients"
+          },
+          "lines": [
+            "player: A delivery from the general store keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coriholt_potion_ingredients_word",
+      "name": "Word to the Clothes Shop Keeper",
+      "area": "coriholt",
+      "giver": "potion_ingredients",
+      "length": "short",
+      "summary": "Call on the clothes shop keeper of Coriholt and bring back their answer.",
+      "intro": [
+        "I need an answer from the clothes shop keeper and I would rather not shout it across the street.",
+        "Call on them as a customer, then ask how our accounts stand."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Balanced? Then I can sleep tonight. My thanks."
+      ],
+      "rewards": {},
+      "steps": [
+        {
+          "id": "s1",
+          "type": "service",
+          "to": {
+            "area": "coriholt",
+            "giver": "clothes_shop"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "talk",
+          "to": {
+            "area": "coriholt",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: The potion ingredients keeper sent me to ask after the ledgers.",
+            "Tell them the figures balance, for once. There is nothing owed between us this season."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coriholt_rare_ingredients_scout",
+      "name": "Eyes on the Coriholt Sewers",
+      "area": "coriholt",
+      "giver": "rare_ingredients",
+      "length": "short",
+      "summary": "Climb down into Coriholt Sewers and report what you see.",
+      "intro": [
+        "Something has been scratching under the streets at night. It comes from Coriholt Sewers.",
+        "Go down the entrance, take a look around and come back in one piece."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "So it is as bad as I feared. Thank you for looking, that took nerve."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "coriholt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coriholt_exotic_ingredients_cull",
+      "name": "Trouble with Black Bears (Exotic Ingredients Keeper)",
+      "area": "coriholt",
+      "giver": "exotic_ingredients",
+      "length": "short",
+      "summary": "The exotic ingredients keeper wants the black bear near Coriholt thinned out.",
+      "intro": [
+        "The black bear beyond the walls grow bolder every week. Customers will not walk the road.",
+        "Put down 70 of them close to Coriholt and I will make it worth your while."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "The road is quieter already. Here, as promised."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "black bear",
+          "amount": 70,
+          "where": {
+            "area": "coriholt",
+            "radius": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "coriholt_master_farmer_seeds_stock",
+      "name": "Short on Raw Shark",
+      "area": "coriholt",
+      "giver": "master_farmer_seeds",
+      "length": "short",
+      "summary": "The master farmer seeds keeper of Coriholt has run out of raw shark.",
+      "intro": [
+        "My stores are bare. I need 70 raw shark and nobody in Coriholt has any to spare.",
+        "Bring them to me, however you come by them."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "That will keep me going for a good while. Take this for your trouble."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 70,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "coriholt_master_farmer_herb_seeds_parcel",
+      "name": "A Parcel for the Clothes Shop Keeper",
+      "area": "coriholt",
+      "giver": "master_farmer_herb_seeds",
+      "length": "short",
+      "summary": "Carry a parcel across Coriholt to the clothes shop keeper.",
+      "intro": [
+        "This should have gone to the clothes shop keeper days ago and I cannot leave my post.",
+        "Take it over for me and come back when it is done."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Delivered and settled? Good. Here is something for the legwork."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "coriholt",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: A delivery from the master farmer herb seeds keeper.",
+            "At last. I had begun to think it lost. Tell them the account is settled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coriholt_banker_sweep",
+      "name": "Sweeping the Coriholt Sewers",
+      "area": "coriholt",
+      "giver": "banker",
+      "length": "medium",
+      "summary": "Clear giant spider out of Coriholt Sewers and tell the master farmer herb seeds keeper.",
+      "intro": [
+        "Coriholt Sewers is crawling with giant spider, and they come up through the drains.",
+        "Go down, kill 112 of them, then let the master farmer herb seeds keeper know their cellar is safe."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Both done? Coriholt owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "coriholt"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 112,
+          "where": {
+            "dungeon": "coriholt"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "coriholt",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: Coriholt Sewers is clearer than it was. 112 giant spider fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coriholt_realtor_supply",
+      "name": "Supply Run to Feniburn",
+      "area": "coriholt",
+      "giver": "realtor",
+      "length": "medium",
+      "summary": "Gather runite ore for the realtor, then carry a shipment to Feniburn.",
+      "intro": [
+        "I have an order from Feniburn and nothing to fill it with.",
+        "Bring me 56 runite ore, then take the packed shipment to the realtor there and do some business while you are in town."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "mining",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 56,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "feniburn",
+            "giver": "realtor"
+          },
+          "lines": [
+            "player: Goods from the realtor in Coriholt.",
+            "From Coriholt? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "feniburn",
+            "giver": "realtor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coriholt_general_store_hunt",
+      "name": "The Long Hunt",
+      "area": "coriholt",
+      "giver": "general_store",
+      "length": "medium",
+      "summary": "Hunt the creatures around Coriholt and bring back runite ore.",
+      "intro": [
+        "The wilds around Coriholt need a firm hand. Start with 70 spider outside the walls, then 112 snake down in Coriholt Sewers.",
+        "When that is done, bring me 56 runite ore to show for it."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "spider",
+          "amount": 70,
+          "where": {
+            "area": "coriholt",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "snake",
+          "amount": 112,
+          "where": {
+            "dungeon": "coriholt"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 56,
+          "item": "runite_ore"
+        }
+      ]
+    },
+    {
+      "id": "coriholt_potion_ingredients_council",
+      "name": "Votes for the Council",
+      "area": "coriholt",
+      "giver": "potion_ingredients",
+      "length": "medium",
+      "summary": "Gather support around Coriholt for the potion ingredients keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the realtor, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "coriholt",
+            "giver": "realtor"
+          },
+          "lines": [
+            "player: The potion ingredients keeper asks whether you will stand with them at the next council.",
+            "I will, if the banker does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "coriholt",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: A sealed note, from the realtor.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "coriholt",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coriholt_rare_ingredients_sweep",
+      "name": "Sweeping the Coriholt Sewers (Rare Ingredients Keeper)",
+      "area": "coriholt",
+      "giver": "rare_ingredients",
+      "length": "medium",
+      "summary": "Clear snake out of Coriholt Sewers and tell the clothes shop keeper.",
+      "intro": [
+        "Coriholt Sewers is crawling with snake, and they come up through the drains.",
+        "Go down, kill 112 of them, then let the clothes shop keeper know their cellar is safe."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Both done? Coriholt owes you more than I can pay, but take this."
+      ],
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "visit",
+          "place": {
+            "dungeon": "coriholt"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "snake",
+          "amount": 112,
+          "where": {
+            "dungeon": "coriholt"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "talk",
+          "to": {
+            "area": "coriholt",
+            "giver": "clothes_shop"
+          },
+          "lines": [
+            "player: Coriholt Sewers is clearer than it was. 112 snake fewer.",
+            "Then the cellars on this street are safe a while longer. I will tell the others."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coriholt_exotic_ingredients_supply",
+      "name": "Supply Run to Feniburn (Exotic Ingredients Keeper)",
+      "area": "coriholt",
+      "giver": "exotic_ingredients",
+      "length": "medium",
+      "summary": "Gather runite ore for the exotic ingredients keeper, then carry a shipment to Feniburn.",
+      "intro": [
+        "I have an order from Feniburn and nothing to fill it with.",
+        "Bring me 56 runite ore, then take the packed shipment to the exotic ingredients keeper there and do some business while you are in town."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "They took the lot? Then we have a trade route. Your share, as agreed."
+      ],
+      "rewards": {
+        "xp": [
+          "mining",
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 56,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "feniburn",
+            "giver": "exotic_ingredients"
+          },
+          "lines": [
+            "player: Goods from the exotic ingredients keeper in Coriholt.",
+            "From Coriholt? Then the roads are open after all. Set it down there."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "feniburn",
+            "giver": "exotic_ingredients"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coriholt_master_farmer_seeds_hunt",
+      "name": "The Long Hunt (Master Farmer Seeds Keeper)",
+      "area": "coriholt",
+      "giver": "master_farmer_seeds",
+      "length": "medium",
+      "summary": "Hunt the creatures around Coriholt and bring back magic logs.",
+      "intro": [
+        "The wilds around Coriholt need a firm hand. Start with 70 black bear outside the walls, then 112 giant spider down in Coriholt Sewers.",
+        "When that is done, bring me 84 magic logs to show for it."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "A proper hunt. The town will eat and sleep easier for it."
+      ],
+      "rewards": {
+        "xp": [
+          "slayer",
+          "woodcutting"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "kill",
+          "mob": "black bear",
+          "amount": 70,
+          "where": {
+            "area": "coriholt",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s2",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 112,
+          "where": {
+            "dungeon": "coriholt"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "gather",
+          "amount": 84,
+          "item": "magic_logs"
+        }
+      ]
+    },
+    {
+      "id": "coriholt_master_farmer_herb_seeds_council",
+      "name": "Votes for the Council (Master Farmer Herb Seeds Keeper)",
+      "area": "coriholt",
+      "giver": "master_farmer_herb_seeds",
+      "length": "medium",
+      "summary": "Gather support around Coriholt for the master farmer herb seeds keeper.",
+      "intro": [
+        "The council meets soon and I am short of friends.",
+        "Speak to the rare ingredients keeper, carry whatever they give you, and see that the paperwork is lodged."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "Agreed, all of them? You have a talent for this. Here."
+      ],
+      "rewards": {
+        "xp": [
+          "agility"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "coriholt",
+            "giver": "rare_ingredients"
+          },
+          "lines": [
+            "player: The master farmer herb seeds keeper asks whether you will stand with them at the next council.",
+            "I will, if the sword shop keeper does. Take this sealed note over and we shall see."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "coriholt",
+            "giver": "sword_shop"
+          },
+          "lines": [
+            "player: A sealed note, from the rare ingredients keeper.",
+            "Hm. They want my vote. Very well, tell your employer it is agreed."
+          ]
+        },
+        {
+          "id": "s3",
+          "type": "service",
+          "to": {
+            "area": "coriholt",
+            "giver": "banker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coriholt_banker_expedition",
+      "name": "The Fall of the Broodmother",
+      "area": "coriholt",
+      "giver": "banker",
+      "length": "long",
+      "summary": "March on Rootbound Hollow, break its creatures and bring down The Broodmother.",
+      "intro": [
+        "Rootbound Hollow has stood against Coriholt for too long. The Broodmother sits at the bottom of it.",
+        "Learn what you can from the archery shop keeper, fight your way through 168 cave goblin and end The Broodmother.",
+        "Bring 56 runite ore back so the town can rebuild."
+      ],
+      "accept": "Leave it with me.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "coriholt_banker_cull"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "coriholt",
+            "giver": "archery_shop"
+          },
+          "lines": [
+            "player: What do you know of Rootbound Hollow?",
+            "Only that those who go in come back thin and quiet. The Broodmother rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "forest"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "cave goblin",
+          "amount": 168,
+          "where": {
+            "dungeon": "forest"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "forest"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 56,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "sailing_courier_crate",
+          "to": {
+            "area": "feniburn",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Word from Coriholt: The Broodmother is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coriholt_potion_ingredients_route",
+      "name": "The Coriholt Trade Route",
+      "area": "coriholt",
+      "giver": "potion_ingredients",
+      "length": "long",
+      "summary": "Open a trade route between Coriholt and Feniburn.",
+      "intro": [
+        "I mean to open a trade route to Feniburn. It needs a contract carried, a road made safe and a courier who is proven underground.",
+        "Deliver the contract, trade there, cut down 168 spider near our walls and prove yourself in the dungeoneering caves.",
+        "Then have the banker underwrite the venture."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "Signed, safe and funded. You have changed the fortunes of this town.",
+        "Here is your cut of the first season."
+      ],
+      "requires": {
+        "quests": [
+          "coriholt_potion_ingredients_word"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "dungeoneering"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "deliver",
+          "item": "royal_letter",
+          "to": {
+            "area": "feniburn",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: A contract from the potion ingredients keeper in Coriholt.",
+            "A fair offer. But the road between us is not safe, and you know it."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "service",
+          "to": {
+            "area": "feniburn",
+            "giver": "banker"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "spider",
+          "amount": 168,
+          "where": {
+            "area": "coriholt",
+            "radius": 300
+          }
+        },
+        {
+          "id": "s4",
+          "type": "dungeoneering",
+          "amount": 17
+        },
+        {
+          "id": "s5",
+          "type": "talk",
+          "to": {
+            "area": "coriholt",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The route to Feniburn is open and the contract is signed.",
+            "Then I will underwrite it. Coriholt has not had news this good in years."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coriholt_master_farmer_seeds_nest",
+      "name": "The Thing Beneath Coriholt",
+      "area": "coriholt",
+      "giver": "master_farmer_seeds",
+      "length": "long",
+      "summary": "Find what rules Coriholt Sewers, weaken its nest and destroy The Ooze Mother.",
+      "intro": [
+        "Something rules Coriholt Sewers and it is getting stronger. I want it gone.",
+        "Ask the armour shop keeper what they have heard, see it for yourself, then come back and we will decide how to break the nest.",
+        "When it is weak, kill it and tell the banker."
+      ],
+      "accept": "Consider it handled.",
+      "outro": [
+        "I felt the ground go still. Coriholt is yours to walk freely, friend.",
+        "Take this. It is everything I promised and a little more."
+      ],
+      "requires": {
+        "quests": [
+          "coriholt_master_farmer_seeds_stock"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "woodcutting",
+          "constitution"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "coriholt",
+            "giver": "armour_shop"
+          },
+          "lines": [
+            "player: Have you heard anything from below the streets?",
+            "Every night. Something large is down there, and the small ones answer to it. They call it The Ooze Mother."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "coriholt"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "choice",
+          "lines": [
+            "So you have seen it. We can thin them by force, or I can have the guard hold the drains if they are supplied."
+          ],
+          "prompt": "How will you weaken the nest?",
+          "options": [
+            {
+              "text": "I will cut them down myself.",
+              "next": "s4"
+            },
+            {
+              "text": "Supply the guard and let them hold the drains.",
+              "next": "s5"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "type": "kill",
+          "next": "s6",
+          "mob": "rogue",
+          "amount": 168,
+          "where": {
+            "dungeon": "coriholt"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 84,
+          "item": "magic_logs"
+        },
+        {
+          "id": "s6",
+          "type": "boss",
+          "dungeon": "coriholt"
+        },
+        {
+          "id": "s7",
+          "type": "talk",
+          "to": {
+            "area": "coriholt",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: The Ooze Mother is dead. Coriholt Sewers is quiet.",
+            "Then the vaults are safe and so is everyone above them. The town will hear of this."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coriholt_realtor_expedition",
+      "name": "The Fall of the Broodmother (Realtor)",
+      "area": "coriholt",
+      "giver": "realtor",
+      "length": "long",
+      "summary": "March on Rootbound Hollow, break its creatures and bring down The Broodmother.",
+      "intro": [
+        "Rootbound Hollow has stood against Coriholt for too long. The Broodmother sits at the bottom of it.",
+        "Learn what you can from the master farmer herb seeds keeper, fight your way through 168 giant spider and end The Broodmother.",
+        "Bring 56 runite ore back so the town can rebuild."
+      ],
+      "accept": "I'll see it done.",
+      "outro": [
+        "It is done, then. They will sing about this in every tavern from here to the coast.",
+        "Take your reward. You have more than earned it."
+      ],
+      "requires": {
+        "quests": [
+          "coriholt_realtor_stock"
+        ]
+      },
+      "rewards": {
+        "xp": [
+          "agility",
+          "slayer",
+          "constitution",
+          "mining"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "talk",
+          "to": {
+            "area": "coriholt",
+            "giver": "master_farmer_herb_seeds"
+          },
+          "lines": [
+            "player: What do you know of Rootbound Hollow?",
+            "Only that those who go in come back thin and quiet. The Broodmother rules it now."
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "visit",
+          "place": {
+            "dungeon": "forest"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "kill",
+          "mob": "giant spider",
+          "amount": 168,
+          "where": {
+            "dungeon": "forest"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "boss",
+          "dungeon": "forest"
+        },
+        {
+          "id": "s5",
+          "type": "gather",
+          "amount": 56,
+          "item": "runite_ore"
+        },
+        {
+          "id": "s6",
+          "type": "deliver",
+          "item": "burgh_generalstore_crate",
+          "to": {
+            "area": "feniburn",
+            "giver": "banker"
+          },
+          "lines": [
+            "player: Word from Coriholt: The Broodmother is dead.",
+            "Dead? Then the caravans can leave at dawn. This news is worth more than gold."
+          ]
+        }
+      ]
+    }
+  ]
+}

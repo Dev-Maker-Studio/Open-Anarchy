@@ -1,0 +1,10 @@
+{
+  "id": "belihollow",
+  "name": "Belihollow Sewers",
+  "theme": "sewer",
+  "seed": -1522516208876757220,
+  "slot": 172,
+  "entranceX": 14392,
+  "entranceY": 8573,
+  "origin": "city:belihollow"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "draelgate",
+  "name": "Draelgate Sewers",
+  "theme": "sewer",
+  "seed": -4201126328454908736,
+  "slot": 141,
+  "entranceX": 1558,
+  "entranceY": 11253,
+  "origin": "city:draelgate"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "moruhaven",
+  "name": "Moruhaven Sewers",
+  "theme": "sewer",
+  "seed": -3532323641164966623,
+  "slot": 53,
+  "entranceX": 9664,
+  "entranceY": 10605,
+  "origin": "city:moruhaven"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "morawick",
+  "name": "Morawick Sewers",
+  "theme": "sewer",
+  "seed": 1497519232406427387,
+  "slot": 171,
+  "entranceX": 14841,
+  "entranceY": 6433,
+  "origin": "city:morawick"
+}

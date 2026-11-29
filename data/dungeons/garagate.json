@@ -1,0 +1,10 @@
+{
+  "id": "garagate",
+  "name": "Garagate Sewers",
+  "theme": "sewer",
+  "seed": 933953518898372645,
+  "slot": 193,
+  "entranceX": 5915,
+  "entranceY": 269,
+  "origin": "city:garagate"
+}

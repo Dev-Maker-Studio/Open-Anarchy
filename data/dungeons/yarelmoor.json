@@ -1,0 +1,10 @@
+{
+  "id": "yarelmoor",
+  "name": "Yarelmoor Sewers",
+  "theme": "sewer",
+  "seed": 3862455255695951327,
+  "slot": 160,
+  "entranceX": 6384,
+  "entranceY": 14419,
+  "origin": "city:yarelmoor"
+}

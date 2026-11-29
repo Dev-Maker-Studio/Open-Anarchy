@@ -1,0 +1,10 @@
+{
+  "id": "keluhaven",
+  "name": "Keluhaven Sewers",
+  "theme": "sewer",
+  "seed": 3046555384514258341,
+  "slot": 159,
+  "entranceX": 7841,
+  "entranceY": 13709,
+  "origin": "city:keluhaven"
+}

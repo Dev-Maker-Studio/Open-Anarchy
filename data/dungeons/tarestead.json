@@ -1,0 +1,10 @@
+{
+  "id": "tarestead",
+  "name": "Tarestead Sewers",
+  "theme": "sewer",
+  "seed": 5497528811155788453,
+  "slot": 37,
+  "entranceX": 8021,
+  "entranceY": 4719,
+  "origin": "city:tarestead"
+}

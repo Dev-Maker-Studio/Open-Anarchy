@@ -1,0 +1,127 @@
+{
+  "area": "port_kelowick",
+  "seed": 8475820977614537811,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_kelowick_port_master_shark",
+      "name": "Shark off the Islands (Port Kelowick)",
+      "area": "port_kelowick",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Kelowick wants 61 raw shark from the islands.",
+      "intro": [
+        "The cooks want raw shark, and the sharks keep to the island shores.",
+        "Sail out, gather 61 raw shark and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 61,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "port_kelowick_port_master_maple",
+      "name": "Island Maple (Port Kelowick)",
+      "area": "port_kelowick",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Kelowick wants 98 maple logs from the islands.",
+      "intro": [
+        "The shipwright swears by island maple. Cut some out there and bring the logs back.",
+        "Sail out, gather 98 maple logs and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 98,
+          "item": "maple_logs"
+        }
+      ]
+    },
+    {
+      "id": "port_kelowick_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Kelowick)",
+      "area": "port_kelowick",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Kelowick wants 37 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 37 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 37,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    },
+    {
+      "id": "port_kelowick_port_master_kwuarm",
+      "name": "The Kwuarm Order (Port Kelowick)",
+      "area": "port_kelowick",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Kelowick wants 37 grimy kwuarm from the islands.",
+      "intro": [
+        "A herbalist has a standing order for grimy kwuarm. Only some of the islands grow it, so you will have to look.",
+        "Sail out, gather 37 grimy kwuarm and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 37,
+          "item": "unidentified_kwuarm"
+        }
+      ]
+    }
+  ]
+}

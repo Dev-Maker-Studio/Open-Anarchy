@@ -1,0 +1,10 @@
+{
+  "id": "naranburn",
+  "name": "Naranburn Sewers",
+  "theme": "sewer",
+  "seed": 2861576443193790088,
+  "slot": 201,
+  "entranceX": 5535,
+  "entranceY": 13740,
+  "origin": "city:naranburn"
+}

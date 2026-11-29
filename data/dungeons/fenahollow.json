@@ -1,0 +1,10 @@
+{
+  "id": "fenahollow",
+  "name": "Fenahollow Sewers",
+  "theme": "sewer",
+  "seed": -5334877741481020896,
+  "slot": 73,
+  "entranceX": 3567,
+  "entranceY": 7676,
+  "origin": "city:fenahollow"
+}

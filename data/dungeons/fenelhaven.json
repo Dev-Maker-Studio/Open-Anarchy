@@ -1,0 +1,10 @@
+{
+  "id": "fenelhaven",
+  "name": "Fenelhaven Sewers",
+  "theme": "sewer",
+  "seed": 1281899966703181536,
+  "slot": 34,
+  "entranceX": 8174,
+  "entranceY": 5423,
+  "origin": "city:fenelhaven"
+}

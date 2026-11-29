@@ -1,0 +1,10 @@
+{
+  "id": "draidale",
+  "name": "Draidale Sewers",
+  "theme": "sewer",
+  "seed": 8030207591957281582,
+  "slot": 194,
+  "entranceX": 8242,
+  "entranceY": 1425,
+  "origin": "city:draidale"
+}

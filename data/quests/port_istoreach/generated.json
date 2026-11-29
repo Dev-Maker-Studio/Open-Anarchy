@@ -1,0 +1,127 @@
+{
+  "area": "port_istoreach",
+  "seed": 1896157798766695317,
+  "generatorVersion": 1,
+  "quests": [
+    {
+      "id": "port_istoreach_port_master_shark",
+      "name": "Shark off the Islands (Port Istoreach)",
+      "area": "port_istoreach",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Istoreach wants 53 raw shark from the islands.",
+      "intro": [
+        "The cooks want raw shark, and the sharks keep to the island shores.",
+        "Sail out, gather 53 raw shark and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 53,
+          "item": "raw_shark"
+        }
+      ]
+    },
+    {
+      "id": "port_istoreach_port_master_maple",
+      "name": "Island Maple (Port Istoreach)",
+      "area": "port_istoreach",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Istoreach wants 85 maple logs from the islands.",
+      "intro": [
+        "The shipwright swears by island maple. Cut some out there and bring the logs back.",
+        "Sail out, gather 85 maple logs and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "woodcutting",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 85,
+          "item": "maple_logs"
+        }
+      ]
+    },
+    {
+      "id": "port_istoreach_port_master_rocktail",
+      "name": "Rocktail on the Line (Port Istoreach)",
+      "area": "port_istoreach",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Istoreach wants 32 raw rocktail from the islands.",
+      "intro": [
+        "Every island has one rocktail hole. Ordinary bait will do. The kitchens will take all I can get.",
+        "Sail out, gather 32 raw rocktail and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "fishing",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 32,
+          "item": "lrc_rocktail_raw"
+        }
+      ]
+    },
+    {
+      "id": "port_istoreach_port_master_kwuarm",
+      "name": "The Kwuarm Order (Port Istoreach)",
+      "area": "port_istoreach",
+      "giver": "port_master",
+      "length": "short",
+      "summary": "The port master of Port Istoreach wants 32 grimy kwuarm from the islands.",
+      "intro": [
+        "A herbalist has a standing order for grimy kwuarm. Only some of the islands grow it, so you will have to look.",
+        "Sail out, gather 32 grimy kwuarm and hand them to me here. I pay in coin."
+      ],
+      "accept": "I'll fetch them.",
+      "outro": [
+        "A fair haul. Here is your pay."
+      ],
+      "rewards": {
+        "xp": [
+          "herblore",
+          "sailing"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "type": "gather",
+          "amount": 32,
+          "item": "unidentified_kwuarm"
+        }
+      ]
+    }
+  ]
+}

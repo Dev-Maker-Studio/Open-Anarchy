@@ -1,0 +1,10 @@
+{
+  "id": "wenehollow",
+  "name": "Wenehollow Sewers",
+  "theme": "sewer",
+  "seed": -316905773285060111,
+  "slot": 184,
+  "entranceX": 2523,
+  "entranceY": 12784,
+  "origin": "city:wenehollow"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "wenumere",
+  "name": "Wenumere Sewers",
+  "theme": "sewer",
+  "seed": 8172250650284591599,
+  "slot": 81,
+  "entranceX": 9081,
+  "entranceY": 11485,
+  "origin": "city:wenumere"
+}

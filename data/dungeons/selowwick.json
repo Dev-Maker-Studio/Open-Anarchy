@@ -1,0 +1,10 @@
+{
+  "id": "selowwick",
+  "name": "Selowwick Sewers",
+  "theme": "sewer",
+  "seed": 3522096124803225196,
+  "slot": 68,
+  "entranceX": 10447,
+  "entranceY": 9883,
+  "origin": "city:selowwick"
+}
