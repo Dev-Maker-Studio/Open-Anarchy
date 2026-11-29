@@ -164,7 +164,10 @@ object Voyages {
         active[player.username] = voyage
         player.tele(Tile.of(x, y, GROUND_LEVEL))
         BoatStore.save(boat)
-        if (voyage.raft) return voyage
+        if (voyage.raft) {
+            RaftSailing.seat(player)
+            return voyage
+        }
         voyage.deck.build(boat)
         voyage.deck.update(x, y, heading)
         SailingPanel.open(player, voyage)
@@ -226,7 +229,7 @@ object Voyages {
         voyage.trial = null
         releaseGuests(voyage)
         voyage.deck.clear()
-        if (!voyage.raft) World.getPlayerByUsername(voyage.username)?.let { SailingPanel.close(it) }
+        World.getPlayerByUsername(voyage.username)?.let { if (voyage.raft) RaftSailing.stand(it) else SailingPanel.close(it) }
         voyage.route.clear()
         voyage.visual.finish()
         voyage.monsters.forEach { it.finish() }

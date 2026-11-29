@@ -9,6 +9,7 @@ import com.rs.plugin.annotations.ServerStartupEvent
 import com.rs.plugin.kts.onLogin
 import org.darkan.core.Constants
 import org.darkan.core.EnvVars
+import org.darkan.core.gameval.gen.Bas
 import org.darkan.core.model.Rights
 
 private const val CACHE_PRUNE_TICKS = 500
@@ -23,6 +24,7 @@ fun startSailing() {
         SailorStore.forget(player.username)
         SailingScreens.forget(player.username)
         Voyages.restore(player)
+        if (Voyages.of(player) == null && player.bas == Bas.human_raft_sit) RaftSailing.stand(player)
     }
     Commands.add(Rights.PLAYER, "boat [status|helm|panel|sails|heading|speed|anchor|trim|repair|leave|fire|hook|hold|log|tasks|crew|dock|mote|net|harvest|sort|keg|wind|trial|bounty|summon|teleport|kit|board|guest|job]", "Sailing: steer and manage your boat.") { player, args ->
         handle(player, args)

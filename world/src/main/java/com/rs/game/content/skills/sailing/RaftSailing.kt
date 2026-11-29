@@ -2,6 +2,7 @@ package com.rs.game.content.skills.sailing
 
 import com.rs.game.World
 import com.rs.game.model.entity.player.Player
+import org.darkan.core.gameval.gen.Bas
 import world.gregs.voidps.type.Tile
 import kotlin.math.abs
 
@@ -63,8 +64,17 @@ object RaftSailing {
         if (PortSites.nearest(tile.x, tile.y, PortSites.ZONE_RADIUS)?.plan?.decked(tile.x, tile.y) == true) return Voyages.leave(player, tile)
         voyage.ashore = true
         voyage.boarding = false
+        stand(player)
         player.addWalkStep(tile.x, tile.y, player.x, player.y, false)
         player.sendMessage("You step ashore. Your raft waits at the water's edge; click it to board again.")
+    }
+
+    fun seat(player: Player) {
+        player.appearance.setBAS(Bas.human_raft_sit)
+    }
+
+    fun stand(player: Player) {
+        player.appearance.setBAS(NO_BAS)
     }
 
     private fun board(player: Player, voyage: Voyage) {
@@ -73,6 +83,7 @@ object RaftSailing {
         voyage.boarding = false
         voyage.route.clear()
         player.stopAll()
+        seat(player)
         if (distance(player.tile, raft.tile) == 1) player.addWalkStep(raft.x, raft.y, player.x, player.y, false) else player.tele(Tile.of(raft.x, raft.y, GROUND_LEVEL))
         player.sendMessage("You climb back onto your raft.")
     }
@@ -121,4 +132,5 @@ object RaftSailing {
     }
 
     private const val UNSEEN = -1
+    private const val NO_BAS = -1
 }
