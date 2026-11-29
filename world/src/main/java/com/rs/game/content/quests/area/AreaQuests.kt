@@ -6,6 +6,10 @@ import com.rs.engine.dialogue.DialogueBuilder
 import com.rs.engine.dialogue.HeadE
 import com.rs.engine.dialogue.startConversation
 import com.rs.game.World
+import com.rs.game.content.skills.sailing.PortMaster
+import com.rs.game.content.skills.sailing.PortRole
+import com.rs.game.content.skills.sailing.PortSites
+import com.rs.game.content.skills.sailing.PortStaffNPC
 import com.rs.game.content.world.generated.CityResident
 import com.rs.game.content.world.generated.DungeonBoss
 import com.rs.game.content.world.generated.DungeonBosses
@@ -26,6 +30,7 @@ private const val TALK_OPTION = "Talk-to"
 private const val MAX_MENU_QUESTS = 4
 private const val PLACE_CHECK_TICKS = 5
 private const val CITY_MARGIN = 2
+private const val PORT_REACH = 30
 private const val UPDATE_COLOUR = "<col=00CCFF>"
 private const val FIRST_OPTION = 1
 private const val LAST_OPTION = 5
@@ -36,6 +41,7 @@ object AreaQuests {
     val active get() = AreaQuestRegistry.active
 
     fun giverOf(npc: NPC): Giver? {
+        if (npc is PortStaffNPC) return AreaQuestRegistry.port(PortSites.byName(npc.port)?.plan?.id.orEmpty())?.takeIf { npc.role == PortRole.PORT_MASTER }?.let { Giver(it.id, PORT_MASTER) }
         if (npc !is CityResident) return null
         val tile = npc.respawnTile
         val city = GeneratedWorld.cityAt(tile.x, tile.y) ?: return null
@@ -50,10 +56,11 @@ object AreaQuests {
 
     fun role(giver: String): String = when (giver) {
         BuildingBuilder.BANKER, BuildingBuilder.BARBER, BuildingBuilder.REALTOR -> giver
+        PORT_MASTER -> giver.replace('_', ' ')
         else -> "${giver.replace('_', ' ')} $SHOP_SUFFIX"
     }
 
-    fun cityName(area: String): String = AreaQuestRegistry.city(area)?.name ?: area
+    fun cityName(area: String): String = AreaQuestRegistry.city(area)?.name ?: AreaQuestRegistry.port(area)?.name ?: area
 
     fun title(giver: Giver): String = "the ${role(giver.giver)} in ${cityName(giver.area)}"
 
@@ -88,7 +95,7 @@ object AreaQuests {
         place.biome != null -> !GeneratedWorld.inDungeon(x, y) && GeneratedWorld.generator.biomeAt(x, y).name.equals(place.biome, ignoreCase = true)
         place.area != null -> AreaQuestRegistry.city(place.area)?.let { city ->
             if (place.radius == null) city.covers(x, y, CITY_MARGIN) else maxOf(Math.abs(city.centerX - x), Math.abs(city.centerY - y)) <= place.reach
-        } == true
+        } ?: AreaQuestRegistry.port(place.area)?.let { maxOf(Math.abs(it.x - x), Math.abs(it.y - y)) <= (place.radius ?: PORT_REACH) } == true
         place.x != null && place.y != null -> maxOf(Math.abs(place.x - x), Math.abs(place.y - y)) <= place.reach
         else -> false
     }
@@ -200,7 +207,7 @@ object AreaQuests {
         PluginManager.handle(NPCClickEvent(player, npc, option, true))
     }
 
-    private fun talk(player: Player, npc: NPC): Boolean {
+    fun talk(player: Player, npc: NPC): Boolean {
         val giver = giverOf(npc) ?: return false
         val log = AreaQuestLog.of(player)
         for ((quest, progress, step) in current(player)) {
@@ -226,7 +233,7 @@ object AreaQuests {
                     }
                 for (quest in offers.take(MAX_MENU_QUESTS - minOf(ongoing.size, MAX_MENU_QUESTS)))
                     op(quest.name) { pitch(player, npc, quest) }
-                op("Something else.") { exec { passOn(player, npc) } }
+                op("Something else.") { exec { if (npc is PortStaffNPC) PortMaster.talk(player, npc) else passOn(player, npc) } }
             }
         }
         return true
@@ -307,6 +314,7 @@ object AreaQuests {
     fun init() {
         if (!active) return
         AreaQuestPlanner.planMissing()
+        PortQuestPlanner.planMissing()
         AreaQuestRegistry.load()
         AreaQuestPlanner.exportWorld()
         interceptNpcClick { player, npc ->

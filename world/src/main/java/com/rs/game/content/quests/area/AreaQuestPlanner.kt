@@ -417,8 +417,8 @@ object AreaQuestPlanner {
             )
         }
         val world = mapOf(
-            "areas" to areas, "dungeons" to dungeons, "biomes" to Biome.entries.map { it.name.lowercase() },
-            "gatherItems" to GOODS.map { mapOf("item" to it.item, "skill" to it.skill, "minTier" to it.minTier) }, "parcels" to PARCELS,
+            "areas" to areas + PortQuestPlanner.areas(), "dungeons" to dungeons, "biomes" to Biome.entries.map { it.name.lowercase() },
+            "gatherItems" to GOODS.map { mapOf("item" to it.item, "skill" to it.skill, "minTier" to it.minTier) } + PortQuestPlanner.gatherItems(), "parcels" to PARCELS,
             "skills" to org.darkan.core.Constants.SKILL_NAME.map { it.lowercase() },
         )
         File(WORLD_FILE).also { it.parentFile.mkdirs() }.writeText(AreaQuestRegistry.gson.toJson(world))

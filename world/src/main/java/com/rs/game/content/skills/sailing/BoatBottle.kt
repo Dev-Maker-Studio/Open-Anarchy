@@ -45,7 +45,7 @@ object BoatBottles {
         BoatStore.save(boat)
         player.inventory.deleteItem(slot, Item(Obj.sailing_boat_bottle_full, 1))
         Ports.refreshBoats(site)
-        player.sendMessage("The ${boat.name} unfolds in the water at port ${site.name}. The bottle is gone.")
+        player.sendMessage("The ${boat.name} unfolds in the water at ${site.name}. The bottle is gone.")
     }
 
     fun check(player: Player, item: Item) {

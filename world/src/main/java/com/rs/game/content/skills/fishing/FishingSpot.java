@@ -25,7 +25,7 @@ public enum FishingSpot {
 	MONKFISH(new int[] { 303 }, null, new Animation(621), Fish.MONKFISH),
 	FROGSPAWN(new int[] { 303 }, null, new Animation(621), Fish.FROGSPAWN),
 	CAVEFISH(new int[] { 307 }, new int[] { 313 }, new Animation(622), Fish.CAVEFISH),
-	ROCKTAIL(new int[] { 307 }, new int[] { 15263 }, new Animation(622), Fish.ROCKTAIL);
+	ROCKTAIL(new int[] { 307 }, new int[] { 313, 15263 }, new Animation(622), Fish.ROCKTAIL);
 
 	private final List<Fish> fish;
 	private final int[] tool;

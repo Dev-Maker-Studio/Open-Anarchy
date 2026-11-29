@@ -11,6 +11,7 @@ import org.darkan.core.Logger.logInfo
 import org.darkan.core.city.BuildingBuilder
 import org.darkan.core.city.City
 import org.darkan.core.map.GeneratedWorld
+import org.darkan.core.port.PortPlan
 import world.gregs.voidps.cache.source.codec.WorldGenerator.Biome
 import java.io.File
 
@@ -28,6 +29,7 @@ const val LENGTH_SHORT = "short"
 const val LENGTH_MEDIUM = "medium"
 const val LENGTH_LONG = "long"
 const val PLAYER_LINE = "player:"
+const val PORT_MASTER = "port_master"
 
 private const val DIRECTORY = "./data/quests"
 private const val EXTENSION = "json"
@@ -147,7 +149,9 @@ object AreaQuestRegistry {
 
     fun city(area: String): City? = GeneratedWorld.cities.firstOrNull { it.id == area }
 
-    fun tier(area: String): Int = city(area)?.let { threatLevel(it.centerX, it.centerY) } ?: 1
+    fun port(area: String): PortPlan? = GeneratedWorld.ports.firstOrNull { it.id == area }
+
+    fun tier(area: String): Int = city(area)?.let { threatLevel(it.centerX, it.centerY) } ?: port(area)?.let { threatLevel(it.x, it.y) } ?: 1
 
     fun givers(city: City): List<String> = city.residents.mapNotNull { resident ->
         when (resident.role) {
@@ -161,13 +165,14 @@ object AreaQuestRegistry {
 
     fun objName(item: String): String = DungeonBosses.objId(item)?.let { ItemDefinitions.getDefs(it).name } ?: item
 
-    private fun knownGiver(giver: Giver?): Boolean = giver != null && city(giver.area)?.let { giver.giver in givers(it) } == true
+    private fun knownGiver(giver: Giver?): Boolean =
+        giver != null && (city(giver.area)?.let { giver.giver in givers(it) } == true || giver.giver == PORT_MASTER && port(giver.area) != null)
 
     private fun knownPlace(place: Place?): Boolean = when {
         place == null -> false
         place.dungeon != null -> GeneratedWorld.dungeons.any { it.id == place.dungeon }
         place.biome != null -> Biome.entries.any { it.name.equals(place.biome, ignoreCase = true) }
-        place.area != null -> city(place.area) != null
+        place.area != null -> city(place.area) != null || port(place.area) != null
         else -> place.x != null && place.y != null
     }
 

@@ -9,6 +9,7 @@ import org.darkan.core.gameval.gen.Npc
 import org.darkan.core.gameval.gen.Overlay
 import org.darkan.core.gameval.gen.Underlay
 import org.darkan.core.map.WorldWindow
+import org.darkan.core.port.PortPlan
 import world.gregs.voidps.cache.MapSquare
 import world.gregs.voidps.cache.definition.data.MapDefinition
 import world.gregs.voidps.cache.definition.data.MapObject
@@ -27,7 +28,8 @@ class WorldGenerator(
     private val originX: Int = 0,
     private val originY: Int = 0,
     private val areaTiles: Int = 0,
-    private val cities: List<City> = emptyList()
+    private val cities: List<City> = emptyList(),
+    private val ports: List<PortPlan> = emptyList()
 ) : MapGenerator {
 
     fun inArea(regionX: Int, regionY: Int): Boolean {
@@ -122,12 +124,15 @@ class WorldGenerator(
         CAGE(Npc._0_40_53_rarefish),
         HARPOON(Npc._0_45_49_rarefish),
         LURE(Npc._0_37_53_freshfish),
-        SHARK(Npc._0_40_53_memberfish)
+        SHARK(Npc._0_40_53_memberfish),
+        ROCKTAIL(Npc.lrc_fishing_spot_rocktail)
     }
 
     class FishingSite(val x: Int, val y: Int, val kind: FishingKind)
 
     class GodwarsSite(val cellX: Int, val cellY: Int, val x: Int, val y: Int)
+
+    class OceanCentre(val cellX: Int, val cellY: Int, val x: Int, val y: Int)
 
     private inner class Site(val cellX: Int, val cellY: Int, val x: Double, val y: Double, val stretchX: Double, val stretchY: Double, val biome: Biome) {
         val centreHeight: Double by lazy { land(x.toInt(), y.toInt()) }
@@ -196,7 +201,8 @@ class WorldGenerator(
         val underlays: Array<IntArray>,
         val roads: Array<BooleanArray>,
         val depths: Array<IntArray>?,
-        val blocked: Array<BooleanArray>
+        val blocked: Array<BooleanArray>,
+        val decks: Array<BooleanArray>
     )
 
     private val craterRim = VOLCANO_LIFT * smooth(1 - (CRATER_RADIUS + CRATER_BANK) / VOLCANO_RADIUS)
@@ -221,7 +227,7 @@ class WorldGenerator(
 
     private val islandPlants = ConcurrentHashMap<Long, List<Fixture>>()
 
-    private val islandSharks = ConcurrentHashMap<Long, List<Pair<Int, Int>>>()
+    private val islandFishing = ConcurrentHashMap<Long, List<FishingSite>>()
 
     private val fishing = ConcurrentHashMap<Long, List<FishingSite>>()
 
@@ -335,6 +341,9 @@ class WorldGenerator(
         placeFixtures(definition, globalX, globalY)
         placeOreClusters(definition, globalX, globalY)
         if (cities.isNotEmpty()) definition.objects.removeAll { scenery -> cities.any { it.covers(regionX * SIZE + scenery.x, regionY * SIZE + scenery.y) } }
+        if (ports.isNotEmpty()) {
+            definition.objects.removeAll { scenery -> ports.any { it.covers(regionX * SIZE + scenery.x, regionY * SIZE + scenery.y, PORT_SCENERY_MARGIN) } }
+        }
         return definition.objects
     }
 
@@ -399,7 +408,38 @@ class WorldGenerator(
 
     fun biomeAt(x: Int, y: Int): Biome = biomeAtGlobal(x + originX, y + originY)
 
+    fun oceanCentres(): List<OceanCentre> {
+        val centres = mutableListOf<OceanCentre>()
+        for (cellX in cellOf(originX) - 1..cellOf(originX + WorldWindow.WINDOW_TILES - 1) + 1) {
+            for (cellY in cellOf(originY) - 1..cellOf(originY + WorldWindow.WINDOW_TILES - 1) + 1) {
+                val site = site(cellX, cellY)
+                if (site.biome != Biome.OCEAN) continue
+                val localX = site.x.toInt() - originX
+                val localY = site.y.toInt() - originY
+                if (localX in 0 until WorldWindow.WINDOW_TILES && localY in 0 until WorldWindow.WINDOW_TILES) {
+                    centres.add(OceanCentre(cellX, cellY, localX, localY))
+                }
+            }
+        }
+        return centres
+    }
+
+    fun seaAt(x: Int, y: Int): Boolean = biomeAtGlobal(x + originX, y + originY) == Biome.OCEAN && liquidAtGlobal(x + originX, y + originY) == Liquid.WATER
+
+    fun dryAt(x: Int, y: Int): Boolean = biomeAtGlobal(x + originX, y + originY) != Biome.OCEAN && liquidAtGlobal(x + originX, y + originY) == null
+
+    fun occupied(minX: Int, minY: Int, maxX: Int, maxY: Int): Boolean {
+        val x = minX + originX
+        val y = minY + originY
+        val width = maxX - minX + 1
+        val depth = maxY - minY + 1
+        return roadTouchesGlobal(x, y, maxX + originX, maxY + originY) || overlapsFixtures(x, y, width, depth, true) || overlapsClusters(x, y, width, depth)
+    }
+
     private fun tile(grid: Grid, localX: Int, localY: Int): String {
+        if (grid.decks[localX][localY]) {
+            return "o$DECK_OVERLAY/0/0,u${grid.underlays[localX][localY]},h${grid.heights[localX][localY]}"
+        }
         if (grid.roads[localX][localY]) {
             return "o$ROAD_OVERLAY/0/0,u${grid.underlays[localX][localY]},h${grid.heights[localX][localY]}"
         }
@@ -439,24 +479,52 @@ class WorldGenerator(
                 liquid(biomes[dx][dy], lake[dx][dy], pond[dx][dy], island[dx][dy] > 0, crater[dx][dy])
             }
         }
-        val liquids = Array(SIZE) { dx -> Array(SIZE) { dy -> tileLiquid(points, dx, dy) } }
+        val decks = decks(baseX, baseY)
+        val liquids = Array(SIZE) { dx -> Array(SIZE) { dy -> if (decks[dx][dy]) null else tileLiquid(points, dx, dy) } }
         val heights = Array(SIZE) { dx ->
             IntArray(SIZE) { dy -> height(baseX + dx, baseY + dy, nearest[dx][dy], lake[dx][dy], pond[dx][dy], island[dx][dy], crater[dx][dy], masses[dx][dy], gaps[dx][dy]) }
         }
         flatten(heights, baseX, baseY)
+        dock(heights, liquids, decks, baseX, baseY)
         val underlays = Array(SIZE) { dx ->
             IntArray(SIZE) { dy -> underlay(baseX + dx, baseY + dy, nearest[dx][dy], heights[dx][dy], crater[dx][dy], gaps[dx][dy]) }
         }
-        val roads = Array(SIZE) { dx -> BooleanArray(SIZE) { dy -> roadAt(baseX + dx, baseY + dy) } }
+        val roads = Array(SIZE) { dx -> BooleanArray(SIZE) { dy -> !decks[dx][dy] && roadAt(baseX + dx, baseY + dy) } }
         val depths = if (!withDepth) null else Array(SIZE) { dx ->
             IntArray(SIZE) { dy ->
                 if (liquids[dx][dy] == Liquid.WATER) depth(baseX + dx, baseY + dy, nearest[dx][dy], lake[dx][dy], pond[dx][dy]) else 0
             }
         }
         val blocked = Array(SIZE) { dx ->
-            BooleanArray(SIZE) { dy -> masses[dx][dy] >= BODY_THRESHOLD && !walkable[dx][dy] && liquids[dx][dy] == null && !roads[dx][dy] }
+            BooleanArray(SIZE) { dy -> !decks[dx][dy] && masses[dx][dy] >= BODY_THRESHOLD && !walkable[dx][dy] && liquids[dx][dy] == null && !roads[dx][dy] }
         }
-        return Grid(Array(SIZE) { dx -> Array(SIZE) { dy -> biomes[dx][dy] } }, liquids, heights, underlays, roads, depths, blocked)
+        return Grid(Array(SIZE) { dx -> Array(SIZE) { dy -> biomes[dx][dy] } }, liquids, heights, underlays, roads, depths, blocked, decks)
+    }
+
+    private fun decks(baseX: Int, baseY: Int): Array<BooleanArray> {
+        val localX = baseX - originX
+        val localY = baseY - originY
+        val near = ports.filter { it.touches(localX, localY, localX + SIZE - 1, localY + SIZE - 1) }
+        return Array(SIZE) { dx -> BooleanArray(SIZE) { dy -> near.any { it.decked(localX + dx, localY + dy) } } }
+    }
+
+    private fun dock(heights: Array<IntArray>, liquids: Array<Array<Liquid?>>, decks: Array<BooleanArray>, baseX: Int, baseY: Int) {
+        val localX = baseX - originX
+        val localY = baseY - originY
+        for (port in ports) {
+            if (!port.touches(localX, localY, localX + SIZE - 1, localY + SIZE - 1, PORT_BLEND)) continue
+            for (dx in 0 until SIZE) for (dy in 0 until SIZE) {
+                if (decks[dx][dy]) {
+                    heights[dx][dy] = DOCK_HEIGHT
+                    continue
+                }
+                if (liquids[dx][dy] != null || port.forward(localX + dx, localY + dy) > 0) continue
+                val distance = port.inlandDistance(localX + dx, localY + dy)
+                if (distance >= PORT_BLEND) continue
+                val weight = if (distance <= 0) 1.0 else smooth(1.0 - distance.toDouble() / PORT_BLEND)
+                heights[dx][dy] = lerp(heights[dx][dy].toDouble(), DOCK_HEIGHT.toDouble(), weight).toInt()
+            }
+        }
     }
 
     private fun flatten(heights: Array<IntArray>, baseX: Int, baseY: Int) {
@@ -648,7 +716,7 @@ class WorldGenerator(
                 if (ranged(biome) && pathNear(globalX, globalY, scenery.size)) {
                     continue
                 }
-                if (overlapsFixtures(globalX, globalY, scenery.size, true) || overlapsClusters(globalX, globalY, scenery.size)) {
+                if (overlapsFixtures(globalX, globalY, scenery.size, scenery.size, true) || overlapsClusters(globalX, globalY, scenery.size, scenery.size)) {
                     continue
                 }
                 definition.objects.add(MapObject(scenery.id, localX, localY, 0, scenery.shape, (hash shr ROTATION_SHIFT and 3).toInt()))
@@ -663,14 +731,14 @@ class WorldGenerator(
         else -> MOUNTAIN_SLOPE_SCENERY
     }
 
-    private fun overlapsClusters(x: Int, y: Int, size: Int): Boolean {
-        for (cellX in cellOf(x) - 1..cellOf(x + size) + 1) {
-            for (cellY in cellOf(y) - 1..cellOf(y + size) + 1) {
+    private fun overlapsClusters(x: Int, y: Int, width: Int, depth: Int): Boolean {
+        for (cellX in cellOf(x) - 1..cellOf(x + width) + 1) {
+            for (cellY in cellOf(y) - 1..cellOf(y + depth) + 1) {
                 for (cluster in clustersOf(cellX, cellY)) {
                     val half = cluster.side / 2
                     val x0 = cluster.centreX - half - SPOT_MARGIN
                     val y0 = cluster.centreY - half - SPOT_MARGIN
-                    if (x < x0 + cluster.side + 2 * SPOT_MARGIN && x + size > x0 && y < y0 + cluster.side + 2 * SPOT_MARGIN && y + size > y0) {
+                    if (x < x0 + cluster.side + 2 * SPOT_MARGIN && x + width > x0 && y < y0 + cluster.side + 2 * SPOT_MARGIN && y + depth > y0) {
                         return true
                     }
                 }
@@ -771,7 +839,7 @@ class WorldGenerator(
             }
         }
         return !roadTouchesGlobal(x0 - AREA_MARGIN - 1, y0 - AREA_MARGIN - 1, x0 + side + AREA_MARGIN, y0 + side + AREA_MARGIN) &&
-            !overlapsFixtures(x0, y0, side, false)
+            !overlapsFixtures(x0, y0, side, side, false)
     }
 
     private fun buildCluster(layout: Layout, centreX: Int, centreY: Int, hash: Long): OreCluster {
@@ -1045,13 +1113,13 @@ class WorldGenerator(
         x < fixture.x + fixture.width + SPOT_MARGIN + fixture.reach && x + width > fixture.x - SPOT_MARGIN - fixture.reach &&
             y < fixture.y + fixture.depth + SPOT_MARGIN + fixture.reach && y + depth > fixture.y - SPOT_MARGIN - fixture.reach
 
-    private fun overlapsFixtures(x: Int, y: Int, size: Int, withStations: Boolean): Boolean {
-        for (cellX in cellOf(x) - 1..cellOf(x + size) + 1) {
-            for (cellY in cellOf(y) - 1..cellOf(y + size) + 1) {
-                if (fixturesOf(cellX, cellY).any { overlaps(it, x, y, size, size) }) {
+    private fun overlapsFixtures(x: Int, y: Int, width: Int, depth: Int, withStations: Boolean): Boolean {
+        for (cellX in cellOf(x) - 1..cellOf(x + width) + 1) {
+            for (cellY in cellOf(y) - 1..cellOf(y + depth) + 1) {
+                if (fixturesOf(cellX, cellY).any { overlaps(it, x, y, width, depth) }) {
                     return true
                 }
-                if (withStations && stationOf(cellX, cellY).any { overlaps(it, x, y, size, size) }) {
+                if (withStations && stationOf(cellX, cellY).any { overlaps(it, x, y, width, depth) }) {
                     return true
                 }
             }
@@ -1196,11 +1264,15 @@ class WorldGenerator(
         val found = mutableListOf<Fixture>()
         for (island in islandsOf(cellX, cellY)) {
             if (islandArea(island, site) <= PLANT_MIN_AREA) continue
-            val base = fraction(hash(island.x, island.y, PLANT_SALT), 0) * 2 * Math.PI
+            val roll = hash(island.x, island.y, PLANT_SALT)
+            val base = fraction(roll, 0) * 2 * Math.PI
             val planted = mutableListOf<Fixture>()
             for (number in 0 until PLANTS_PER_ISLAND) {
                 val spot = plantSpot(site, island, base + number * 2 * Math.PI / PLANTS_PER_ISLAND, planted) ?: continue
                 planted.add(Fixture(RANARR_PLANT, spot.first, spot.second, 1, 1, 0))
+            }
+            if (roll shr KWUARM_SHIFT and 1L == 0L) {
+                plantSpot(site, island, base + Math.PI / PLANTS_PER_ISLAND, planted)?.let { planted.add(Fixture(KWUARM_PLANT, it.first, it.second, 1, 1, 0)) }
             }
             found.addAll(planted)
         }
@@ -1225,23 +1297,24 @@ class WorldGenerator(
         islandLift(x, y, site) >= PLANT_LIFT && islandLift(x + 1, y + 1, site) >= PLANT_LIFT &&
             island.fixtures.none { overlaps(it, x, y, 1, 1) } && planted.none { hypot((it.x - x).toDouble(), (it.y - y).toDouble()) < PLANT_SPREAD }
 
-    private fun islandSharksOf(cellX: Int, cellY: Int): List<Pair<Int, Int>> =
-        islandSharks.computeIfAbsent(cellKey(cellX, cellY)) { findSharks(cellX, cellY) }
+    private fun islandFishingOf(cellX: Int, cellY: Int): List<FishingSite> =
+        islandFishing.computeIfAbsent(cellKey(cellX, cellY)) { findIslandFishing(cellX, cellY) }
 
-    private fun findSharks(cellX: Int, cellY: Int): List<Pair<Int, Int>> {
-        val found = mutableListOf<Pair<Int, Int>>()
+    private fun findIslandFishing(cellX: Int, cellY: Int): List<FishingSite> {
+        val found = mutableListOf<FishingSite>()
         for (island in islandsOf(cellX, cellY)) {
             val roll = hash(island.x, island.y, SHARK_SALT)
             val base = fraction(roll, 0) * 2 * Math.PI
             for (number in 0 until SHARKS_PER_ISLAND) {
                 val spot = sharkSpot(island, base + number * Math.PI + (fraction(roll, 1 + number) - 0.5) * SHARK_SPREAD, found) ?: continue
-                found.add(spot)
+                found.add(FishingSite(spot.first, spot.second, FishingKind.SHARK))
             }
+            sharkSpot(island, base + ROCKTAIL_ANGLE, found)?.let { found.add(FishingSite(it.first, it.second, FishingKind.ROCKTAIL)) }
         }
         return found
     }
 
-    private fun sharkSpot(island: Island, angle: Double, taken: List<Pair<Int, Int>>): Pair<Int, Int>? {
+    private fun sharkSpot(island: Island, angle: Double, taken: List<FishingSite>): Pair<Int, Int>? {
         for (attempt in 0 until SHARK_ATTEMPTS) {
             val rotated = angle + attempt * SHARK_TURN
             var radius = island.radius * SHARK_START
@@ -1249,7 +1322,7 @@ class WorldGenerator(
                 val x = (island.x + cos(rotated) * radius).roundToInt()
                 val y = (island.y + sin(rotated) * radius).roundToInt()
                 if (tileCodeAt(x, y) == WATER_CODE && FOUR_NEIGHBOURS.any { (dx, dy) -> tileCodeAt(x + dx, y + dy) == LAND_CODE }) {
-                    return (x to y).takeIf { spot -> taken.none { maxOf(abs(it.first - spot.first), abs(it.second - spot.second)) < SPOT_SEPARATION } }
+                    return (x to y).takeIf { spot -> taken.none { maxOf(abs(it.x - spot.first), abs(it.y - spot.second)) < SPOT_SEPARATION } }
                 }
                 radius += SHARK_STEP
             }
@@ -1278,9 +1351,10 @@ class WorldGenerator(
         for (cellX in cellOf(baseX - FISHING_BODY_LIMIT)..cellOf(baseX + SIZE - 1 + FISHING_BODY_LIMIT)) {
             for (cellY in cellOf(baseY - FISHING_BODY_LIMIT)..cellOf(baseY + SIZE - 1 + FISHING_BODY_LIMIT)) {
                 for (spot in fishingOf(cellX, cellY)) {
-                    if (spot.x in baseX until baseX + SIZE && spot.y in baseY until baseY + SIZE) {
-                        found.add(FishingSite(spot.x - originX, spot.y - originY, spot.kind))
-                    }
+                    if (spot.x !in baseX until baseX + SIZE || spot.y !in baseY until baseY + SIZE) continue
+                    val localX = spot.x - originX
+                    val localY = spot.y - originY
+                    if (ports.none { it.covers(localX, localY, PORT_FISHING_MARGIN) }) found.add(FishingSite(localX, localY, spot.kind))
                 }
             }
         }
@@ -1349,10 +1423,10 @@ class WorldGenerator(
         val inSector = { x: Int, y: Int -> x - originX in 0 until WorldWindow.WINDOW_TILES && y - originY in 0 until WorldWindow.WINDOW_TILES }
         val taken = mutableListOf<Long>()
         val spots = mutableListOf<FishingSite>()
-        for ((x, y) in islandSharksOf(cellX, cellY)) {
-            if (!inSector(x, y)) continue
-            spots.add(FishingSite(x, y, FishingKind.SHARK))
-            taken.add(tileKey(x, y))
+        for (spot in islandFishingOf(cellX, cellY)) {
+            if (!inSector(spot.x, spot.y)) continue
+            spots.add(spot)
+            taken.add(tileKey(spot.x, spot.y))
         }
         for (i in 0 until side) {
             for (j in 0 until side) {
@@ -1676,6 +1750,11 @@ class WorldGenerator(
         const val DEFAULT_SEED = 727L
         const val BIOME_SPACING = 340
         private const val CITY_BLEND = 12
+        private const val DOCK_HEIGHT = 5
+        private const val PORT_BLEND = 8
+        private const val PORT_SCENERY_MARGIN = 2
+        private const val PORT_FISHING_MARGIN = 1
+        private val DECK_OVERLAY = FloorStyle.PLANKS.overlay
         private const val UPPER_LEVELS = 3
         private const val UPPER_FLOOR_HEIGHT = 31
         private const val ROOFED_TILE = 4
@@ -1874,6 +1953,7 @@ class WorldGenerator(
         private val DIRECTION_ANGLES = doubleArrayOf(Math.PI / 2, -Math.PI / 2, Math.PI, 0.0)
         private const val YEW_TREE = Loc.yewtree
         private const val RANARR_PLANT = Loc.ranarr_plant
+        private const val KWUARM_PLANT = Loc.kwuarm_plant
         private val PROFILES = listOf(
             Profile(listOf(COAL_ROCK to 4, IRON_ROCK to 2, TIN_ROCK to 3), 0),
             Profile(listOf(COAL_ROCK to 3, IRON_ROCK to 2, CLAY_ROCK to 3), 1),
@@ -1888,6 +1968,7 @@ class WorldGenerator(
         private const val PLANT_TURN = 0.4
         private const val PLANT_SPREAD = 6.0
         private const val PLANT_SALT = 0x504C41L
+        private const val KWUARM_SHIFT = 12
         private const val SHARKS_PER_ISLAND = 2
         private const val SHARK_START = 0.5
         private const val SHARK_STEP = 0.25
@@ -1896,6 +1977,7 @@ class WorldGenerator(
         private const val SHARK_TURN = 0.35
         private const val SHARK_ATTEMPTS = 8
         private const val SHARK_SALT = 0x534852L
+        private const val ROCKTAIL_ANGLE = Math.PI / 2
         private const val LAND_CODE = 0
         private const val WATER_CODE = 1
         private const val LAVA_CODE = 2
@@ -1922,8 +2004,8 @@ class WorldGenerator(
         private const val ISLAND_ATTEMPTS = 60
         private const val ISLAND_STRIDE = 8
         private const val ISLAND_SCATTER = 90.0
-        private const val ISLAND_MIN_RADIUS = 9.0
-        private const val ISLAND_MAX_RADIUS = 12.0
+        private const val ISLAND_MIN_RADIUS = 10.8
+        private const val ISLAND_MAX_RADIUS = 14.4
         private const val ISLAND_REACH_MIN = 0.8
         private const val ISLAND_REACH = 1.2
         private const val ISLAND_CLEARANCE = 24

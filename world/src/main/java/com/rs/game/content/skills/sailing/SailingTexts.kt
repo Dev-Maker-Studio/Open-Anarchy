@@ -11,15 +11,15 @@ object SailingTexts {
 
     fun taskCard(kind: TaskKind, crates: Int, from: String, to: String, xp: Int, bag: BagTier, status: String, monster: Int = ActiveTask.NO_MONSTER): String =
         if (kind == TaskKind.BOUNTY) {
-            "<col=$HIGHLIGHT>BOUNTY</col><br>$crates trophies: ${BountyMonster.entries.getOrNull(monster)?.label ?: "monster"}<br>Port $from<br>$xp xp, ${bag.name.lowercase()} bag<br>$status"
+            "<col=$HIGHLIGHT>BOUNTY</col><br>$crates trophies: ${BountyMonster.entries.getOrNull(monster)?.label ?: "monster"}<br>$from<br>$xp xp, ${bag.name.lowercase()} bag<br>$status"
         } else {
-            "<col=$HIGHLIGHT>${kind.name}</col><br>$crates crate(s)<br>Port $from<br>to port $to<br>$xp xp, ${bag.name.lowercase()} bag<br>$status"
+            "<col=$HIGHLIGHT>${kind.name}</col><br>$crates crate(s)<br>$from<br>to $to<br>$xp xp, ${bag.name.lowercase()} bag<br>$status"
         }
 
     fun boatLine(boat: Boat): String =
-        "<col=$HIGHLIGHT>${boat.name}</col> (${boat.type.name.lowercase()})<br>${boat.hitpoints}/${boat.maxHitpoints} HP, ${boat.state.name.lowercase()}${if (boat.dockPort.isNotEmpty()) ", port ${boat.dockPort}" else ""}"
+        "<col=$HIGHLIGHT>${boat.name}</col> (${boat.type.name.lowercase()})<br>${boat.hitpoints}/${boat.maxHitpoints} HP, ${boat.state.name.lowercase()}${if (boat.dockPort.isNotEmpty()) ", ${boat.dockPort}" else ""}"
 
-    fun boardLine(index: Int, boat: Boat, site: String): String = "${index + 1}: ${boat.name} (${boat.type.name.lowercase()}) [port $site]"
+    fun boardLine(index: Int, boat: Boat, site: String): String = "${index + 1}: ${boat.name} (${boat.type.name.lowercase()}) [$site]"
 
     fun chartLine(sea: String, charted: Int, complete: Boolean): String =
         "<col=$HIGHLIGHT>$sea</col><br>$charted point(s) charted${if (complete) ", complete" else ""}"

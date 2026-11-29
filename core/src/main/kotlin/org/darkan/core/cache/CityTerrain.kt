@@ -2,6 +2,7 @@ package org.darkan.core.cache
 
 import org.darkan.core.Logger.logInfo
 import org.darkan.core.city.City
+import org.darkan.core.port.PortPlan
 import world.gregs.voidps.cache.MapSquare
 import world.gregs.voidps.cache.definition.data.MapDefinition
 import world.gregs.voidps.cache.source.codec.MapCodec
@@ -14,6 +15,23 @@ object CityTerrain {
     private const val MAPS = "maps"
     private const val SQUARE_TILES = MapDefinition.SIZE
     private const val BLEND = 13
+
+    fun refreshPorts(tree: File, generator: MapGenerator, ports: List<PortPlan>) {
+        var written = 0
+        for (port in ports) {
+            for (regionX in (port.minX - BLEND) / SQUARE_TILES..(port.maxX + BLEND) / SQUARE_TILES) {
+                for (regionY in (port.minY - BLEND) / SQUARE_TILES..(port.maxY + BLEND) / SQUARE_TILES) {
+                    val file = File(tree, "$MAPS/${MapCodec.path(MapSquare.Square(MapSquare.Shape.TERRAIN, regionX, regionY))}")
+                    if (!file.isFile) continue
+                    val terrain = generator.terrain(regionX, regionY)
+                    if (file.readBytes().contentEquals(terrain)) continue
+                    file.writeBytes(terrain)
+                    written++
+                }
+            }
+        }
+        if (written > 0) logInfo("Rewrote $written saved terrain squares under ports in ${tree.path}/$MAPS")
+    }
 
     fun write(tree: File, generator: MapGenerator, cities: List<City>, manholes: List<Pair<Int, Int>> = emptyList()) {
         var written = 0
