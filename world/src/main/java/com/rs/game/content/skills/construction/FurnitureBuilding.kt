@@ -8,7 +8,6 @@ import com.rs.game.model.gameobject.GameObject
 import com.rs.plugin.annotations.ServerStartupEvent
 import com.rs.plugin.kts.onItemClick
 import com.rs.plugin.kts.onItemOnItem
-import com.rs.plugin.kts.onLogin
 import com.rs.plugin.kts.onObjectClick
 import org.darkan.core.Constants
 import org.darkan.core.gameval.gen.Obj
@@ -17,7 +16,6 @@ import org.darkan.core.model.Animation
 import org.darkan.core.model.ObjectShape
 import world.gregs.voidps.type.Tile
 
-private const val PLANKS_REQUIRED = 3
 private const val PLACEMENT_KEY = "furniturePlacement"
 private const val ROTATION_STEPS = 4
 private const val PLACE_OPTION = "Place"
@@ -62,11 +60,6 @@ fun mapFurnitureBuilding() {
     onObjectClick(*ConstructionCatalogue.pieces.map { it.ghost }.toTypedArray()) { e -> if (e.opNum == ROTATE_OP_NUM) rotateGhost(e.player) }
     for (piece in ConstructionCatalogue.pieces)
         onItemClick(piece.item, options = arrayOf(PLACE_OPTION, PLACE_ABOVE_OPTION)) { e -> startPlacement(e.player, piece, e.option == PLACE_ABOVE_OPTION) }
-    onLogin { (player) ->
-        if (!player.inventory.containsItem(Obj.hammer)) player.inventory.addItemDrop(Obj.hammer)
-        val missingPlanks = PLANKS_REQUIRED - player.inventory.getNumberOf(Obj.woodplank)
-        if (missingPlanks > 0) player.inventory.addItemDrop(Obj.woodplank, missingPlanks)
-    }
 }
 
 fun handleFurniturePlacementClick(player: Player, tile: Tile): Boolean {
