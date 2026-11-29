@@ -24,15 +24,18 @@ private const val STUMP_DELAY_TICKS = 1
 private const val GROWTH_MINUTES = 5
 private const val DEAD_TREE_NAME = "Dead tree"
 private const val COMMON_TREE_FARMING_XP = 7.0
+private const val ARCTIC_PINE_FARMING_LEVEL = 54
+private const val ARCTIC_PINE_FARMING_XP = 66.5
 
 enum class TreeRoot(val root: Int, val stump: Int, val tree: Int, val type: TreeType, val farmingLevel: Int, val farmingXp: Double) {
     DEAD(Obj.dead_tree_roots_bag, Loc.deadtree1_large_stump, Loc.deadtree1, TreeType.NORMAL, 1, COMMON_TREE_FARMING_XP),
     REGULAR(Obj.tree_roots_bag, Loc.treestump2, Loc.tree, TreeType.NORMAL, 1, COMMON_TREE_FARMING_XP),
-    OAK(Obj.oak_roots, Loc.oaktree_stump, Loc.oaktree, TreeType.OAK, ProduceType.Oak),
-    WILLOW(Obj.willow_roots, Loc.willow_tree2or3or4_stump, Loc.willowtree, TreeType.WILLOW, ProduceType.Willow),
-    MAPLE(Obj.maple_roots, Loc.maple_tree_stump_new, Loc.loc_1307, TreeType.MAPLE, ProduceType.Maple),
-    YEW(Obj.yew_roots, Loc.yew_tree_stump_new, Loc.yewtree, TreeType.YEW, ProduceType.Yew),
-    MAGIC(Obj.magic_roots, Loc.magic_tree_stump_new, Loc.loc_1306, TreeType.MAGIC, ProduceType.Magic),
+    OAK(Obj.oak_tree_roots_bag, Loc.oaktree_stump, Loc.oaktree, TreeType.OAK, ProduceType.Oak),
+    WILLOW(Obj.willow_tree_roots_bag, Loc.willow_tree2or3or4_stump, Loc.willowtree, TreeType.WILLOW, ProduceType.Willow),
+    MAPLE(Obj.maple_tree_roots_bag, Loc.maple_tree_stump_new, Loc.loc_1307, TreeType.MAPLE, ProduceType.Maple),
+    ARCTIC_PINE(Obj.arctic_pine_tree_roots_bag, Loc.loc_21274, Loc.loc_21273, TreeType.ARCTIC_PINE, ARCTIC_PINE_FARMING_LEVEL, ARCTIC_PINE_FARMING_XP),
+    YEW(Obj.yew_tree_roots_bag, Loc.yew_tree_stump_new, Loc.yewtree, TreeType.YEW, ProduceType.Yew),
+    MAGIC(Obj.magic_tree_roots_bag, Loc.magic_tree_stump_new, Loc.loc_1306, TreeType.MAGIC, ProduceType.Magic),
     ;
 
     constructor(root: Int, stump: Int, tree: Int, type: TreeType, produce: ProduceType) : this(root, stump, tree, type, produce.level, produce.plantingExperience)
