@@ -19,7 +19,7 @@ import org.darkan.core.gameval.gen.Obj
 import org.darkan.core.model.ObjectShape
 import world.gregs.voidps.type.Tile
 
-private const val PLANT_OPTION = "Plant tree root"
+private const val PLANT_OPTION = "Plant"
 private const val STUMP_DELAY_TICKS = 1
 private const val GROWTH_MINUTES = 5
 private const val DEAD_TREE_NAME = "Dead tree"
