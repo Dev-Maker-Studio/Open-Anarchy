@@ -11,6 +11,13 @@ object CityRegistry {
 
     fun load(plain: () -> WorldGenerator, worldSeed: Long, spawnX: Int, spawnY: Int): List<City> {
         val directory = File(DIRECTORY)
+        val cities = founded(directory, plain, worldSeed, spawnX, spawnY)
+        return CityPlanner.withExchange(cities, spawnX, spawnY).also { staffed ->
+            staffed.zip(cities).forEach { (city, before) -> if (city != before) CityJson.write(directory, city) }
+        }
+    }
+
+    private fun founded(directory: File, plain: () -> WorldGenerator, worldSeed: Long, spawnX: Int, spawnY: Int): List<City> {
         val saved = CityJson.readAll(directory)
         if (saved.isNotEmpty()) {
             val kept = saved.map { city ->

@@ -128,6 +128,7 @@ Roofs follow the vanilla towns (Ardougne, Varrock, Falador): one roof kit loc pl
 | `realtor` | Estate agent | a desk, bookcases and the realtor |
 
 - The icon is the vanilla icon loc for that service (for example `general_store_icon`), placed as a ground decoration in the middle of the building. The world map and the map key pick it up from the map image.
+- The city nearest the spawn, and only that one, has a Grand Exchange clerk (resident role `exchange_clerk`) inside its bank, by a side wall. `CityPlanner.withExchange` adds it on every load, also to a saved city file, and takes it out of any other city; `BuildingBuilder.exchangeClerk` picks the tile. A clerk moved by hand stays where it is.
 - Shopkeepers, bankers and the barber are `CityResident` NPCs: they cannot be attacked or hurt and they do not walk.
 - A city with no shop buildings at all gets them when it is made or loaded: houses beyond the first three are turned into shops, in the order of the table. To add one by hand, change a house's `kind`, give it a counter and add a `shopkeeper` resident inside it with its own `shop` key; `city.py validate` checks both.
 - To add a new service, add it to `Service` in `CityStyles.kt` with its icon loc.

@@ -68,4 +68,4 @@ fun loadCityCommands() {
 }
 
 private fun matchesSeed(city: City): Boolean =
-    CityPlanner.make(GeneratedWorld.plainGenerator(), city.copy(baseHeight = 0, streets = emptyList(), buildings = emptyList(), residents = emptyList())) == city
+    CityPlanner.make(GeneratedWorld.plainGenerator(), city.copy(baseHeight = 0, streets = emptyList(), buildings = emptyList(), residents = emptyList())) == CityPlanner.withoutExchange(city)

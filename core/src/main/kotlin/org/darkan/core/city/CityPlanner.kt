@@ -160,6 +160,25 @@ object CityPlanner {
         return upgrade(generator, stub.copy(halfSize = half, baseHeight = generator.heightAt(stub.centerX, stub.centerY), streets = streets, buildings = buildings, residents = residents))
     }
 
+    fun withExchange(cities: List<City>, spawnX: Int, spawnY: Int): List<City> {
+        val nearest = cities.minByOrNull { Math.hypot((it.centerX - spawnX).toDouble(), (it.centerY - spawnY).toDouble()) } ?: return cities
+        return cities.map { city ->
+            val staffed = city.residents.any { it.role == BuildingBuilder.EXCHANGE_CLERK }
+            when {
+                city === nearest && !staffed -> exchangeClerk(city)?.let { city.copy(residents = city.residents + it) } ?: city
+                city !== nearest && staffed -> withoutExchange(city)
+                else -> city
+            }
+        }
+    }
+
+    fun withoutExchange(city: City): City = city.copy(residents = city.residents.filterNot { it.role == BuildingBuilder.EXCHANGE_CLERK })
+
+    private fun exchangeClerk(city: City): Resident? =
+        city.buildings.filter { it.kind == BuildingBuilder.BANK }.firstNotNullOfOrNull { bank ->
+            BuildingBuilder.exchangeClerk(bank, city.residents.filter { bank.touches(it.x, it.y, it.x, it.y) })
+        }
+
     fun upgrade(generator: WorldGenerator, city: City): City = withFarm(generator, withChurch(generator, withHomes(withRealtor(generator, upgrade(city)))))
 
     private class Site(val x: Int, val y: Int, val cleared: List<Building>, val cost: Int, val distance: Int)

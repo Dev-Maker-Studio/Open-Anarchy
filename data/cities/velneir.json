@@ -335,6 +335,7 @@
     {"npc": 15671, "x": 7509, "y": 7467, "role": "shopkeeper", "shop": "velneir_food_shop"},
     {"npc": 15695, "x": 7494, "y": 7485, "role": "shopkeeper", "shop": "velneir_armour_shop"},
     {"npc": 15708, "x": 7469, "y": 7495, "role": "shopkeeper", "shop": "velneir_fishing_shop"},
-    {"npc": 15706, "x": 7521, "y": 7472, "role": "shopkeeper", "shop": "velneir_staff_shop"}
+    {"npc": 15706, "x": 7521, "y": 7472, "role": "shopkeeper", "shop": "velneir_staff_shop"},
+    {"npc": 2241, "x": 7493, "y": 7530, "role": "exchange_clerk"}
   ]
 }
