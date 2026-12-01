@@ -48,6 +48,7 @@ object BuildingBuilder {
     const val SHOPKEEPER = "shopkeeper"
     const val BARBER = "barber"
     const val REALTOR = "realtor"
+    const val EXCHANGE_CLERK = "exchange_clerk"
     const val ROOF_FLAT_ROTATION = 2
     private const val TOP_LEVEL = 3
     private const val EAVES = 1
@@ -89,6 +90,25 @@ object BuildingBuilder {
         val room = Room(kind, x, y, width, depth, door, floors, city, seed)
         room.furnish()
         return Plan(room.furniture, room.residents)
+    }
+
+    fun exchangeClerk(building: Building, residents: List<Resident>): Resident? {
+        val door = Side.valueOf(building.door)
+        val entrance = doorTile(building.x, building.y, building.width, building.depth, door)
+        val crosswise = door == Side.NORTH || door == Side.SOUTH
+        val lateral = if (crosswise) building.width else building.depth
+        val inward = if (crosswise) building.depth else building.width
+        val ground = building.furniture.filter { it.plane == GROUND }
+        val blocked = ground.mapTo(HashSet()) { building.x + it.x to building.y + it.y } + residents.filter { it.plane == GROUND }.map { it.x to it.y }
+        val ladders = ground.filter { it.loc == LADDER }.map { building.x + it.x to building.y + it.y }
+        val reach = lateral / 2 - 1
+        val rows = (1..inward - 2).sortedBy { Math.abs(it - inward / 2) }
+        val tile = listOf(-reach, reach).flatMap { across -> rows.map { deep -> entrance.first + door.lateralX * across - door.dx * deep to entrance.second + door.lateralY * across - door.dy * deep } }
+            .firstOrNull { (tx, ty) ->
+                tx in building.x + 1..building.maxX - 1 && ty in building.y + 1..building.maxY - 1 && tx to ty !in blocked &&
+                    ladders.none { (lx, ly) -> Math.abs(lx - tx) <= 1 && Math.abs(ly - ty) <= 1 }
+            } ?: return null
+        return Resident(Npc.exchange_clerk_male_west, tile.first, tile.second, EXCHANGE_CLERK)
     }
 
     private fun furniture(building: Building): List<Piece> = building.furniture.mapNotNull { item ->

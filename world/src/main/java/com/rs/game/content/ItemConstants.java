@@ -425,6 +425,8 @@ public class ItemConstants {
 		}
 		if (com.rs.game.content.skills.construction.ConstructionCatalogue.isBuildItem(item.getId()))
 			return true;
+		if (TradeableRewards.isTradeable(item.getId()))
+			return true;
 		if ((!item.getDefinitions().isStackable() && item.getDefinitions().getCertId() == -1) || item.getDefinitions().isDestroyItem() || item.getDefinitions().isLended())
 			return false;
 		return item.getDefinitions().canExchange();

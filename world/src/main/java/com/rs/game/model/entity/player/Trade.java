@@ -3,6 +3,7 @@ package com.rs.game.model.entity.player;
 import org.darkan.core.model.IFEvents;
 import com.rs.db.WorldDB;
 import com.rs.game.content.ItemConstants;
+import com.rs.game.content.TradeableRewards;
 import com.rs.game.model.item.ItemsContainer;
 import org.darkan.core.model.Item;
 import org.darkan.core.model.Rights;
@@ -193,7 +194,7 @@ public class Trade {
 				if (item == null)
 					return;
 				if (!player.hasRights(Rights.OWNER) && !ItemConstants.isTradeable(item)) {
-					player.sendMessage("That item isn't tradeable.");
+					player.sendMessage(TradeableRewards.refusal(item, "traded"));
 					return;
 				}
 				Item[] itemsBefore = items.getItemsCopy();
