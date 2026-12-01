@@ -56,6 +56,9 @@ object DungeoneeringCaves {
     @JvmStatic
     fun near(tile: Tile): Boolean = EnvVars.generateMaps && tile.plane == GROUND_LEVEL && GeneratedWorld.caveAt(tile.x, tile.y, PARTY_REACH) != null
 
+    @JvmStatic
+    fun isEntrance(obj: GameObject): Boolean = EnvVars.generateMaps && obj.id == Loc.activity_cave_entrance && GeneratedWorld.caveAt(obj.x, obj.y) != null
+
     fun surface(site: Pair<Int, Int>): Tile = Tile.of(site.first + 1, site.second + NPC_OFFSET_Y, GROUND_LEVEL)
 }
 
@@ -63,7 +66,7 @@ object DungeoneeringCaves {
 fun startDungeoneeringCaves() {
     if (!EnvVars.generateMaps) return
     onObjectClick(Loc.activity_cave_entrance) { e ->
-        if (GeneratedWorld.caveAt(e.obj.x, e.obj.y) != null) e.player.dungManager.enterDungeon(true)
+        if (DungeoneeringCaves.isEntrance(e.obj)) e.player.dungManager.enterDungeon(true)
     }
     onLogin { e ->
         if (e.player.dungManager.rejoinKey != null) DungeonManager.checkRejoin(e.player)
