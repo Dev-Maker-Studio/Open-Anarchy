@@ -230,6 +230,8 @@ object WorldServer {
 
         try {
             player.init(session, account, displayMode, screenWidth, screenHeight, machineInfo)
+            // the size is saved with the player, so every login sets it: a small-scene login must not leave the next one small
+            player.setLoginMapSize(LoginSceneSize.of(request.preferences))
             if (EnvVars.worldOwner.isNotEmpty() && player.username.equals(EnvVars.worldOwner, ignoreCase = true))
                 player.rights = Rights.OWNER
 
