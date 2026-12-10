@@ -225,11 +225,15 @@ private fun moneyPouch(e: ButtonClickEvent) {
 }
 
 private fun worldMap(e: ButtonClickEvent) {
-    val player = e.player
     if (e.opNum == 2) {
-        closeWorldMapHint(player)
+        closeWorldMapHint(e.player)
         return
     }
+    openWorldMap(e.player)
+}
+
+/** Opens the world map as its button does; the key that opens it (KeyPressHandler) comes here too. */
+fun openWorldMap(player: Player) {
     if (player.interfaceManager.containsScreenInter() || player.interfaceManager.containsInventoryInter() || player.inCombat(10000)) {
         player.sendMessage("Please finish what you're doing before opening the world map.")
         return
@@ -240,6 +244,7 @@ private fun worldMap(e: ButtonClickEvent) {
     val posHash = player.x shl 14 or player.y
     player.packets.sendVarc(622, posHash)
     player.packets.sendVarc(674, posHash)
+    player.tempAttribs.setB("worldMap", true)
 }
 
 private fun xpCounter(e: ButtonClickEvent) {
