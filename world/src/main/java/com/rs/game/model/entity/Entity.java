@@ -1054,6 +1054,11 @@ public abstract class Entity {
 		return regionSize;
 	}
 
+	/** The scene size the login asked for, set before the first scene is loaded (setMapSize reloads a scene that is there). */
+	public void setLoginMapSize(RegionSize size) {
+		regionSize = size;
+	}
+
 	public void setMapSize(RegionSize size) {
 		RegionSize oldSize = getMapSize();
 		regionSize = size;
