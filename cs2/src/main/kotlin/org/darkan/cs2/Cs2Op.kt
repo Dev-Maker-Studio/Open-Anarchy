@@ -1031,7 +1031,10 @@ enum class Cs2Op(
     INV_GETTOOLTIP(1006, "invGetTooltip", false, OpKind.NORMAL, 2, 0, 0, 0, 1, 0, false, listOf(ArgType.INV, ArgType.INT)),
     INV_OTHER_GETTOOLTIP(1007, "invOtherGetTooltip", false, OpKind.NORMAL, 2, 0, 0, 0, 1, 0, false, listOf(ArgType.INV, ArgType.INT)),
     GET_ACTIVE_MINIMENU_INVSLOT(1008, "getActiveMinimenuInvslot", false, OpKind.NORMAL, 0, 0, 0, 3, 0, 0, false),
-    PARAHEIGHT_EXTRA(1009, "paraheightExtra", false, OpKind.NORMAL, 2, 1, 0, 1, 0, 0, false, listOf(ArgType.INT, ArgType.GRAPHIC));
+    PARAHEIGHT_EXTRA(1009, "paraheightExtra", false, OpKind.NORMAL, 2, 1, 0, 1, 0, 0, false, listOf(ArgType.INT, ArgType.GRAPHIC)),
+    DETAIL_INTERFACESCALE(1010, "detailInterfacescale", false, OpKind.NORMAL, 1, 0, 0, 0, 0, 0, false),
+    DETAILGET_INTERFACESCALE(1011, "detailGetInterfacescale", false, OpKind.NORMAL, 0, 0, 0, 1, 0, 0, false),
+    DETAILCANSET_INTERFACESCALE(1012, "detailcansetInterfacescale", false, OpKind.NORMAL, 1, 0, 0, 1, 0, 0, false);
 
     companion object {
         private val byId: Array<Cs2Op> = entries.sortedBy { it.id }.toTypedArray()
